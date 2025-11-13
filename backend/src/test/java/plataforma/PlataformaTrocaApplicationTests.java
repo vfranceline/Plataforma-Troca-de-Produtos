@@ -1,4 +1,4 @@
-package com.plataforma.troca;
+package plataforma;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
