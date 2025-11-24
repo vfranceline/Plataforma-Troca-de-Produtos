@@ -35,7 +35,8 @@ import {
   withI18nSupport,
   withIncrementalHydration,
   withNoHttpTransferCache
-} from "./chunk-VFE7RCTK.js";
+} from "./chunk-RFUKLQLA.js";
+import "./chunk-TWP7GOWQ.js";
 import "./chunk-5T6PAE7P.js";
 export {
   BrowserModule,

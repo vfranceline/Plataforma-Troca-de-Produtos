@@ -1,5 +1,4 @@
 import {
-  DOCUMENT,
   HashLocationStrategy,
   LOCATION_INITIALIZED,
   Location,
@@ -7,7 +6,10 @@ import {
   PathLocationStrategy,
   Title,
   ViewportScroller
-} from "./chunk-VFE7RCTK.js";
+} from "./chunk-RFUKLQLA.js";
+import {
+  DOCUMENT
+} from "./chunk-TWP7GOWQ.js";
 import {
   APP_BOOTSTRAP_LISTENER,
   ApplicationRef,
