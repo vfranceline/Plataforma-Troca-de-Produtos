@@ -2,6 +2,8 @@ package br.com.plataforma.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import plataforma.model.Categoria;
+import plataforma.model.Condicao;
 
 @Entity
 @Table(name = "tb_produtos")
@@ -17,9 +19,11 @@ public class Produto {
     @Column(columnDefinition = "TEXT")
     private String descricao;
 
-    private String categoria; //botar enum?
+    @Enumerated(EnumType.STRING)
+    private Categoria categoria;
     
-    private String condicao; //botar enum?
+    @Enumerated(EnumType.STRING)
+    private Condicao condicao = Condicao.SEMINOVO;
 
     private String foto;
 
@@ -44,11 +48,11 @@ public class Produto {
     public String getDescricao() { return descricao; }
     public void setDescricao(String descricao) { this.descricao = descricao; }
 
-    public String getCategoria() { return categoria; }
-    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public Categoria getCategoria() { return categoria; }
+    public void setCategoria(Categoria categoria) { this.categoria = categoria; }
 
-    public String getCondicao() { return condicao; }
-    public void setCondicao(String condicao) { this.condicao = condicao; }
+    public Condicao getCondicao() { return condicao; }
+    public void setCondicao(Condicao condicao) { this.condicao = condicao; }
 
     public String getFoto() { return foto; }
     public void setFoto(String foto) { this.foto = foto; }
