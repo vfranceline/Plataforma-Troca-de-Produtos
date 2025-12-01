@@ -6,12 +6,25 @@
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
       <div class="mb-3">
         <label class="form-label fw-semibold">Email</label>
-        <input type="email" class="form-control" formControlName="email">
+        <input type="email" 
+               class="form-control" 
+               formControlName="email"
+               [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+        <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="invalid-feedback">
+          <span *ngIf="loginForm.get('email')?.errors?.['required']">O email é obrigatório.</span>
+          <span *ngIf="loginForm.get('email')?.errors?.['email']">Digite um email válido.</span>
+        </div>
       </div>
 
       <div class="mb-3">
         <label class="form-label fw-semibold">Senha</label>
-        <input type="password" class="form-control" formControlName="senha">
+        <input type="password" 
+               class="form-control" 
+               formControlName="senha"
+               [class.is-invalid]="loginForm.get('senha')?.invalid && loginForm.get('senha')?.touched">
+         <div *ngIf="loginForm.get('senha')?.invalid && loginForm.get('senha')?.touched" class="invalid-feedback">
+          <span *ngIf="loginForm.get('senha')?.errors?.['required']">A senha é obrigatória.</span>
+        </div>
       </div>
 
       <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="!loginForm.valid">
@@ -24,8 +37,12 @@
       <a routerLink="/register" class="fw-semibold">Crie uma agora</a>
     </p>
 
-    <div *ngIf="mensagem" class="mt-2">
-      <div class="alert alert-warning mb-0">{{ mensagem }}</div>
+    <div *ngIf="mensagem" class="mt-3">
+      <div class="alert" 
+          [ngClass]="{'alert-success': tipoMensagem === 'sucesso', 'alert-danger': tipoMensagem === 'erro'}" 
+          role="alert">
+        {{ mensagem }}
+      </div>
     </div>
 
   </div>
