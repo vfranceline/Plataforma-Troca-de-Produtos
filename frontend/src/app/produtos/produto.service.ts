@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Produto } from './produto.model';
 
@@ -24,6 +24,13 @@ export class ProdutoService {
     formData.append('imagem', arquivo);
     formData.append('emailUsuario', emailDono);
 
-    return this.http.post<Produto>(this.apiUrl, formData);
+    const token = localStorage.getItem('token');
+
+    let headers = new HttpHeaders();
+    if (token) {
+      headers = headers.set('Authorization', 'Bearer ' + token);
+    }
+
+    return this.http.post<Produto>(this.apiUrl, formData, {headers: headers});
   }
 }
