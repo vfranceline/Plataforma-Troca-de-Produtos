@@ -18,6 +18,7 @@ export class CadastrarProdutoComponent {
   private router = inject(Router);
 
   imagemSelecionada: File | null = null;
+  imagemPreview: string | ArrayBuffer | null = null;
 
   produtoForm = this.fb.group({
     nome: ['', Validators.required],
@@ -30,6 +31,12 @@ export class CadastrarProdutoComponent {
     const file = event.target.files[0];
     if (file) {
       this.imagemSelecionada = file;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.imagemPreview = reader.result;
+      };
+      reader.readAsDataURL(file);
     }
   }
 
@@ -57,10 +64,9 @@ export class CadastrarProdutoComponent {
       categoria: this.produtoForm.value.categoria!,
       condicao: this.produtoForm.value.condicao!,
       status: 'DISPONIVEL', //adicionar caminho da imagem? deve ser possivel adicionar mais de uma imagem?
-      foto: this.imagemSelecionada;
+      foto: ''
     } as Produto;
 
-    // manda pro Service
     this.service.criar(produto, this.imagemSelecionada, email).subscribe({
       next: () => {
         alert('Produto cadastrado com sucesso!');
