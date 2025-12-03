@@ -105,7 +105,6 @@ echo "Backend OK!"
 cd ..
 echo
 
-
 # ------------------------------
 # 5. Frontend - Instalar dependências
 # ------------------------------
@@ -129,8 +128,6 @@ echo "=========================================="
 echo "  Tudo instalado com sucesso!"
 echo "=========================================="
 echo "Você pode agora rodar:"
-echo "  ./run_backend.sh"
-echo "  ./run_frontend.sh"
-echo "  ./run_all.sh"
+echo "  ./run.sh"
 echo "=========================================="
 
