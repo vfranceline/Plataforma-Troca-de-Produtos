@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Produtos Disponíveis</h2>
+    <a routerLink="/produto/cadastrar" class="btn btn-success">
+      + Anunciar Produto
+    </a>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let p of produtos">
+      <div class="card h-100 shadow-sm">
+
+        <div class="card-img-top bg-light d-flex align-items-center justify-content-center overflow-hidden" style="height: 200px;">
+           <span *ngIf="!p.foto" class="text-muted">Sem Foto</span>
+           <img *ngIf="p.foto" [src]="'http://localhost:8080/' + p.foto" class="w-100 h-100 object-fit-cover" alt="Foto do produto">
+        </div>
+
+        <div class="card-body">
+          <h5 class="card-title text-truncate">{{ p.nome }}</h5>
+          <div class="mb-2">
+            <span class="badge bg-primary me-1">{{ p.categoria }}</span>
+            <span class="badge bg-secondary">{{ p.condicao }}</span>
+          </div>
+          <p class="card-text text-muted small" style="min-height: 40px;">
+            {{ p.descricao.length > 80 ? (p.descricao | slice:0:80) + '...' : p.descricao }}
+          </p>
+        </div>
+
+        <div class="card-footer bg-white border-top-0">
+            <button class="btn btn-outline-primary w-100 btn-sm">Ver Detalhes</button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="produtos.length === 0" class="col-12 text-center mt-5 p-5 bg-light rounded">
+      <h3>Nenhum produto encontrado</h3>
+      <p class="text-muted">Seja o primeiro a anunciar algo!</p>
+      <a routerLink="/produtos/cadastrar" class="btn btn-primary mt-2">Anunciar Agora</a>
+    </div>
+  </div>
+</div>
