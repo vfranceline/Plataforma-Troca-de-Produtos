@@ -11,21 +11,22 @@ export class ProdutoService {
 
   constructor(private http: HttpClient) {}
 
-  listar(filtro?: string): Observable<Produto[]> {
-    let params = {};
-    if (filtro) {
-       params = { nome: filtro };
-    }
-    return this.http.get<Produto[]>(this.apiUrl, { params });
-  }
+  // listar(filtro?: string): Observable<Produto[]> {
+  //   let params = {};
+  //   if (filtro) {
+  //      params = { nome: filtro };
+  //   }
+  //   return this.http.get<Produto[]>(this.apiUrl, { params });
+  // }
 
   criar(produto: Produto, imagem: File, usuarioId: number): Observable<Produto> {
     const formData = new FormData();
     formData.append('produto', new Blob([JSON.stringify(produto)], {
       type: 'application/json'
     }));
-    formData.append('imagem', imagem);
-    formData.append('usuarioId', usuarioId.toString());
+
+    formData.append('imagem', arquivo);
+    formData.append('emailUsuario', emailDono); // email para o backend achar o usuario
 
     return this.http.post<Produto>(this.apiUrl, formData);
   }

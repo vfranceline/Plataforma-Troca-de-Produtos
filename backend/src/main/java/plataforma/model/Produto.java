@@ -1,9 +1,7 @@
-package br.com.plataforma.model;
+package plataforma.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import plataforma.model.Categoria;
-import plataforma.model.Condicao;
 
 @Entity
 @Table(name = "tb_produtos")
@@ -20,16 +18,17 @@ public class Produto {
     private String descricao;
 
     @Enumerated(EnumType.STRING)
-    private Categoria categoria;
+    private Categoria categoria; 
     
     @Enumerated(EnumType.STRING)
     private Condicao condicao = Condicao.SEMINOVO;
 
-    private String foto;
-
     @Enumerated(EnumType.STRING)
     private StatusProduto status = StatusProduto.DISPONIVEL;
 
+    private String foto; // caminho/url
+
+    // Relacionamento com Usuario
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario dono; 
@@ -42,9 +41,6 @@ public class Produto {
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
 
-    public Usuario getDono() { return dono; }
-    public void setDono(Usuario dono) { this.dono = dono; }
-
     public String getDescricao() { return descricao; }
     public void setDescricao(String descricao) { this.descricao = descricao; }
 
@@ -54,11 +50,14 @@ public class Produto {
     public Condicao getCondicao() { return condicao; }
     public void setCondicao(Condicao condicao) { this.condicao = condicao; }
 
+    public StatusProduto getStatus() { return status; }
+    public void setStatus(StatusProduto status) { this.status = status; }
+
     public String getFoto() { return foto; }
     public void setFoto(String foto) { this.foto = foto; }
 
-    public StatusProduto getStatus() { return status; }
-    public void setStatus(StatusProduto status) { this.status = status; }
+    public Usuario getDono() { return dono; }
+    public void setDono(Usuario dono) { this.dono = dono; }
 
     public LocalDateTime getDataPostagem() { return dataPostagem; }
     public void setDataPostagem(LocalDateTime dataPostagem) { this.dataPostagem = dataPostagem; }
