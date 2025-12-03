@@ -56,7 +56,8 @@ export class CadastrarProdutoComponent {
       descricao: this.produtoForm.value.descricao!,
       categoria: this.produtoForm.value.categoria!,
       condicao: this.produtoForm.value.condicao!,
-      status: 'DISPONIVEL'
+      status: 'DISPONIVEL', //adicionar caminho da imagem? deve ser possivel adicionar mais de uma imagem?
+      foto: this.imagemSelecionada;
     } as Produto;
 
     // manda pro Service
