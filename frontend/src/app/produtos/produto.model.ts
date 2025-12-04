@@ -8,5 +8,5 @@ export interface Produto {
   condicao: 'NOVO' | 'SEMINOVO' |  'USADO';
   foto: string;
   status: 'DISPONIVEL' | 'EM_NEGOCIACAO' | 'TROCADO';
-  dono: Usuario;
+  dono?: Usuario;
 }

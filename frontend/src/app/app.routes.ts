@@ -10,6 +10,7 @@ export const routes: Routes = [
     { path: 'register', component: RegisterComponent },
     { path: 'produtos', component: ListarProdutosComponent },
     { path: 'produtos/cadastrar', component: CadastrarProdutoComponent },
-    { path: '', redirectTo: 'login', pathMatch: 'full' },
-    { path: 'produtos/detalhes/:id', component: ProdutoDetalhesComponent }
+    { path: 'produtos/editar/:id', component: CadastrarProdutoComponent },
+    { path: 'produtos/detalhes/:id', component: ProdutoDetalhesComponent },
+    { path: '', redirectTo: 'login', pathMatch: 'full' }
 ];
