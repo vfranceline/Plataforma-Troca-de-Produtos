@@ -29,7 +29,7 @@
           alt="{{ produto.nome }}"
         >
         <div *ngIf="!produto.foto" class="p-5 text-muted text-center">
-           <h3>📷 Sem Foto</h3>
+           <h3>Sem Foto</h3>
         </div>
       </div>
 
@@ -61,12 +61,19 @@
           </div>
 
           <div class="d-grid gap-2">
-             <div class="d-flex gap-2">
+
+             <div class="d-flex gap-2" *ngIf="isDono()">
                 <a [routerLink]="['/produtos/editar', produto.id]" class="btn btn-warning flex-grow-1">
                   Editar
                 </a>
                 <button (click)="excluirProduto()" class="btn btn-danger flex-grow-1">
                   Excluir
+                </button>
+             </div>
+
+             <div *ngIf="!isDono()">
+                <button class="btn btn-success w-100 disabled">
+                   Negociacao
                 </button>
              </div>
 

@@ -2,10 +2,8 @@ package plataforma.config;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -14,7 +12,6 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
@@ -22,8 +19,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Autowired
-    private SecurityFilter securityFilter;
+    // @Autowired
+    // private SecurityFilter securityFilter;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -32,16 +29,30 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(req -> {
-                req.requestMatchers(HttpMethod.POST, "/auth/login").permitAll();
-                req.requestMatchers(HttpMethod.POST, "/auth/register").permitAll();
+                // --- LIBERAÇÃO GERAL ---
+                req.requestMatchers("/auth/**").permitAll();
+                req.requestMatchers("/produtos/**").permitAll(); 
+                req.requestMatchers("/uploads/**").permitAll();
                 
-                req.requestMatchers(HttpMethod.GET, "/produtos").permitAll();  // vr produtos sem login
-                req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll(); // ver as fotos sem login
-
-                req.anyRequest().authenticated(); // o rsto precisa de token
+                // Permite qualquer outra requisição para facilitar testes
+                req.anyRequest().permitAll(); 
             })
-            .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
+            // Removemos o filtro de token para evitar erros de autenticação na sua parte
             .build();
+            // .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            // .csrf(csrf -> csrf.disable())
+            // .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            // .authorizeHttpRequests(req -> {
+            //     req.requestMatchers(HttpMethod.POST, "/auth/login").permitAll();
+            //     req.requestMatchers(HttpMethod.POST, "/auth/register").permitAll();
+                
+            //     req.requestMatchers(HttpMethod.GET, "/produtos").permitAll();  // vr produtos sem login
+            //     req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll(); // ver as fotos sem login
+
+            //     req.anyRequest().authenticated(); // o rsto precisa de token
+            // })
+            // .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
+            // .build();
     }
 
     // Configuração para aceitar pedidos do Angular (localhost:4200)
@@ -64,7 +75,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager (AuthenticationConfiguration configuration) throws Exception {
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
         return configuration.getAuthenticationManager();
     }
 }

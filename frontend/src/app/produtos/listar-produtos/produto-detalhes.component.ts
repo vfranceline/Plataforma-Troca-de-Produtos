@@ -16,9 +16,14 @@ export class ProdutoDetalhesComponent implements OnInit {
   private service = inject(ProdutoService);
 
   produto: Produto | undefined;
-  erro: string | null = null; // Variável para controlar mensagens de erro
+  erro: string | null = null;
+
+  emailUsuarioLogado: string | null = null;  // quem tálogado
+
 
   ngOnInit() {
+    this.emailUsuarioLogado = localStorage.getItem('user_email');
+
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
@@ -31,11 +36,11 @@ export class ProdutoDetalhesComponent implements OnInit {
           console.error(err);
           // Define a mensagem para parar o loading infinito
           if (err.status === 403) {
-            this.erro = 'Acesso negado. Seu token pode ter expirado. Faça login novamente.';
+            this.erro = 'Acesso negado. Tente fazer login.';
           } else if (err.status === 404) {
             this.erro = 'Produto não encontrado no sistema.';
           } else {
-            this.erro = 'Erro ao conectar com o servidor. Verifique se o Backend está rodando.';
+            this.erro = 'Erro ao conectar com o servidor.';
           }
         }
       });
@@ -44,7 +49,19 @@ export class ProdutoDetalhesComponent implements OnInit {
     }
   }
 
+  isDono(): boolean {
+    if (!this.produto || !this.produto.dono || !this.emailUsuarioLogado) {
+      return false;
+    }
+    return this.produto.dono.email === this.emailUsuarioLogado;
+  }
+
   excluirProduto() {
+    if (!this.isDono()) {
+      alert('Você não tem permissão para excluir este produto!');
+      return;
+    }
+
     if (this.produto && confirm('Tem certeza que deseja excluir este produto?')) {
       this.service.excluir(this.produto.id).subscribe({
         next: () => {
