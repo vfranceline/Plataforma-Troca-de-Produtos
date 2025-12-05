@@ -17,16 +17,14 @@ export class ListarProdutosComponent implements OnInit {
   produtos: Produto[] = [];
   favoritos: number[] = [];
 
-  // E-mail do usuário logado para verificação de dono
-  emailUsuarioLogado: string | null = null;
+  emailUsuarioLogado: string | null = null;  // verificar dono
+
 
   filtroNome: string = '';
   filtroCategoria: string = '';
 
   ngOnInit() {
-    // Recupera o email salvo no login
     this.emailUsuarioLogado = localStorage.getItem('user_email');
-
     this.carregarProdutos();
     this.carregarFavoritos();
   }
@@ -40,17 +38,29 @@ export class ListarProdutosComponent implements OnInit {
     });
   }
 
-  aplicarFiltros() {
-    this.carregarProdutos();
+  // Verifica se o produto é do usuário logado
+  isDono(produto: Produto): boolean {
+    if (!this.emailUsuarioLogado || !produto.dono) return false;
+    return produto.dono.email === this.emailUsuarioLogado;
   }
 
-  // Verifica se o produto pertence ao usuário logado
-  isDono(produto: Produto): boolean {
-    // Se não tiver login ou o produto não tiver dono, retorna falso
-    if (!this.emailUsuarioLogado || !produto.dono) return false;
+  excluirProduto(id: number) {
+    if (confirm('Tem certeza que deseja excluir este produto?')) {
+      this.service.excluir(id).subscribe({
+        next: () => {
+          alert('Produto excluído com sucesso!');
+          this.carregarProdutos(); // atualiza lista
+        },
+        error: (err) => {
+          console.error(err);
+          alert('Erro ao excluir. Verifique se você é o dono.');
+        }
+      });
+    }
+  }
 
-    // Compara os emails
-    return produto.dono.email === this.emailUsuarioLogado;
+  aplicarFiltros() {
+    this.carregarProdutos();
   }
 
   toggleFavorito(id: number) {

@@ -23,7 +23,7 @@
           <option value="LIVROS">Livros</option>
           <option value="JOGOS">Jogos</option>
           <option value="ESPORTE_E_LAZER">Esporte e Lazer</option>
-          </select>
+        </select>
       </div>
       <div class="col-md-2 d-grid">
         <button class="btn btn-primary" (click)="aplicarFiltros()">Filtrar</button>
@@ -67,11 +67,15 @@
         </div>
 
         <div class="card-footer bg-white border-top-0">
-            <a *ngIf="isDono(p)"
-               [routerLink]="['/produtos/editar', p.id]"
-               class="btn btn-warning w-100 btn-sm">
-               ✏️ Editar Meu Produto
-            </a>
+
+            <div *ngIf="isDono(p)" class="d-flex gap-2">
+                <a [routerLink]="['/produtos/editar', p.id]" class="btn btn-warning flex-grow-1 btn-sm">
+                  Editar
+                </a>
+                <button (click)="excluirProduto(p.id)" class="btn btn-danger flex-grow-1 btn-sm">
+                  Excluir
+                </button>
+            </div>
 
             <a *ngIf="!isDono(p)"
                [routerLink]="['/produtos/detalhes', p.id]"
