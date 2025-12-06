@@ -32,6 +32,9 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(req -> {
+                // Libera o Preflight (OPTIONS) para o navegador conseguir enviar PUT/DELETE
+                req.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
+                
                 // Rotas de Auth são públicas
                 req.requestMatchers(HttpMethod.POST, "/auth/**").permitAll();
                 

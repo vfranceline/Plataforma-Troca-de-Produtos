@@ -46,9 +46,9 @@ export class LoginComponent {
               this.mensagem = `Bem-vindo(a), ${res.nome}!`;
               this.tipoMensagem = 'sucesso';
 
-              // Redireciona para a lista de produtos após 1 segundo
+              // Redireciona para o perfil após 1 segundo
               setTimeout(() => {
-                  this.router.navigate(['/produtos']);
+                  this.router.navigate(['/perfil']);
               }, 1000);
             } else {
               // Se chegou aqui, o login foi 200 OK, mas sem dados
