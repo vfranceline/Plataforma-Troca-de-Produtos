@@ -24,13 +24,13 @@ export class LoginComponent {
   tipoMensagem: 'sucesso' | 'erro' = 'sucesso';
 
   onSubmit() {
-    this.mensagem = ''; //limpando a mensagem anterior 
+    this.mensagem = ''; //limpando a mensagem anterior
 
     if (this.loginForm.valid) {
       const dados = this.loginForm.value;
 
       console.log('Tentando login com: ', dados);
-      
+
       this.http.post('http://localhost:8080/auth/login', dados)
         .subscribe({
           next: (res: any) => {
@@ -41,6 +41,15 @@ export class LoginComponent {
               this.mensagem = `Bem-vindo(a), ${res.nome}!`;
               this.tipoMensagem = 'sucesso';
               // this.router.navigate(['/home']);
+              localStorage.setItem('user_email', this.loginForm.get('email')?.value);
+
+              this.mensagem = `Bem-vindo(a), ${res.nome}!`;
+              this.tipoMensagem = 'sucesso';
+
+              // Redireciona para a lista de produtos após 1 segundo
+              setTimeout(() => {
+                  this.router.navigate(['/produtos']);
+              }, 1000);
             } else {
               // Se chegou aqui, o login foi 200 OK, mas sem dados
               this.mensagem = 'Login realizado, mas o servidor não enviou o token. Verifique o Backend.';

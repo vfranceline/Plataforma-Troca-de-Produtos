@@ -1,0 +1,86 @@
+<div class="container mt-5">
+  <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+    <h3 class="text-center mb-4">Anunciar Novo Produto</h3>
+
+    <form [formGroup]="produtoForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">O que você quer anunciar?</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="nome"
+          placeholder="Ex: Violão Acústico"
+        >
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Descrição Detalhada</label>
+        <textarea
+          class="form-control"
+          formControlName="descricao"
+          rows="4"
+          placeholder="Conte sobre o estado do produto, tempo de uso, motivos da troca..."
+        ></textarea>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold">Categoria</label>
+          <select class="form-select" formControlName="categoria">
+            <option value="ELETRONICOS">Eletrônicos</option>
+            <option value="ELETRODOMESTICOS">Eletrodomésticos</option>
+            <option value="MOVEIS">Móveis</option>
+            <option value="MODA">Moda e Roupas</option>
+            <option value="ACESSORIOS">Acessórios</option>
+            <option value="INFANTIL">Infantil</option>
+            <option value="LIVROS">Livros</option>
+            <option value="JOGOS">Jogos e Games</option>
+            <option value="ESPORTE_E_LAZER">Esporte e Lazer</option>
+            <option value="AUTOMOTIVO">Automotivo</option>
+            <option value="PETS">Pets</option>
+            <option value="ARTESANATO">Artesanato</option>
+            <option value="MATERIAL_ESCOLAR">Material Escolar</option>
+            <option value="ESCRITORIO">Escritório</option>
+            <option value="FERRAMENTAS">Ferramentas</option>
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold">Condição</label>
+          <select class="form-select" formControlName="condicao">
+            <option value="SEMINOVO">Seminovo</option>
+            <option value="USADO">Usado</option>
+            <option value="NOVO">Novo (Lacrado)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Foto do Produto</label>
+        <input
+          type="file"
+          class="form-control"
+          (change)="onFileSelected($event)"
+          accept="image/*"
+        >
+        <div class="form-text">Envie uma foto clara do item (Max 2MB).</div>
+      </div>
+
+      <div class="d-grid gap-2">
+        <button
+          type="submit"
+          class="btn btn-primary btn-lg"
+          [disabled]="produtoForm.invalid"
+        >
+          Salvar Anúncio
+        </button>
+
+        <a routerLink="/produtos" class="btn btn-outline-secondary">
+          Cancelar e Voltar
+        </a>
+      </div>
+
+    </form>
+  </div>
+</div>
