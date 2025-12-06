@@ -18,6 +18,10 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+/**
+ * Classe de configuração principal de segurança do spring security
+ * Define quem pode acessar o que e como a autenticação funciona
+ */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -25,30 +29,39 @@ public class SecurityConfig {
     @Autowired
     private SecurityFilter securityFilter;
 
+    /**
+     * Define a cadeia de filtros de segurança
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
+            // Configura o CORS (Cross-Origin Resource Sharing) para permitir que o Angular acesse o Backend
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            // Desabilita CSRF pois estamos usando autenticação via Token (Stateless), não via Sessão/Cookies
             .csrf(csrf -> csrf.disable())
+            // Define que a aplicação não guardará estado/sessão do usuário no servidor (Stateless)
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(req -> {
-                // Libera o Preflight (OPTIONS) para o navegador conseguir enviar PUT/DELETE
+                // 1. Permite requisições OPTIONS (Preflight) globalmente - Essencial para evitar erros de CORS em PUT/DELETE
                 req.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
                 
-                // Rotas de Auth são públicas
+                // 2. Libera endpoints públicos (Login, Registro e visualização de Produtos)
                 req.requestMatchers(HttpMethod.POST, "/auth/**").permitAll();
-                
-                // Rotas de Leitura de Produtos/Imagens são públicas
                 req.requestMatchers(HttpMethod.GET, "/produtos/**").permitAll();
-                req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll();
+                req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll(); // Libera acesso às imagens
 
-                // QUALQUER OUTRA COISA (POST, PUT, DELETE em Produtos) PRECISA DE TOKEN
+                // 3. Qualquer outra rota exige que o usuário esteja autenticado (Token válido)
                 req.anyRequest().authenticated(); 
             })
+            // Adiciona nosso filtro de Token ANTES do filtro padrão de usuário/senha do Spring
             .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
             .build();
     }
 
+    /**
+     * Configuração detalhada do CORS
+     * Diz quais sites (origins) e métodos HTTP são aceitos
+     */
     @Bean
     public UrlBasedCorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
