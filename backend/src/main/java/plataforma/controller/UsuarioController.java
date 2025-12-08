@@ -1,7 +1,11 @@
 package plataforma.controller;
 
+import java.util.Collections;
+import java.util.Map;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -9,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import plataforma.model.Usuario;
+import plataforma.dto.*;
+import plataforma.repository.ProdutoRepository;
 import plataforma.repository.UsuarioRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -22,10 +28,12 @@ public class UsuarioController {
 
     private final UsuarioRepository repository;
     private final PasswordEncoder passwordEncoder;
+    private final ProdutoRepository produtoRepository;
 
-    public UsuarioController(UsuarioRepository repository, PasswordEncoder passwordEncoder) {
+    public UsuarioController(UsuarioRepository repository, PasswordEncoder passwordEncoder, ProdutoRepository produtoRepository) {
         this.repository = repository;
         this.passwordEncoder = passwordEncoder;
+        this.produtoRepository = produtoRepository;
     }
 
     /**
@@ -51,7 +59,7 @@ public class UsuarioController {
      * Atualiza os dados (Nome e/ou Senha) do usuário logado.
      */
     @PutMapping("/me")
-    public ResponseEntity<Usuario> atualizarPerfil(@RequestBody Usuario dadosAtualizados){
+    public ResponseEntity<?> atualizarPerfil(@RequestBody UsuarioUpdateDTO dadosAtualizados){
         // 1. Identifica quem está fazendo a requisição
         Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
@@ -64,9 +72,28 @@ public class UsuarioController {
         }
 
         // 4. Atualiza a SENHA apenas se foi enviada uma nova senha
-        if (dadosAtualizados.getSenha() != null && !dadosAtualizados.getSenha().isEmpty()) {
+        if (dadosAtualizados.getNovaSenha() != null && !dadosAtualizados.getNovaSenha().isEmpty()) {
+
+            // verifica se a senha antiga foi fornecida
+            if (dadosAtualizados.getSenhaAntiga() == null || dadosAtualizados.getSenhaAntiga().isEmpty()){
+                Map<String, String> erro = Collections.singletonMap("message", "Para definir uma nova senha, informe a senha atual.");
+                return ResponseEntity.badRequest().body(erro);
+            }
+
+            // verifica se a senha antiga fornecida é igual a senha antiga do usuario
+            if (!passwordEncoder.matches(dadosAtualizados.getSenhaAntiga(), usuarioBanco.getSenha())){
+                Map<String, String> erro = Collections.singletonMap("message", "A senha atual está incorreta.");
+                return ResponseEntity.badRequest().body(erro);
+            }
+
+            // checa se a senha fornecida é igual a senha atual do usuario
+            if (passwordEncoder.matches(dadosAtualizados.getNovaSenha(), usuarioBanco.getSenha())){
+                Map<String, String> erro = Collections.singletonMap("message", "A nova senha não pode ser igual a senha anterior.");
+                return ResponseEntity.badRequest().body(erro);
+            }
+        
             // Importante: Criptografa a senha antes de salvar no banco!
-            usuarioBanco.setSenha(passwordEncoder.encode(dadosAtualizados.getSenha()));
+            usuarioBanco.setSenha(passwordEncoder.encode(dadosAtualizados.getNovaSenha()));
         }
 
         // 5. Salva as alterações no banco de dados
@@ -75,5 +102,17 @@ public class UsuarioController {
         usuarioBanco.setSenha(null); // segurança!!!!!!!!
 
         return ResponseEntity.ok(usuarioBanco);
+    }
+
+    @DeleteMapping("/me")
+    public ResponseEntity<?> excluirConta(){
+        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        // removendo os produtos do usuario antes de remover o usuario p nn quebrar tudo
+        produtoRepository.deleteByDono(usuarioLogado);
+
+        repository.deleteById(usuarioLogado.getId());
+
+        return ResponseEntity.noContent().build();
     }
 }

@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { ProdutoService } from '../produto.service';
@@ -14,23 +14,26 @@ import { Produto } from '../produto.model';
 })
 export class ListarProdutosComponent implements OnInit {
   private service = inject(ProdutoService);
+  private route = inject(ActivatedRoute);
   produtos: Produto[] = [];
   favoritos: number[] = [];
 
   emailUsuarioLogado: string | null = null;  // verificar dono
-
 
   filtroNome: string = '';
   filtroCategoria: string = '';
 
   ngOnInit() {
     this.emailUsuarioLogado = localStorage.getItem('user_email');
-    this.carregarProdutos();
+    this.route.queryParams.subscribe(params => {
+      const donoId = params['donoId'] ? Number(params['donoId']) : undefined;
+      this.carregarProdutos(donoId);
+    });
     this.carregarFavoritos();
   }
 
-  carregarProdutos() {
-    this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
+  carregarProdutos(donoId?: number) {
+    this.service.listar(this.filtroNome, this.filtroCategoria, donoId).subscribe({
       next: (dados: Produto[]) => {
         this.produtos = dados;
       },
@@ -60,7 +63,7 @@ export class ListarProdutosComponent implements OnInit {
   }
 
   aplicarFiltros() {
-    this.carregarProdutos();
+    this.service.listar(this.filtroNome, this.filtroCategoria).subscribe(dados => this.produtos = dados);
   }
 
   toggleFavorito(id: number) {

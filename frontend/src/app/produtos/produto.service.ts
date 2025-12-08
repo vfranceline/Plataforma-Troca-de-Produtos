@@ -20,10 +20,11 @@ export class ProdutoService {
     return headers;
   }
 
-  listar(nome?: string, categoria?: string): Observable<Produto[]> {
+  listar(nome?: string, categoria?: string, donoId?: number): Observable<Produto[]> {
     let params = new HttpParams();
     if (nome) params = params.set('nome', nome);
     if (categoria) params = params.set('categoria', categoria);
+    if (donoId) params = params.set('donoId', donoId);
 
     // Listar é público, não precisa de header obrigatório, mas pode ir sem problemas
     return this.http.get<Produto[]>(this.apiUrl, { params });

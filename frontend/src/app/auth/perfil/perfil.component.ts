@@ -26,7 +26,8 @@ export class PerfilComponent implements OnInit {
     // Definição do Formulário Reativo (usado no Modal de Edição)
     perfilForm: FormGroup = this.fb.group({
         nome: ['', [Validators.required]], // Campo obrigatório
-        senha: ['', [Validators.minLength(6)]] // Campo opcional, mas se preenchido, mín. 6 chars
+        senhaAntiga: [''],
+        novaSenha: ['', [Validators.minLength(6)]] // Campo opcional, mas se preenchido, mín. 6 chars
     });
 
     // metodo q vai rodar quando o componente inicia
@@ -45,7 +46,8 @@ export class PerfilComponent implements OnInit {
                 // Preenche os campos do formulário com os dados vindos do banco
                 this.perfilForm.patchValue({
                     nome: dados.nome,
-                    senha: '' // A senha sempre vem vazia por segurança e para indicar "não alterar"
+                    senhaAntiga: '',
+                    novaSenha: '' // A senha sempre vem vazia por segurança e para indicar "não alterar"
                 });
             },
             error: (err) => {
@@ -61,19 +63,28 @@ export class PerfilComponent implements OnInit {
     salvarEdicao(){
         if(this.perfilForm.valid){
             // Cria um objeto combinando os dados originais + os valores do formulário
+            const formValues = this.perfilForm.value;
+
             const dadosParaEnviar = {
-                ...this.usuario, // id e email original
-                ...this.perfilForm.value // muda nome e senha
+                nome: formValues.nome,
+                senhaAntiga: formValues.senhaAntiga,
+                novaSenha: formValues.novaSenha
             };
 
             this.authService.updatePerfil(dadosParaEnviar).subscribe({
                 next: (dadosAtualizados) => {
                     alert('Perfil atualizado com sucesso');
                     this.usuario = dadosAtualizados; // Atualiza a tela com o retorno do backend
-                    this.perfilForm.patchValue({ senha: '' }); // Limpa o campo de senha
+                    this.perfilForm.patchValue({ senhaAntiga: '', novaSenha: ''}); // Limpa os campos de senha
                 },
                 error: (err) => {
-                    console.error('Erro ao atualizar o perfil', err);
+                    if (err.error && err.error.message) {
+                        alert(err.error.message);
+                    } else {
+                        // Fallback caso seja outro tipo de erro
+                        alert('Erro ao atualizar o perfil. Tente novamente.');
+                        console.error(err);
+                    }
                 }
             });
         } else {
@@ -84,5 +95,17 @@ export class PerfilComponent implements OnInit {
     sair(){
         this.authService.logout();
         this.router.navigate(['/login']);
+    }
+
+    excluirConta(){
+        if(confirm("Tem certeza? Esta ação apagará sua conta e todos os seus produtos permanentemente.")) {
+            this.authService.excluirConta().subscribe({
+                next: () => {
+                    alert('Conta excluída.');
+                    this.authService.logout();
+                },
+                error: (err) => alert('Erro ao excluir conta.')
+            });
+        }
     }
 }
