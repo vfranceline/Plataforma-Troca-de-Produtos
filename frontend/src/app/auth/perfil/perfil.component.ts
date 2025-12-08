@@ -97,14 +97,35 @@ export class PerfilComponent implements OnInit {
         this.router.navigate(['/login']);
     }
 
-    excluirConta(){
+    excluirConta() {
         if(confirm("Tem certeza? Esta ação apagará sua conta e todos os seus produtos permanentemente.")) {
             this.authService.excluirConta().subscribe({
                 next: () => {
-                    alert('Conta excluída.');
+                    document.body.classList.remove('modal-open');
+                    document.body.style.overflow = ''; // Reseta o scroll
+                    
+                    // Encontra e remove o fundo escuro (backdrop) do modal
+                    const backdrop = document.querySelector('.modal-backdrop');
+                    if (backdrop) {
+                        backdrop.remove();
+                    }
+                    
+                    alert('Conta excluída com sucesso.');
                     this.authService.logout();
                 },
-                error: (err) => alert('Erro ao excluir conta.')
+                error: (err) => {
+                    console.error("Erro detalhado:", err);
+                    
+                    // Tenta extrair a mensagem do backend, se houver
+                    let mensagem = 'Erro ao excluir conta.';
+                    if (err.error && err.error.message) {
+                        mensagem = err.error.message; // Mensagem JSON do backend
+                    } else if (typeof err.error === 'string') {
+                        mensagem = err.error; // Mensagem texto puro
+                    }
+                    
+                    alert(mensagem);
+                }
             });
         }
     }

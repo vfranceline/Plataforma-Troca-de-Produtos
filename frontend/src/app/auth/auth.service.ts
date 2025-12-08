@@ -76,6 +76,6 @@ export class AuthService{
         const token = localStorage.getItem('token');
         const headers = new HttpHeaders({ 'Authorization': `Bearer ${token}` });
 
-        return this.http.delete<void>(`${this.apiUrl}/usuario/me`, { headers });
+        return this.http.delete<void>(`${this.apiUrl}/usuarios/me`, { headers });
     }
 }

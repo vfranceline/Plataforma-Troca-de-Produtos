@@ -105,14 +105,20 @@ public class UsuarioController {
     }
 
     @DeleteMapping("/me")
-    public ResponseEntity<?> excluirConta(){
+    public ResponseEntity<?> excluirConta() {
         Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-
-        // removendo os produtos do usuario antes de remover o usuario p nn quebrar tudo
-        produtoRepository.deleteByDono(usuarioLogado);
-
+        
+        // 1. Busca todos os produtos deste usuário
+        java.util.List<plataforma.model.Produto> produtos = produtoRepository.findByDono(usuarioLogado);
+        
+        // 2. Deleta todos os produtos encontrados (o deleteAll padrão já cuida da transação)
+        if (!produtos.isEmpty()) {
+            produtoRepository.deleteAll(produtos);
+        }
+        
+        // 3. Agora é seguro deletar o usuário
         repository.deleteById(usuarioLogado.getId());
-
+        
         return ResponseEntity.noContent().build();
     }
 }
