@@ -28,19 +28,22 @@ export class CriarPropostaComponent {
     this.produtoDesejadoId = Number(this.route.snapshot.queryParamMap.get('desejado'));
 
     this.form = this.fb.group({
-      produtoOferecidoId: [null, Validators.required],
-      produtoDesejadoId: [{ value: this.produtoDesejadoId, disabled: true }]
+      produtoOferecidoId: ['', Validators.required],
+      produtoDesejadoId: [this.produtoDesejadoId, Validators.required]
     });
 
+
     this.auth.getPerfil().subscribe(user => {
-      this.produtosService.getByUsuario(user.id!).subscribe({
-        next: (produtos) => {
-          console.log("Produtos recebidos do backend:", produtos);
-          this.meusProdutos = produtos;
-        },
-        error: (err) => console.error("Erro ao carregar produtos do usuário:", err)
-      });
+  console.log("Usuário logado:", user);
+    this.produtosService.getByUsuario(user.id!).subscribe({
+      next: (produtos) => {
+        console.log("Produtos recebidos do backend:", produtos);
+        this.meusProdutos = produtos;
+      },
+      error: (err) => console.error("Erro ao carregar produtos do usuário:", err)
     });
+  });
+
   }
 
   onSubmit() {

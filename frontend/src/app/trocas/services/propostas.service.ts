@@ -13,16 +13,26 @@ export class PropostasService {
 
   constructor(private http: HttpClient) {}
 
-  getEnviadas(userId: number): Observable<any> {
-    return this.http.get(`${this.apiUrl}/enviadas/${userId}`);
+
+  private getHeaders() {
+    const token = localStorage.getItem('token');
+    return {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    };
   }
 
-  getRecebidas(userId: number): Observable<any> {
-    return this.http.get(`${this.apiUrl}/recebidas/${userId}`);
+  getEnviadas(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/enviadas`, this.getHeaders());
+  }
+
+  getRecebidas(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/recebidas`, this.getHeaders());
   }
 
   criarProposta(body: any): Observable<any> {
-    return this.http.post(this.apiUrl, body);
+    return this.http.post(this.apiUrl, body, this.getHeaders());
   }
 
   aceitar(id: number): Observable<any> {
@@ -32,5 +42,6 @@ export class PropostasService {
   recusar(id: number): Observable<any> {
     return this.http.put(`${this.apiUrl}/${id}/recusar`, {});
   }
+
 }
 

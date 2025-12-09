@@ -71,9 +71,12 @@ export class ProdutoService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`, { headers: this.getHeaders() });
   }
 
-  getByUsuario(userId: number): Observable<any> {
-    return this.http.get(`http://localhost:8080/produtos/usuario/${userId}`);
+    getByUsuario(userId: number): Observable<any> {
+    return this.http.get(`http://localhost:8080/produtos/usuario/${userId}`, {
+      headers: this.getHeaders()
+    });
   }
+
 
 }
 

@@ -19,15 +19,17 @@ export class RecebidasComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-
-    this.auth.getPerfil().subscribe((user) => {
-      this.propostasService.getRecebidas(user.id!).subscribe({
-        next: (data) => this.propostas = data,
-        error: (err) => console.error('Erro', err)
-      });
+  this.propostasService.getRecebidas().subscribe({
+    next: (data) => {
+      console.log("Recebidas:", data);
+      this.propostas = data;
+    },
+    error: (err) => console.error("Erro:", err)
     });
-
   }
+
+
+
 
   aceitar(id: number) {
     this.propostasService.aceitar(id).subscribe(() => this.ngOnInit());

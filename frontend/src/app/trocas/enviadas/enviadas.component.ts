@@ -17,19 +17,12 @@ export class EnviadasComponent {
     private readonly auth: AuthService
   ) {}
 
+
   ngOnInit(): void {
-    this.auth.getPerfil().subscribe(user => {
-
-      if (!user.id) {
-        console.error("Usuário retornou sem ID!");
-        return;
-      }
-
-      this.propostasService.getEnviadas(user.id).subscribe({
-        next: (data) => this.propostas = data,
-        error: (err) => console.error('Erro ao buscar enviadas', err)
-      });
-
+    this.propostasService.getEnviadas().subscribe({
+      next: (data) => this.propostas = data,
+      error: (err) => console.error("Erro:", err)
     });
   }
+
 }
