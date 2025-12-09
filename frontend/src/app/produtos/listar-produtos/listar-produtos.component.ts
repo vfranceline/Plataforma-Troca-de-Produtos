@@ -1,10 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { ProdutoService } from '../produto.service';
 import { Produto } from '../produto.model';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   selector: 'app-listar-produtos',
@@ -14,23 +15,37 @@ import { Produto } from '../produto.model';
 })
 export class ListarProdutosComponent implements OnInit {
   private service = inject(ProdutoService);
+  private route = inject(ActivatedRoute);
+  private authService = inject(AuthService);
+
   produtos: Produto[] = [];
   favoritos: number[] = [];
 
+  meuId: number | undefined;
   emailUsuarioLogado: string | null = null;  // verificar dono
-
 
   filtroNome: string = '';
   filtroCategoria: string = '';
 
   ngOnInit() {
     this.emailUsuarioLogado = localStorage.getItem('user_email');
-    this.carregarProdutos();
     this.carregarFavoritos();
+
+    if(this.authService.isAuthenticated()){
+      this.authService.getPerfil().subscribe({
+        next: (usuario) => {
+          this.meuId = usuario.id;
+          this.carregarProdutos();
+        },
+        error: () => this.carregarProdutos()
+      });
+    } else {
+      this.carregarProdutos();
+    }
   }
 
-  carregarProdutos() {
-    this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
+  carregarProdutos(donoId?: number) {
+    this.service.listar(this.filtroNome, this.filtroCategoria, donoId, this.meuId).subscribe({
       next: (dados: Produto[]) => {
         this.produtos = dados;
       },
@@ -60,7 +75,7 @@ export class ListarProdutosComponent implements OnInit {
   }
 
   aplicarFiltros() {
-    this.carregarProdutos();
+    this.service.listar(this.filtroNome, this.filtroCategoria).subscribe(dados => this.produtos = dados);
   }
 
   toggleFavorito(id: number) {

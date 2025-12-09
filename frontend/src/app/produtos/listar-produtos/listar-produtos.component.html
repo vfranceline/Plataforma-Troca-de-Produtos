@@ -35,16 +35,11 @@
     <div class="col-md-4 mb-4" *ngFor="let p of produtos">
       <div class="card h-100 shadow-sm position-relative">
 
-        <button *ngIf="!isDono(p)"
-                class="btn btn-sm position-absolute top-0 end-0 m-2 z-1 bg-white border-0 shadow-sm"
+        <button class="btn btn-sm position-absolute top-0 end-0 m-2 z-1 bg-white border-0 shadow-sm"
                 (click)="toggleFavorito(p.id)" style="border-radius: 50%; width: 35px; height: 35px;">
           <span *ngIf="favorito(p.id)" style="color: red; font-size: 1.2rem;">♥</span>
           <span *ngIf="!favorito(p.id)" style="color: gray; font-size: 1.2rem;">♡</span>
         </button>
-
-        <div *ngIf="isDono(p)" class="position-absolute top-0 end-0 m-2 z-1">
-            <span class="badge bg-success">Seu Anúncio</span>
-        </div>
 
         <div class="card-img-top bg-light d-flex align-items-center justify-content-center overflow-hidden" style="height: 200px;">
            <span *ngIf="!p.foto" class="text-muted">Sem Foto</span>
@@ -60,36 +55,23 @@
           <p class="card-text text-muted small" style="min-height: 40px;">
             {{ p.descricao.length > 80 ? (p.descricao | slice:0:80) + '...' : p.descricao }}
           </p>
-
           <small class="text-muted d-block mt-2" *ngIf="p.dono">
              Vendedor: {{ p.dono.nome }}
           </small>
         </div>
 
         <div class="card-footer bg-white border-top-0">
-
-            <div *ngIf="isDono(p)" class="d-flex gap-2">
-                <a [routerLink]="['/produtos/editar', p.id]" class="btn btn-warning flex-grow-1 btn-sm">
-                  Editar
-                </a>
-                <button (click)="excluirProduto(p.id)" class="btn btn-danger flex-grow-1 btn-sm">
-                  Excluir
-                </button>
-            </div>
-
-            <a *ngIf="!isDono(p)"
-               [routerLink]="['/produtos/detalhes', p.id]"
+            <a [routerLink]="['/produtos/detalhes', p.id]"
                class="btn btn-outline-primary w-100 btn-sm">
                Ver Detalhes
             </a>
-
         </div>
       </div>
     </div>
 
     <div *ngIf="produtos.length === 0" class="col-12 text-center mt-5 p-5 bg-light rounded">
       <h3>Nenhum produto encontrado</h3>
-      <p class="text-muted">Tente mudar os filtros ou anuncie algo novo!</p>
+      <p class="text-muted">Tente mudar os filtros.</p>
     </div>
   </div>
 </div>

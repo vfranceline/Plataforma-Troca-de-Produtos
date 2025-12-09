@@ -37,9 +37,20 @@ public class ProdutoController {
     @GetMapping
     public List<Produto> listar(
             @RequestParam(required = false) String nome,
-            @RequestParam(required = false) plataforma.model.Categoria categoria) {
+            @RequestParam(required = false) plataforma.model.Categoria categoria,
+            @RequestParam(required = false) Long donoId,
+            @RequestParam(required = false) Long exceptDonoId) {
         
-        if (nome != null && !nome.isEmpty()) {
+        if (donoId != null) {
+            // criando um objeto usuário apenas com ID para busca (o JPA entende)
+            Usuario filtroDono = new Usuario();
+            filtroDono.setId(donoId);
+            return produtoRepository.findByDono(filtroDono);
+        } else if (exceptDonoId != null) {
+            Usuario usuarioExcluido = new Usuario();
+            usuarioExcluido.setId(exceptDonoId);
+            return produtoRepository.findByDonoNot(usuarioExcluido);
+        } else if (nome != null && !nome.isEmpty()) {
             return produtoRepository.findByNomeContainingIgnoreCase(nome);
         } else if (categoria != null) {
             return produtoRepository.findByCategoria(categoria);
