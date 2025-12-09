@@ -17,3 +17,6 @@
 .env
 /.ide
 /.vscode
+
+#Angular
+.angular
