@@ -13,4 +13,6 @@ export const routes: Routes = [
     { path: 'produtos/editar/:id', component: CadastrarProdutoComponent },
     { path: 'produtos/detalhes/:id', component: ProdutoDetalhesComponent },
     { path: '', redirectTo: 'login', pathMatch: 'full' }
-];
+
+
+  ];
