@@ -13,7 +13,9 @@ export const routes: Routes = [
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
     { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
+
     { path: 'produtos', component: ListarProdutosComponent },
+    
     { path: 'meus-produtos', component: MeusProdutosComponent, canActivate: [authGuard] },
     { path: 'produtos/cadastrar', component: CadastrarProdutoComponent, canActivate: [authGuard] },
     { path: 'produtos/editar/:id', component: CadastrarProdutoComponent, canActivate: [authGuard] },

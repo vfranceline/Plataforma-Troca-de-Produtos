@@ -25,6 +25,10 @@
            Entrar
         </a>
 
+        <button *ngIf="isLoggedIn()" class="btn btn-link nav-link text-white" routerLink="/perfil" routerLinkActive="active" style="text-decoration: none;">
+           Meu Perfil
+        </button>
+
         <button *ngIf="isLoggedIn()" (click)="logout()" class="btn btn-link nav-link text-white" style="text-decoration: none;">
            Sair
         </button>
