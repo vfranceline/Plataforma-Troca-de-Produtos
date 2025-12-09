@@ -14,6 +14,8 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
     List<Produto> findByCategoria(Categoria categoria);
     List<Produto> findByDono(Usuario dono);
 
+    List<Produto> findByDonoNot(Usuario dono);
+
     @Transactional
     void deleteByDono(Usuario dono);
 }

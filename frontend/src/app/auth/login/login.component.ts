@@ -37,11 +37,12 @@ export class LoginComponent {
             console.log('Resposta completa do servidor:', res);
 
             if (res && res.token) {
+              localStorage.clear();
+
               localStorage.setItem('token', res.token);
-              this.mensagem = `Bem-vindo(a), ${res.nome}!`;
-              this.tipoMensagem = 'sucesso';
-              // this.router.navigate(['/home']);
               localStorage.setItem('user_email', this.loginForm.get('email')?.value);
+              
+              localStorage.setItem('user_nome', res.nome);
 
               this.mensagem = `Bem-vindo(a), ${res.nome}!`;
               this.tipoMensagem = 'sucesso';

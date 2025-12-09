@@ -38,13 +38,18 @@ public class ProdutoController {
     public List<Produto> listar(
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) plataforma.model.Categoria categoria,
-            @RequestParam(required = false) Long donoID) {
+            @RequestParam(required = false) Long donoId,
+            @RequestParam(required = false) Long exceptDonoId) {
         
-        if (donoID != null) {
+        if (donoId != null) {
             // criando um objeto usuário apenas com ID para busca (o JPA entende)
             Usuario filtroDono = new Usuario();
-            filtroDono.setId(donoID);
+            filtroDono.setId(donoId);
             return produtoRepository.findByDono(filtroDono);
+        } else if (exceptDonoId != null) {
+            Usuario usuarioExcluido = new Usuario();
+            usuarioExcluido.setId(exceptDonoId);
+            return produtoRepository.findByDonoNot(usuarioExcluido);
         } else if (nome != null && !nome.isEmpty()) {
             return produtoRepository.findByNomeContainingIgnoreCase(nome);
         } else if (categoria != null) {
