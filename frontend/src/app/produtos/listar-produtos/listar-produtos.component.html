@@ -83,6 +83,14 @@
                Ver Detalhes
             </a>
 
+              <button *ngIf="!isDono(p)"
+                  [routerLink]="['/trocas/criar']"
+                  [queryParams]="{ desejado: p.id }"
+                  class="btn btn-success w-100 btn-sm mt-2">
+              Trocar
+            </button>
+
+
         </div>
       </div>
     </div>
