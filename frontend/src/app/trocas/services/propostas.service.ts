@@ -5,6 +5,8 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
+
+/**Propostas service */
 export class PropostasService {
 
   private apiUrl = 'http://localhost:8080/propostas';
