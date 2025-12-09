@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { RecebidasComponent } from './recebidas/recebidas.component';
 import { EnviadasComponent } from './enviadas/enviadas.component';
 import { CriarPropostaComponent } from './criar-proposta/criar-proposta.component';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 const routes: Routes = [
   { path: 'recebidas', component: RecebidasComponent },
@@ -11,7 +12,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forChild(routes)],
+  imports: [RouterModule.forChild(routes), ReactiveFormsModule, FormsModule],
   exports: [RouterModule],
   declarations: [
     RecebidasComponent,

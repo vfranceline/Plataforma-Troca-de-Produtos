@@ -4,19 +4,20 @@
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-    <!-- Produto Desejado (fixo e automático) -->
+    <!-- Produto Desejado -->
     <div class="mb-3">
-      <label class="form-label">Produto desejado:</label>
-      <input class="form-control" formControlName="produtoDesejadoId" disabled>
+      <label class="form-label" for="produtoDesejado">Produto desejado:</label>
+      <input id="produtoDesejado" class="form-control" formControlName="produtoDesejadoId" [disabled]="true">
     </div>
 
-    <!-- Produto Oferecido (select dos produtos do usuário) -->
+    <!-- Produto Oferecido -->
     <div class="mb-3">
-      <label class="form-label">Escolha qual produto você quer oferecer:</label>
+      <label class="form-label" for="produtoOferecido">Escolha qual produto você quer oferecer:</label>
 
-      <select class="form-select" formControlName="produtoOferecidoId">
-        <option value="">Selecione...</option>
-        <option *ngFor="let p of meusProdutos" [value]="p.id">
+      <select id="produtoOferecido" class="form-select" formControlName="produtoOferecidoId">
+        <option [ngValue]="null">Selecione...</option>
+
+        <option *ngFor="let p of meusProdutos" [ngValue]="p.id">
           {{ p.nome }} ({{ p.categoria }})
         </option>
       </select>

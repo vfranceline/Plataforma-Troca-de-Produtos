@@ -1,0 +1,124 @@
+package plataforma.controller;
+
+import java.util.Collections;
+import java.util.Map;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import plataforma.model.Usuario;
+import plataforma.dto.*;
+import plataforma.repository.ProdutoRepository;
+import plataforma.repository.UsuarioRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+/**
+ * Controller responsável pelas operações relacionadas ao Usuário.
+ * Aqui gerenciamos a visualização e atualização do perfil do usuário logado.
+ */
+@RestController
+@RequestMapping("/usuarios")
+public class UsuarioController {
+
+    private final UsuarioRepository repository;
+    private final PasswordEncoder passwordEncoder;
+    private final ProdutoRepository produtoRepository;
+
+    public UsuarioController(UsuarioRepository repository, PasswordEncoder passwordEncoder, ProdutoRepository produtoRepository) {
+        this.repository = repository;
+        this.passwordEncoder = passwordEncoder;
+        this.produtoRepository = produtoRepository;
+    }
+
+    /**
+     * Endpoint GET /usuarios/me
+     * Retorna os dados do usuário que está autenticado no momento.
+     */
+    @GetMapping("/me")
+    public ResponseEntity<Usuario> meuPerfil(){
+        // o securityFilter validou o token e colocou o obj usuario no contexto
+        // aq só precisa recuperar ele
+        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        // Busca o usuário completo no Banco de Dados para garantir que temos os dados mais recentes
+        // (Ex: caso o usuário tenha mudado o nome em outra sessão)
+        Usuario usuarioBanco = repository.findById(usuarioLogado.getId()).orElse(usuarioLogado);
+        usuarioBanco.setSenha(null); // segurança!!!! nunca devolver a senha hash no json
+
+        return ResponseEntity.ok(usuarioBanco);
+    }
+
+    /**
+     * Endpoint PUT /usuarios/me
+     * Atualiza os dados (Nome e/ou Senha) do usuário logado.
+     */
+    @PutMapping("/me")
+    public ResponseEntity<?> atualizarPerfil(@RequestBody UsuarioUpdateDTO dadosAtualizados){
+        // 1. Identifica quem está fazendo a requisição
+        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        // 2. Recupera a entidade original do banco
+        Usuario usuarioBanco = repository.findById(usuarioLogado.getId()).orElseThrow();
+
+        // 3. Atualiza o NOME apenas se foi enviado um novo valor não vazio
+        if (dadosAtualizados.getNome() != null && !dadosAtualizados.getNome().isEmpty()) {
+            usuarioBanco.setNome(dadosAtualizados.getNome());
+        }
+
+        // 4. Atualiza a SENHA apenas se foi enviada uma nova senha
+        if (dadosAtualizados.getNovaSenha() != null && !dadosAtualizados.getNovaSenha().isEmpty()) {
+
+            // verifica se a senha antiga foi fornecida
+            if (dadosAtualizados.getSenhaAntiga() == null || dadosAtualizados.getSenhaAntiga().isEmpty()){
+                Map<String, String> erro = Collections.singletonMap("message", "Para definir uma nova senha, informe a senha atual.");
+                return ResponseEntity.badRequest().body(erro);
+            }
+
+            // verifica se a senha antiga fornecida é igual a senha antiga do usuario
+            if (!passwordEncoder.matches(dadosAtualizados.getSenhaAntiga(), usuarioBanco.getSenha())){
+                Map<String, String> erro = Collections.singletonMap("message", "A senha atual está incorreta.");
+                return ResponseEntity.badRequest().body(erro);
+            }
+
+            // checa se a senha fornecida é igual a senha atual do usuario
+            if (passwordEncoder.matches(dadosAtualizados.getNovaSenha(), usuarioBanco.getSenha())){
+                Map<String, String> erro = Collections.singletonMap("message", "A nova senha não pode ser igual a senha anterior.");
+                return ResponseEntity.badRequest().body(erro);
+            }
+        
+            // Importante: Criptografa a senha antes de salvar no banco!
+            usuarioBanco.setSenha(passwordEncoder.encode(dadosAtualizados.getNovaSenha()));
+        }
+
+        // 5. Salva as alterações no banco de dados
+        repository.save(usuarioBanco);
+
+        usuarioBanco.setSenha(null); // segurança!!!!!!!!
+
+        return ResponseEntity.ok(usuarioBanco);
+    }
+
+    @DeleteMapping("/me")
+    public ResponseEntity<?> excluirConta() {
+        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        
+        // 1. Busca todos os produtos deste usuário
+        java.util.List<plataforma.model.Produto> produtos = produtoRepository.findByDono(usuarioLogado);
+        
+        // 2. Deleta todos os produtos encontrados (o deleteAll padrão já cuida da transação)
+        if (!produtos.isEmpty()) {
+            produtoRepository.deleteAll(produtos);
+        }
+        
+        // 3. Agora é seguro deletar o usuário
+        repository.deleteById(usuarioLogado.getId());
+        
+        return ResponseEntity.noContent().build();
+    }
+}

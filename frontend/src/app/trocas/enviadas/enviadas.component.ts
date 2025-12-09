@@ -14,7 +14,7 @@ export class EnviadasComponent {
 
   constructor(
     private propostasService: PropostasService,
-    private auth: AuthService
+    private readonly auth: AuthService
   ) {}
 
   ngOnInit(): void {

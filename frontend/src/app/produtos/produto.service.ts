@@ -7,6 +7,7 @@ import { Produto } from './produto.model';
   providedIn: 'root'
 })
 export class ProdutoService {
+
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:8080/produtos';
 
@@ -20,10 +21,11 @@ export class ProdutoService {
     return headers;
   }
 
-  listar(nome?: string, categoria?: string): Observable<Produto[]> {
+  listar(nome?: string, categoria?: string, donoId?: number): Observable<Produto[]> {
     let params = new HttpParams();
     if (nome) params = params.set('nome', nome);
     if (categoria) params = params.set('categoria', categoria);
+    if (donoId) params = params.set('donoId', donoId);
 
     // Listar é público, não precisa de header obrigatório, mas pode ir sem problemas
     return this.http.get<Produto[]>(this.apiUrl, { params });
@@ -68,5 +70,10 @@ export class ProdutoService {
     // 4. Enviamos o header com o token
     return this.http.delete<void>(`${this.apiUrl}/${id}`, { headers: this.getHeaders() });
   }
+
+  getByUsuario(userId: number): Observable<any> {
+    return this.http.get(`http://localhost:8080/produtos/usuario/${userId}`);
+  }
+
 }
 

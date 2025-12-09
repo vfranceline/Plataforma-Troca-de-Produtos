@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { PropostasService } from '../services/propostas.service';
 import { AuthService } from '../../auth/auth.service';
 import { ActivatedRoute } from '@angular/router';
@@ -20,27 +20,28 @@ import { ProdutoService } from '../../produtos/produto.service';
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private auth: AuthService,
-    private produtosService: ProdutosService,
+    private produtosService: ProdutoService,
     private propostasService: PropostasService
   ) {}
 
   ngOnInit(): void {
-    // captura o ID do produto desejado
-    this.produtoDesejadoId = Number(this.route.snapshot.queryParamMap.get('desejado'));
+  // captura o ID do produto desejado
+  this.produtoDesejadoId = Number(this.route.snapshot.queryParamMap.get('desejado'));
 
-    // cria o formulário
-    this.form = this.fb.group({
-      produtoOferecidoId: ['', Validators.required],
-      produtoDesejadoId: [this.produtoDesejadoId, Validators.required]
-    });
+  // cria o formulário: produtoDesejadoId já vem desabilitado
+  this.form = this.fb.group({
+    produtoOferecidoId: ['', Validators.required],
+    produtoDesejadoId: [{ value: this.produtoDesejadoId || null, disabled: true }, Validators.required]
+  });
 
-    // carrega os produtos do usuário logado
-    this.auth.getPerfil().subscribe(user => {
-      this.produtosService.getByUsuario(user.id).subscribe(produtos => {
-        this.meusProdutos = produtos;
-      });
+  // carrega os produtos do usuário logado
+  this.auth.getPerfil().subscribe(user => {
+    this.produtosService.getByUsuario(user.id!).subscribe(produtos => {
+      this.meusProdutos = produtos;
     });
-  }
+  });
+}
+
 
   onSubmit() {
     if (this.form.invalid) return;
