@@ -50,6 +50,7 @@ public class SecurityConfig {
                 req.requestMatchers(HttpMethod.GET, "/produtos/**").permitAll();
                 req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll(); // Libera acesso às imagens
 
+                req.requestMatchers("/propostas/**").authenticated(); // Endpoints de propostas — REQUEREM TOKEN
                 // 3. Qualquer outra rota exige que o usuário esteja autenticado (Token válido)
                 req.anyRequest().authenticated(); 
             })
@@ -84,4 +85,6 @@ public class SecurityConfig {
     public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
         return configuration.getAuthenticationManager();
     }
+
+
 }

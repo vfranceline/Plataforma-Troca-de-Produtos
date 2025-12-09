@@ -24,6 +24,7 @@ import org.springframework.web.multipart.MultipartFile;
 import plataforma.model.Produto;
 import plataforma.model.Usuario;
 import plataforma.repository.ProdutoRepository;
+import plataforma.service.ProdutoService;
 
 @RestController
 @RequestMapping("/produtos")
@@ -33,6 +34,8 @@ public class ProdutoController {
     @Autowired
     private ProdutoRepository produtoRepository;
 
+    @Autowired
+    private ProdutoService produtoService;
     // GET - Público (Definido no SecurityConfig)
     @GetMapping
     public List<Produto> listar(
@@ -145,4 +148,10 @@ public class ProdutoController {
             return ResponseEntity.noContent().build();
         }).orElse(ResponseEntity.notFound().build());
     }
+
+    @GetMapping("/usuario/{id}")
+    public List<Produto> listarPorUsuario(@PathVariable Long id) {
+        return produtoService.listarPorUsuario(id);
+    }
+
 }
