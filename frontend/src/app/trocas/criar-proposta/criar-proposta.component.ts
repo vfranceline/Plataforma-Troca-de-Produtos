@@ -11,9 +11,9 @@ import { ProdutoService } from '../../produtos/produto.service';
   templateUrl: './criar-proposta.component.html',
   styleUrl: './criar-proposta.component.css'
 })
- export class CriarPropostaComponent {
+export class CriarPropostaComponent {
   form!: FormGroup;
-  meusProdutos: any[] = []; // lista dos produtos do usuário
+  meusProdutos: any[] = [];
   produtoDesejadoId!: number;
 
   constructor(
@@ -25,28 +25,33 @@ import { ProdutoService } from '../../produtos/produto.service';
   ) {}
 
   ngOnInit(): void {
-  // captura o ID do produto desejado
-  this.produtoDesejadoId = Number(this.route.snapshot.queryParamMap.get('desejado'));
+    this.produtoDesejadoId = Number(this.route.snapshot.queryParamMap.get('desejado'));
 
-  // cria o formulário: produtoDesejadoId já vem desabilitado
-  this.form = this.fb.group({
-    produtoOferecidoId: ['', Validators.required],
-    produtoDesejadoId: [{ value: this.produtoDesejadoId || null, disabled: true }, Validators.required]
-  });
-
-  // carrega os produtos do usuário logado
-  this.auth.getPerfil().subscribe(user => {
-    this.produtosService.getByUsuario(user.id!).subscribe(produtos => {
-      this.meusProdutos = produtos;
+    this.form = this.fb.group({
+      produtoOferecidoId: [null, Validators.required],
+      produtoDesejadoId: [{ value: this.produtoDesejadoId, disabled: true }]
     });
-  });
-}
 
+    this.auth.getPerfil().subscribe(user => {
+      this.produtosService.getByUsuario(user.id!).subscribe({
+        next: (produtos) => {
+          console.log("Produtos recebidos do backend:", produtos);
+          this.meusProdutos = produtos;
+        },
+        error: (err) => console.error("Erro ao carregar produtos do usuário:", err)
+      });
+    });
+  }
 
   onSubmit() {
     if (this.form.invalid) return;
 
-    this.propostasService.criarProposta(this.form.value).subscribe(() => {
+    const payload = {
+      produtoDesejadoId: this.produtoDesejadoId,
+      produtoOferecidoId: this.form.get('produtoOferecidoId')?.value
+    };
+
+    this.propostasService.criarProposta(payload).subscribe(() => {
       alert('Proposta enviada com sucesso!');
     });
   }

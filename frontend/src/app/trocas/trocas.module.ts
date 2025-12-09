@@ -1,23 +1,24 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+
+import { TrocasRoutingModule } from './trocas-routing.module';
+
 import { RecebidasComponent } from './recebidas/recebidas.component';
 import { EnviadasComponent } from './enviadas/enviadas.component';
 import { CriarPropostaComponent } from './criar-proposta/criar-proposta.component';
-import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-
-const routes: Routes = [
-  { path: 'recebidas', component: RecebidasComponent },
-  { path: 'enviadas', component: EnviadasComponent },
-  { path: 'criar', component: CriarPropostaComponent }
-];
 
 @NgModule({
-  imports: [RouterModule.forChild(routes), ReactiveFormsModule, FormsModule],
-  exports: [RouterModule],
   declarations: [
     RecebidasComponent,
     EnviadasComponent,
     CriarPropostaComponent
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    TrocasRoutingModule
   ]
 })
-export class TrocasRoutingModule {}
+export class TrocasModule {}

@@ -1,10 +1,19 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-const routes: Routes = [];
+import { CriarPropostaComponent } from './criar-proposta/criar-proposta.component';
+import { RecebidasComponent } from './recebidas/recebidas.component';
+import { EnviadasComponent } from './enviadas/enviadas.component';
+
+const routes: Routes = [
+  { path: 'criar', component: CriarPropostaComponent },
+  { path: 'recebidas', component: RecebidasComponent },
+  { path: 'enviadas', component: EnviadasComponent },
+];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
 export class TrocasRoutingModule { }
+
