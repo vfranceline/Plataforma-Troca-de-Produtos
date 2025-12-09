@@ -1,12 +1,43 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
   <div class="container">
-    <a class="navbar-brand" href="#">Foguetinho trocas</a>
-    <div class="navbar-nav flex-row gap-3">
-        <a class="nav-link text-white" routerLink="/produtos">Ver Produtos</a>
-        <a class="nav-link text-white" routerLink="/produtos/cadastrar">Vender</a>
-        <a class="nav-link text-white" routerLink="/login">Login</a>
+    <a class="navbar-brand" routerLink="/produtos" style="cursor: pointer;">Foguetinho Trocas</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <div class="navbar-nav ms-auto gap-3 align-items-center">
+        
+        <a class="nav-link text-white" routerLink="/produtos" routerLinkActive="active" style="cursor: pointer;">
+           Produtos Disponíveis
+        </a>
+
+        <a *ngIf="isLoggedIn()" class="nav-link text-white" routerLink="/meus-produtos" routerLinkActive="active" style="cursor: pointer;">
+           Meus Produtos
+        </a>
+
+        <a class="btn btn-outline-light btn-sm" routerLink="/produtos/cadastrar">
+           Anunciar Agora
+        </a>
+
+        <a *ngIf="!isLoggedIn()" class="nav-link text-white" routerLink="/login">
+           Entrar
+        </a>
+
+        <button *ngIf="isLoggedIn()" class="btn btn-link nav-link text-white" routerLink="/perfil" routerLinkActive="active" style="text-decoration: none;">
+           Meu Perfil
+        </button>
+
+        <button *ngIf="isLoggedIn()" (click)="logout()" class="btn btn-link nav-link text-white" style="text-decoration: none;">
+           Sair
+        </button>
+
+      </div>
     </div>
   </div>
 </nav>
 
-<router-outlet></router-outlet>
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

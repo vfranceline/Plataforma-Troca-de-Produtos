@@ -5,6 +5,7 @@ import { PerfilComponent } from './auth/perfil/perfil.component';
 import { ListarProdutosComponent } from './produtos/listar-produtos/listar-produtos.component';
 import { CadastrarProdutoComponent } from './produtos/cadastrar-produto/cadastrar-produto.component';
 import { ProdutoDetalhesComponent } from './produtos/listar-produtos/produto-detalhes.component';
+import { MeusProdutosComponent } from './produtos/meus-produtos/meus-produtos.component';
 import { authGuard } from './auth/auth.guard';
 
 
@@ -12,7 +13,10 @@ export const routes: Routes = [
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
     { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
+
     { path: 'produtos', component: ListarProdutosComponent },
+    
+    { path: 'meus-produtos', component: MeusProdutosComponent, canActivate: [authGuard] },
     { path: 'produtos/cadastrar', component: CadastrarProdutoComponent, canActivate: [authGuard] },
     { path: 'produtos/editar/:id', component: CadastrarProdutoComponent, canActivate: [authGuard] },
     { path: 'produtos/detalhes/:id', component: ProdutoDetalhesComponent, canActivate: [authGuard] },
