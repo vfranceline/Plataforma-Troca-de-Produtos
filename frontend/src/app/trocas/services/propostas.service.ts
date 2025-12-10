@@ -5,14 +5,11 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
-
-/**Propostas service */
 export class PropostasService {
 
   private apiUrl = 'http://localhost:8080/propostas';
 
   constructor(private http: HttpClient) {}
-
 
   private getHeaders() {
     const token = localStorage.getItem('token');
@@ -23,25 +20,38 @@ export class PropostasService {
     };
   }
 
+  /** Lista propostas enviadas pelo usuário */
   getEnviadas(): Observable<any> {
     return this.http.get(`${this.apiUrl}/enviadas`, this.getHeaders());
   }
 
+  /** Lista propostas recebidas pelo usuário */
   getRecebidas(): Observable<any> {
     return this.http.get(`${this.apiUrl}/recebidas`, this.getHeaders());
   }
 
+  /** Criar nova proposta */
   criarProposta(body: any): Observable<any> {
     return this.http.post(this.apiUrl, body, this.getHeaders());
   }
 
+  /** Aceitar proposta */
   aceitar(id: number): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}/aceitar`, {});
+    return this.http.put(`${this.apiUrl}/${id}/aceitar`, {}, this.getHeaders());
   }
 
+  /** Recusar proposta */
   recusar(id: number): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}/recusar`, {});
+    return this.http.put(`${this.apiUrl}/${id}/recusar`, {}, this.getHeaders());
+  }
+
+  confirmar(id: number): Observable<any> {
+    return this.http.put(`${this.apiUrl}/${id}/confirmar`, {}, this.getHeaders());
+  }
+
+  /**  Enviar contraproposta */
+  enviarContraproposta(id: number, body: any): Observable<any> {
+    return this.http.put(`${this.apiUrl}/${id}/contraproposta`, body, this.getHeaders());
   }
 
 }
-

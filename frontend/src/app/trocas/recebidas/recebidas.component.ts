@@ -19,23 +19,44 @@ export class RecebidasComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-  this.propostasService.getRecebidas().subscribe({
-    next: (data) => {
-      console.log("Recebidas:", data);
-      this.propostas = data;
-    },
-    error: (err) => console.error("Erro:", err)
+    this.carregarPropostas();
+  }
+
+  carregarPropostas() {
+    this.propostasService.getRecebidas().subscribe({
+      next: (data) => {
+        console.log("Recebidas:", data);
+        this.propostas = data;
+      },
+      error: (err) => console.error("Erro:", err)
     });
   }
 
 
 
+ aceitar(id: number) {
+  this.propostasService.aceitar(id).subscribe({
+    next: () => {
+      const proposta = this.propostas.find(p => p.id === id);
+      if (proposta) {
+        proposta.status = "ACEITA";
+      }
 
-  aceitar(id: number) {
-    this.propostasService.aceitar(id).subscribe(() => this.ngOnInit());
-  }
+      console.log("Status atualizado ");
+    },
+    error: (err) => console.error("Erro ao aceitar:", err)
+  });
+}
+
 
   recusar(id: number) {
-    this.propostasService.recusar(id).subscribe(() => this.ngOnInit());
-  }
+  this.propostasService.recusar(id).subscribe({
+    next: () => {
+      alert("Proposta recusada!");
+      this.carregarPropostas();
+    },
+    error: (err) => console.error("Erro ao recusar:", err)
+  });
+}
+
 }

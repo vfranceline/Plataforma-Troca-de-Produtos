@@ -1,19 +1,26 @@
 <div class="container mt-4">
-
   <h2 class="mb-3">Enviar Proposta de Troca</h2>
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-    <!-- Produto Desejado -->
-    <div class="mb-3">
-      <label class="form-label" for="produtoDesejado">Produto desejado:</label>
-      <input id="produtoDesejado" class="form-control" formControlName="produtoDesejadoId">
+    <!-- Produto Desejado: enviado no hidden -->
+    <input type="hidden" formControlName="produtoDesejadoId">
 
+    <div class="mb-3">
+      <label class="form-label">Produto desejado:</label>
+
+      <input
+        class="form-control"
+        [value]="produto?.nome + ' (ID ' + produto?.id + ')'"
+        readonly
+      >
     </div>
 
     <!-- Produto Oferecido -->
     <div class="mb-3">
-      <label class="form-label" for="produtoOferecido">Escolha qual produto você quer oferecer:</label>
+      <label class="form-label" for="produtoOferecido">
+        Escolha qual produto você quer oferecer:
+      </label>
 
       <select id="produtoOferecido" class="form-select" formControlName="produtoOferecidoId">
         <option [ngValue]="null">Selecione...</option>
@@ -29,5 +36,5 @@
     </button>
 
   </form>
-
 </div>
+

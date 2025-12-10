@@ -69,6 +69,15 @@
              Vendedor: {{ p.dono.nome }}
           </small>
         </div>
+          <span
+          class="badge"
+          [ngClass]="{
+            'bg-success': p.status === 'DISPONIVEL',
+            'bg-warning': p.status === 'EM_NEGOCIACAO',
+            'bg-danger': p.status === 'TROCADO'
+          }">
+          {{ p.status }}
+        </span>
 
         <div class="card-footer bg-white border-top-0">
             <a [routerLink]="['/produtos/detalhes', p.id]"
@@ -77,7 +86,7 @@
             </a>
 
           <a *ngIf="!isDono(p)"
-            [routerLink]="['/trocas/criar']"
+            [routerLink]="['/trocas/criar', p.id]"
             [queryParams]="{ desejado: p.id }"
             class="btn btn-success w-100 btn-sm mt-2">
             Trocar

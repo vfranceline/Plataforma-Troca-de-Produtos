@@ -7,7 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -45,4 +47,27 @@ public class PropostaController {
     public List<Proposta> enviadas(@AuthenticationPrincipal Usuario usuarioLogado) {
         return propostaService.enviadas(usuarioLogado);
     }
+
+   @PutMapping("/{id}/aceitar")
+    public ResponseEntity<?> aceitar(@PathVariable Long id,
+                                    @AuthenticationPrincipal Usuario usuarioLogado) {
+
+        if (usuarioLogado == null)
+            return ResponseEntity.status(403).body("Usuário não autenticado.");
+
+        propostaService.aceitar(id, usuarioLogado);
+        return ResponseEntity.ok("Proposta aceita com sucesso!");
+    }
+
+    @PutMapping("/{id}/recusar")
+    public ResponseEntity<?> recusar(@PathVariable Long id,
+                                    @AuthenticationPrincipal Usuario usuarioLogado) {
+
+        if (usuarioLogado == null)
+            return ResponseEntity.status(403).body("Usuário não autenticado.");
+
+        propostaService.recusar(id, usuarioLogado);
+        return ResponseEntity.ok("Proposta recusada com sucesso!");
+    }
+
 }

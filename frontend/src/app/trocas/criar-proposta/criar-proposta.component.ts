@@ -7,14 +7,15 @@ import { ProdutoService } from '../../produtos/produto.service';
 
 @Component({
   selector: 'app-criar-proposta',
-  standalone: false,
   templateUrl: './criar-proposta.component.html',
+  standalone:false,
   styleUrl: './criar-proposta.component.css'
 })
 export class CriarPropostaComponent {
-  form!: FormGroup;
+
+  produto: any;
   meusProdutos: any[] = [];
-  produtoDesejadoId!: number;
+  form!: FormGroup;
 
   constructor(
     private fb: FormBuilder,
@@ -25,39 +26,52 @@ export class CriarPropostaComponent {
   ) {}
 
   ngOnInit(): void {
-    this.produtoDesejadoId = Number(this.route.snapshot.queryParamMap.get('desejado'));
 
+    // 1) Pega ID da rota
+    const id = Number(this.route.snapshot.paramMap.get("id"));
+    console.log("ID vindo da rota:", id);
+
+    if (!id || id === 0) {
+      console.error("ID inválido recebido!");
+      return;
+    }
+
+    // 2) Inicializa o form corretamente
     this.form = this.fb.group({
-      produtoOferecidoId: ['', Validators.required],
-      produtoDesejadoId: [this.produtoDesejadoId, Validators.required]
+      produtoDesejadoId: [id, Validators.required],
+      produtoOferecidoId: [null, Validators.required],
     });
 
-
-    this.auth.getPerfil().subscribe(user => {
-  console.log("Usuário logado:", user);
-    this.produtosService.getByUsuario(user.id!).subscribe({
-      next: (produtos) => {
-        console.log("Produtos recebidos do backend:", produtos);
-        this.meusProdutos = produtos;
+    // 3) Carrega o produto desejado
+    this.produtosService.buscarPorId(id.toString()).subscribe({
+      next: (p) => {
+        console.log("Produto carregado:", p);
+        this.produto = p;
       },
-      error: (err) => console.error("Erro ao carregar produtos do usuário:", err)
+      error: (err) => console.error("Erro ao carregar produto:", err)
     });
-  });
 
+    // 4) Carrega produtos do usuário
+    this.auth.getPerfil().subscribe(user => {
+      this.produtosService.getByUsuario(user.id!).subscribe({
+        next: produtos => this.meusProdutos = produtos,
+        error: err => console.error("Erro ao carregar produtos do usuário:", err)
+      });
+    });
   }
 
-  onSubmit() {
+  onSubmit(): void {
     if (this.form.invalid) return;
 
     const payload = {
-      produtoDesejadoId: this.produtoDesejadoId,
+      produtoDesejadoId: this.form.get('produtoDesejadoId')?.value,
       produtoOferecidoId: this.form.get('produtoOferecidoId')?.value
     };
 
-    this.propostasService.criarProposta(payload).subscribe(() => {
-      alert('Proposta enviada com sucesso!');
+    this.propostasService.criarProposta(payload).subscribe({
+      next: () => alert('Proposta enviada com sucesso!'),
+      error: (err) => console.error("Erro ao enviar proposta:", err)
     });
   }
+
 }
-
-

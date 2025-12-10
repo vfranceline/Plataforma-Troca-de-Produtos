@@ -6,7 +6,7 @@ import { RecebidasComponent } from './recebidas/recebidas.component';
 import { EnviadasComponent } from './enviadas/enviadas.component';
 
 const routes: Routes = [
-  { path: 'criar', component: CriarPropostaComponent },
+  { path: 'criar/:id', component: CriarPropostaComponent },
   { path: 'recebidas', component: RecebidasComponent },
   { path: 'enviadas', component: EnviadasComponent },
 ];
