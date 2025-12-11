@@ -1,10 +1,12 @@
 package plataforma.controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import plataforma.model.Notificacao;
+import plataforma.model.Usuario;
 import plataforma.service.NotificacaoService;
 
 import java.util.List;
@@ -25,32 +27,33 @@ public class NotificacaoController {
 
     // GET /notificacoes/usuario/{usuarioDestino}
     @GetMapping("/usuario/{usuarioDestino}")
-    public ResponseEntity<List<Notificacao>> listarPorUsuario(@PathVariable String usuarioDestino) {
+    public ResponseEntity<List<Notificacao>> listarPorUsuario(@PathVariable Long usuarioDestino) {
         return ResponseEntity.ok(notificacaoService.listarPorUsuario(usuarioDestino));
     }
 
     // GET /notificacoes/usuario/{usuarioDestino}/nao-lidas
-    @GetMapping("/usuario/{usuarioDestino}/nao-lidas")
-    public ResponseEntity<List<Notificacao>> listarNaoLidas(@PathVariable String usuarioDestino) {
-        return ResponseEntity.ok(notificacaoService.listarNaoLidas(usuarioDestino));
-
+    // Listar notificações não lidas do usuário logado
+    @GetMapping("/nao-lidas")
+    public List<Notificacao> listarNaoLidas(@AuthenticationPrincipal Usuario user) {
+        return notificacaoService.listarNaoLidas(user.getId());
     }
 
     // POST /notificacoes
     @PostMapping
     public ResponseEntity<Notificacao> criar(@RequestBody Map<String, String> body) {
-
-        String usuarioDestino = body.get("usuarioDestino");
+    
+        // pega a string do body e converte para Long
+        Long usuarioDestino = Long.parseLong(body.get("usuarioDestino"));
         String mensagem = body.get("mensagem");
-
+    
         Notificacao notificacao = notificacaoService.criarNotificacao(usuarioDestino, mensagem);
         return ResponseEntity.ok(notificacao);
     }
 
     // PUT /notificacoes/{id}/lida
+    // Marcar como lida
     @PutMapping("/{id}/lida")
-    public ResponseEntity<Notificacao> marcarComoLida(@PathVariable Long id) {
-        Notificacao not = notificacaoService.marcarComoLida(id);
-        return ResponseEntity.ok(not);
+    public Notificacao marcarComoLida(@PathVariable Long id) {
+        return notificacaoService.marcarComoLida(id);
     }
 }

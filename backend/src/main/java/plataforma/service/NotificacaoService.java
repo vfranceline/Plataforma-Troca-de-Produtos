@@ -14,7 +14,7 @@ public class NotificacaoService {
     private NotificacaoRepository notificacaoRepository;
 
     // Criar nova notificação
-    public Notificacao criarNotificacao(String usuarioDestino, String mensagem) {
+    public Notificacao criarNotificacao(Long usuarioDestino, String mensagem) {
         Notificacao notificacao = new Notificacao(usuarioDestino, mensagem);
         return notificacaoRepository.save(notificacao);
     }
@@ -25,12 +25,12 @@ public class NotificacaoService {
     }
 
     // Listar notificações de um usuário
-    public List<Notificacao> listarPorUsuario(String usuarioDestino) {
+    public List<Notificacao> listarPorUsuario(Long usuarioDestino) {
         return notificacaoRepository.findByUsuarioDestino(usuarioDestino);
     }
 
     // Listar notificações NÃO lidas de um usuário (para o sininho)
-    public List<Notificacao> listarNaoLidas(String usuarioDestino) {
+    public List<Notificacao> listarNaoLidas(Long usuarioDestino) {
         return notificacaoRepository.findByUsuarioDestinoAndLidaFalse(usuarioDestino);
     }
 

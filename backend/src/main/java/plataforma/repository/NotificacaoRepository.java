@@ -7,8 +7,8 @@ import java.util.List;
 public interface NotificacaoRepository extends JpaRepository<Notificacao, Long> {
 
     // Buscar todas as notificações de um usuário específico
-    List<Notificacao> findByUsuarioDestino(String usuarioDestino);
+    List<Notificacao> findByUsuarioDestino(Long usuarioDestino);
 
     // Buscar todas as notificações NÃO lidas de um usuário
-    List<Notificacao> findByUsuarioDestinoAndLidaFalse(String usuarioDestino);
+    List<Notificacao> findByUsuarioDestinoAndLidaFalse(Long usuarioDestino);
 }

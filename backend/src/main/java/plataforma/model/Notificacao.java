@@ -8,7 +8,7 @@ public class Notificacao {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String usuarioDestino;
+    private Long usuarioDestino;
 
     private String mensagem;
 
@@ -16,7 +16,7 @@ public class Notificacao {
 
     public Notificacao() {}
 
-    public Notificacao(String usuarioDestino, String mensagem) {
+    public Notificacao(Long usuarioDestino, String mensagem) {
         this.usuarioDestino = usuarioDestino;
         this.mensagem = mensagem;
         this.lida = false;
@@ -28,11 +28,11 @@ public class Notificacao {
         return id;
     }
 
-    public String getUsuarioDestino() {
+    public Long getUsuarioDestino() {
         return usuarioDestino;
     }
 
-    public void setUsuarioDestino(String usuarioDestino) {
+    public void setUsuarioDestino(Long usuarioDestino) {
         this.usuarioDestino = usuarioDestino;
     }
 
