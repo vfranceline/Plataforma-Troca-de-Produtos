@@ -17,11 +17,11 @@ INSERT INTO TB_PRODUTOS (nome, descricao, categoria, condicao, status, foto, usu
 ('Sofá 3 lugares', 'Sofá em couro, pouco usado', 'MOVEIS', 'USADO', 'EM_NEGOCIACAO', 'uploads/sofa.jpg', 1, CURRENT_TIMESTAMP),
 ('Livro: Java para Iniciantes', 'Livro completo sobre Java', 'LIVROS', 'NOVO', 'DISPONIVEL', 'uploads/livro_java.jpg', 3, CURRENT_TIMESTAMP),
 ('Bicicleta Mountain Bike', 'Bicicleta aro 29, em ótimo estado', 'ESPORTE_E_LAZER', 'SEMINOVO', 'DISPONIVEL', 'uploads/bike.jpg', 2, CURRENT_TIMESTAMP),
-('Tablet Z', 'Tablet 10", ótimo estado, 64GB', 'ELETRONICOS', 'USADO', 'DISPONIVEL', '/imagens/tablet.jpg', 4, CURRENT_TIMESTAMP),
-('Cadeira Gamer', 'Cadeira confortável, preta', 'MOVEIS', 'SEMINOVO', 'DISPONIVEL', '/imagens/cadeira.jpg', 5, CURRENT_TIMESTAMP),
-('Fone de Ouvido Bluetooth', 'Som estéreo, bateria 20h', 'ELETRONICOS', 'NOVO', 'DISPONIVEL', '/imagens/fone.jpg', 2, CURRENT_TIMESTAMP),
-('Livro: Estruturas de Dados', 'Livro avançado de CS', 'LIVROS', 'USADO', 'DISPONIVEL', '/imagens/livro_ds.jpg', 4, CURRENT_TIMESTAMP),
-('Patins Inline', 'Tamanho 38, pouco usado', 'ESPORTE_E_LAZER', 'USADO', 'DISPONIVEL', '/imagens/patins.jpg', 5, CURRENT_TIMESTAMP);
+('Tablet Z', 'Tablet 10", ótimo estado, 64GB', 'ELETRONICOS', 'USADO', 'DISPONIVEL', 'uploads/tablet.jpg', 4, CURRENT_TIMESTAMP),
+('Cadeira Gamer', 'Cadeira confortável, preta', 'MOVEIS', 'SEMINOVO', 'DISPONIVEL', 'uploads/cadeira.jpg', 5, CURRENT_TIMESTAMP),
+('Fone de Ouvido Bluetooth', 'Som estéreo, bateria 20h', 'ELETRONICOS', 'NOVO', 'DISPONIVEL', 'uploads/fone.jpg', 2, CURRENT_TIMESTAMP),
+('Livro: Estruturas de Dados', 'Livro avançado de CS', 'LIVROS', 'USADO', 'DISPONIVEL', 'uploads/livro_ds.jpg', 4, CURRENT_TIMESTAMP),
+('Patins Inline', 'Tamanho 38, pouco usado', 'ESPORTE_E_LAZER', 'USADO', 'DISPONIVEL', 'uploads/patins.jpg', 5, CURRENT_TIMESTAMP);
 
 -- ===================================
 -- INSERINDO NOTIFICAÇÕES
