@@ -1,6 +1,7 @@
 package plataforma.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -13,11 +14,12 @@ public class Proposta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+   @ManyToOne(fetch = FetchType.EAGER)
+    private Produto produtoOferecido;
+
+    @ManyToOne(fetch = FetchType.EAGER)
     private Produto produtoDesejado;
 
-    @ManyToOne
-    private Produto produtoOferecido;
 
     @ManyToOne
     private Usuario remetente; // quem enviou
@@ -25,7 +27,7 @@ public class Proposta {
     @ManyToOne
     private Usuario destinatario; // dono do produto desejado
 
-    private String status = "PENDENTE"; // PENDENTE, ACEITA, RECUSADA
+    private StatusProposta status;
 
     // Getters e Setters
     public Long getId() { return id; }
@@ -42,7 +44,13 @@ public class Proposta {
 
     public Usuario getDestinatario() { return destinatario; }
     public void setDestinatario(Usuario destinatario) { this.destinatario = destinatario; }
+    
+    public StatusProposta getStatus() {
+        return status;
+    }
+    public void setStatus(StatusProposta status) {
+        this.status = status;
+    }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+
 }

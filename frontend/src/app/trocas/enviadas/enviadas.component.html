@@ -1,8 +1,24 @@
 <h2>Propostas Enviadas</h2>
 
-<ul>
-  <li *ngFor="let p of propostas">
-    <strong>ID:</strong> {{ p.id }} -
-    <strong>Status:</strong> {{ p.status }}
+<ul class="list-group mt-3">
+
+  <li *ngFor="let p of propostas" class="list-group-item d-flex justify-content-between align-items-center">
+
+    <div>
+      <strong>{{ p.produtoOferecido.nome }}</strong>
+      →
+      <strong>{{ p.produtoDesejado.nome }}</strong>
+      <br>
+      <span class="badge bg-warning mt-1">{{ p.status }}</span>
+    </div>
+
+    <button
+      *ngIf="p.status === 'PENDENTE'"
+      class="btn btn-danger btn-sm"
+      (click)="cancelar(p.id)">
+      Cancelar
+    </button>
+
   </li>
+
 </ul>

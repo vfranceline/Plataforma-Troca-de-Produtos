@@ -1,7 +1,12 @@
+export interface Produto {
+  id: number;
+  nome: string;
+}
+
 export interface Proposta {
   id: number;
-  produtoOferecidoId: number;
-  produtoDesejadoId: number;
+  produtoOferecido: Produto;
+  produtoDesejado: Produto;
   usuarioInteressadoId: number;
   status: 'PENDENTE' | 'ACEITA' | 'RECUSADA' | 'CANCELADA';
   dataProposta: string;

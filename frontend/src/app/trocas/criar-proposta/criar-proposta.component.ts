@@ -60,18 +60,26 @@ export class CriarPropostaComponent {
     });
   }
 
-  onSubmit(): void {
-    if (this.form.invalid) return;
+  carregando = false;
 
-    const payload = {
-      produtoDesejadoId: this.form.get('produtoDesejadoId')?.value,
-      produtoOferecidoId: this.form.get('produtoOferecidoId')?.value
-    };
+  onSubmit() {
+    if (this.form.invalid || this.carregando) return;
 
-    this.propostasService.criarProposta(payload).subscribe({
-      next: () => alert('Proposta enviada com sucesso!'),
-      error: (err) => console.error("Erro ao enviar proposta:", err)
+    this.carregando = true;
+
+    this.propostasService.criarProposta(this.form.value).subscribe({
+      next: () => {
+        alert("Proposta enviada!");
+      },
+      error: err => {
+        console.error(err);
+        alert("Erro ao enviar proposta");
+      },
+      complete: () => {
+        this.carregando = false;
+      }
     });
   }
+
 
 }

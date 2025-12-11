@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
 export class PropostasService {
 
   private apiUrl = 'http://localhost:8080/propostas';
+  auth: any;
 
   constructor(private http: HttpClient) {}
 
@@ -36,9 +37,11 @@ export class PropostasService {
   }
 
   /** Aceitar proposta */
-  aceitar(id: number): Observable<any> {
+    aceitar(id: number) {
     return this.http.put(`${this.apiUrl}/${id}/aceitar`, {}, this.getHeaders());
   }
+
+
 
   /** Recusar proposta */
   recusar(id: number): Observable<any> {
@@ -53,5 +56,10 @@ export class PropostasService {
   enviarContraproposta(id: number, body: any): Observable<any> {
     return this.http.put(`${this.apiUrl}/${id}/contraproposta`, body, this.getHeaders());
   }
+
+  cancelar(id: number): Observable<any> {
+    return this.http.put(`${this.apiUrl}/${id}/cancelar`, {}, this.getHeaders());
+  }
+
 
 }

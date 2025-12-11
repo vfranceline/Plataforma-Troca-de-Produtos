@@ -3,7 +3,6 @@
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-    <!-- Produto Desejado: enviado no hidden -->
     <input type="hidden" formControlName="produtoDesejadoId">
 
     <div class="mb-3">
@@ -16,7 +15,6 @@
       >
     </div>
 
-    <!-- Produto Oferecido -->
     <div class="mb-3">
       <label class="form-label" for="produtoOferecido">
         Escolha qual produto você quer oferecer:
@@ -31,9 +29,12 @@
       </select>
     </div>
 
-    <button class="btn btn-primary w-100" type="submit" [disabled]="form.invalid">
+    <button class="btn btn-primary w-100"
+            type="submit"
+            [disabled]="form.invalid || carregando">
       Enviar Proposta
     </button>
+
 
   </form>
 </div>
