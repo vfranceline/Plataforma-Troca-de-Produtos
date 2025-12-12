@@ -7,6 +7,7 @@ export interface Notificacao {
   usuarioDestino: number;
   mensagem: string;
   lida: boolean;
+  dataExpiracao?: string;
 }
 
 @Injectable({

@@ -44,7 +44,7 @@ export class SininhoComponent implements OnInit {
         localStorage.setItem('notificacoesNaoLidas', JSON.stringify(curr));
 
         // 3️⃣ Verifica novas notificações
-        const novas = curr.filter(n => !prev.some(p => p.id === n.id));
+        const novas = curr.filter(n => !prev.some(p => p.id === n.id) && !n.lida);
         if (novas.length > 0) {
           this.snack.open(`Você possui ${novas.length} novas notificações.`, 'OK', { duration: 4000 });
         }
@@ -55,5 +55,28 @@ export class SininhoComponent implements OnInit {
       this.notificacoesNaoLidas = data;
       localStorage.setItem('notificacoesNaoLidas', JSON.stringify(data));
     });
+
+    setInterval(() => this.verificarVencidas(), 30000);
   }
+
+  verificarVencidas() {
+    const agora = new Date().getTime();
+
+    const vencidas = this.notificacoesNaoLidas.filter(n => {
+      if (!n.dataExpiracao) return false;
+      const expiracao = new Date(n.dataExpiracao).getTime();
+      return expiracao < agora && !n.lida;
+    });
+
+    vencidas.forEach(n => {
+      this.snack.open(`Tarefa / proposta expirou: ${n.mensagem}`, 'OK', { duration: 4000 });
+    });
+
+    // Remover do array local e atualizar LocalStorage
+    if (vencidas.length > 0) {
+      this.notificacoesNaoLidas = this.notificacoesNaoLidas.filter(n => !vencidas.includes(n));
+      localStorage.setItem('notificacoesNaoLidas', JSON.stringify(this.notificacoesNaoLidas));
+    }
+  }
+
 }
