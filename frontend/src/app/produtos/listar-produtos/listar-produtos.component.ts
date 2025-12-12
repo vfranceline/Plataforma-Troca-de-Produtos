@@ -1,11 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { ProdutoService } from '../produto.service';
 import { Produto } from '../produto.model';
 import { AuthService } from '../../auth/auth.service';
+import { Usuario } from '../../usuario.model';
 
 @Component({
   selector: 'app-listar-produtos',
@@ -18,7 +19,7 @@ export class ListarProdutosComponent implements OnInit {
   private authService = inject(AuthService);
 
   produtos: Produto[] = [];
-  idsFavoritos: Set<number> = new Set(); // Usando Set para busca rápida O(1)
+  idsFavoritos: Set<number> = new Set();
 
   meuId: number | undefined;
   estaLogado: boolean = false;
@@ -30,26 +31,44 @@ export class ListarProdutosComponent implements OnInit {
     this.estaLogado = this.authService.isAuthenticated();
     this.carregarProdutos();
 
-    // Se estiver logado, carrega os favoritos reais do banco
     if (this.estaLogado) {
+      this.carregarMeuPerfil();
       this.carregarFavoritosDoBackend();
     }
   }
 
+  carregarMeuPerfil() {
+    this.authService.getPerfil().subscribe({
+      next: (usuario: Usuario) => {
+        this.meuId = usuario.id;
+      },
+      error: (err: any) => console.error('Erro ao carregar perfil', err)
+    });
+  }
+
+  isDono(produto: Produto): boolean {
+    if (!this.estaLogado || !this.meuId) {
+      return false;
+    }
+    if (!produto.dono || !produto.dono.id) {
+      return false;
+    }    
+    return produto.dono.id === this.meuId;
+  }
+
   carregarProdutos() {
     this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
-      next: (dados) => this.produtos = dados,
-      error: (e) => console.error(e)
+      next: (dados: Produto[]) => this.produtos = dados,
+      error: (e: any) => console.error(e)
     });
   }
 
   carregarFavoritosDoBackend() {
     this.service.listarFavoritos().subscribe({
-      next: (favoritos) => {
-        // Mapeia apenas os IDs para saber quais pintar de vermelho
-        this.idsFavoritos = new Set(favoritos.map(p => p.id));
+      next: (favoritos: Produto[]) => {
+        this.idsFavoritos = new Set(favoritos.map((p: Produto) => p.id));
       },
-      error: (err) => console.error('Erro ao carregar favoritos', err)
+      error: (err: any) => console.error('Erro ao carregar favoritos', err)
     });
   }
 
@@ -60,14 +79,12 @@ export class ListarProdutosComponent implements OnInit {
     }
 
     if (this.idsFavoritos.has(id)) {
-      // Remover
       this.service.removerFavorito(id).subscribe(() => {
-        this.idsFavoritos.delete(id); // Atualiza visualmente instantaneamente
+        this.idsFavoritos.delete(id);
       });
     } else {
-      // Adicionar
       this.service.adicionarFavorito(id).subscribe(() => {
-        this.idsFavoritos.add(id); // Atualiza visualmente instantaneamente
+        this.idsFavoritos.add(id);
       });
     }
   }
