@@ -17,3 +17,10 @@
 .env
 /.ide
 /.vscode
+
+.angular/cache/
+frontend/.angular/cache/
+frontend/.angular/cache/**
+
+frontend/dist/
+frontend/.vite/
