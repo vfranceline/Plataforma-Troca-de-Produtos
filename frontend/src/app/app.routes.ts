@@ -20,7 +20,10 @@ export const routes: Routes = [
     { path: 'produtos/cadastrar', component: CadastrarProdutoComponent, canActivate: [authGuard] },
     { path: 'produtos/editar/:id', component: CadastrarProdutoComponent, canActivate: [authGuard] },
     { path: 'produtos/detalhes/:id', component: ProdutoDetalhesComponent, canActivate: [authGuard] },
+  { path: 'trocas', loadChildren: () => import('./trocas/trocas.module').then(m => m.TrocasModule) },
     { path: 'me/favoritos', component: FavoritosComponent, canActivate: [authGuard] },
 
     { path: '', redirectTo: 'login', pathMatch: 'full' }
-];
+
+
+  ];
