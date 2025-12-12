@@ -3,9 +3,9 @@ package plataforma.controller;
 import java.nio.file.AccessDeniedException;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import plataforma.dto.PropostaDTO;
 import plataforma.model.Proposta;
 import plataforma.model.Usuario;
+import plataforma.repository.UsuarioRepository;
 import plataforma.service.PropostaService;
 
 @RestController
@@ -26,8 +27,13 @@ import plataforma.service.PropostaService;
 @CrossOrigin(origins = "*")
 public class PropostaController {
 
-    @Autowired
-    private PropostaService propostaService;
+    private final PropostaService propostaService;
+    private final UsuarioRepository usuarioRepository;
+
+    public PropostaController(PropostaService propostaService, UsuarioRepository usuarioRepository) {
+        this.propostaService = propostaService;
+        this.usuarioRepository = usuarioRepository;
+    }
 
     @PostMapping
     public ResponseEntity<?> criar(@RequestBody PropostaDTO dto,
@@ -50,27 +56,46 @@ public class PropostaController {
         return propostaService.enviadas(usuarioLogado);
     }
 
-   @PutMapping("/{id}/aceitar")
-    public ResponseEntity<?> aceitar(@PathVariable Long id,
-                                    @AuthenticationPrincipal Usuario usuarioLogado) {
+    @PutMapping("/{id}/aceitar")
+    public ResponseEntity<?> aceitar(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-        if (usuarioLogado == null)
-            return ResponseEntity.status(403).body("Usuário não autenticado.");
+        if (userDetails == null) {
+            return ResponseEntity
+                    .status(403)
+                    .body("Usuário não autenticado.");
+        }
+
+        Usuario usuarioLogado = usuarioRepository
+                .findByEmail(userDetails.getUsername())
+                .orElseThrow(() ->
+                        new RuntimeException("Usuário não encontrado"));
 
         propostaService.aceitar(id, usuarioLogado);
+
         return ResponseEntity.ok("Proposta aceita com sucesso!");
     }
+   
+     @PutMapping("/{id}/recusar")
+    public ResponseEntity<?> recusar(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-   @PutMapping("/{id}/recusar")
-    public ResponseEntity<?> recusar(@PathVariable Long id,
-                                    @AuthenticationPrincipal Usuario usuarioLogado) {
+        if (userDetails == null) {
+            return ResponseEntity
+                    .status(403)
+                    .body("Usuário não autenticado.");
+        }
 
-        if (usuarioLogado == null)
-            return ResponseEntity.status(403).body("Usuário não autenticado.");
+        Usuario usuarioLogado = usuarioRepository
+                .findByEmail(userDetails.getUsername())
+                .orElseThrow(() ->
+                        new RuntimeException("Usuário não encontrado"));
 
         propostaService.recusar(id, usuarioLogado);
 
-        return ResponseEntity.ok("Proposta recusada. Você pode fazer uma contraproposta.");
+        return ResponseEntity.ok("Proposta recusada com sucesso!");
     }
 
    @PostMapping("/{propostaId}/contraproposta")
