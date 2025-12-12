@@ -122,34 +122,39 @@ public class PropostaService {
 
     
    @Transactional
-    public void enviarContraproposta(Long propostaId, Long produtoId, Usuario usuarioLogado) throws AccessDeniedException {
+    public void enviarContraproposta(Long propostaId, Long produtoId, Usuario usuarioLogado)
+            throws AccessDeniedException {
 
-        Proposta proposta = propostaRepository.findById(propostaId)
+        Proposta original = propostaRepository.findById(propostaId)
             .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
 
-        // Somente o DESTINATÁRIO pode enviar a contraproposta
-        if (!proposta.getDestinatario().getId().equals(usuarioLogado.getId())) {
+        // Somente o destinatário pode enviar contraproposta
+        if (!original.getDestinatario().getId().equals(usuarioLogado.getId())) {
             throw new AccessDeniedException("Você não pode enviar contraproposta para esta proposta");
         }
 
         Produto produto = produtoRepository.findById(produtoId)
             .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
 
-        // Produto precisa ser do usuário que está enviando
         if (!produto.getDono().getId().equals(usuarioLogado.getId())) {
             throw new AccessDeniedException("O produto não pertence ao usuário logado");
         }
 
-        // Criar nova proposta "invertida"
+        //proposta original como respondida
+        original.setStatus(StatusProposta.RESPONDIDA);
+        propostaRepository.save(original);
+
+        // contraproposta
         Proposta contraproposta = new Proposta();
         contraproposta.setProdutoOferecido(produto);
-        contraproposta.setProdutoDesejado(proposta.getProdutoOferecido());
+        contraproposta.setProdutoDesejado(original.getProdutoOferecido());
         contraproposta.setRemetente(usuarioLogado);
-        contraproposta.setDestinatario(proposta.getRemetente());
-        contraproposta.setStatus(StatusProposta.PENDENTE);
+        contraproposta.setDestinatario(original.getRemetente());
+        contraproposta.setStatus(StatusProposta.CONTRAPROPOSTA);
 
         propostaRepository.save(contraproposta);
     }
+
 
 
 

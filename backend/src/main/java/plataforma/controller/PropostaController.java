@@ -1,5 +1,6 @@
 package plataforma.controller;
 
+import java.nio.file.AccessDeniedException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,7 +78,7 @@ public class PropostaController {
             @PathVariable Long propostaId,
             @RequestParam Long produtoId,
             @AuthenticationPrincipal Usuario usuario
-    ) {
+    ) throws AccessDeniedException {
         propostaService.enviarContraproposta(propostaId, produtoId, usuario);
         return ResponseEntity.ok().build();
     }
