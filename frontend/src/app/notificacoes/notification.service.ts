@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 export interface Notificacao {
   id: number;
@@ -15,6 +15,9 @@ export interface Notificacao {
 export class NotificationService {
 
   private apiUrl = 'http://localhost:8080/notificacoes';
+
+  private notificacoesSubject = new BehaviorSubject<Notificacao[]>([]);
+  notificacoes$ = this.notificacoesSubject.asObservable();
 
   constructor(private http: HttpClient) { }
 
@@ -47,20 +50,31 @@ export class NotificationService {
     });
   }
 
+  // ---------- CARREGAR NO SUBJECT ----------
+  carregarNaoLidas() {
+    this.listarNaoLidas().subscribe(data => this.notificacoesSubject.next(data));
+  }
+
   // ---------- MARCAR COMO LIDA ----------
-  marcarComoLida(id: number): Observable<any> {
-    return this.http.put(
+  marcarComoLida(id: number) {
+    return this.http.put<Notificacao>(
       `${this.apiUrl}/${id}/lida`,
-      {}, // body vazio (necessário no PUT)
-      { headers: this.getAuthHeaders() }
+      {}, // body vazio
+      { headers: this.getAuthHeaders() } // ← headers com token
+    ).pipe(
+      tap(() => {
+        const novas = this.notificacoesSubject.getValue().filter(n => +n.id !== +id);
+        this.notificacoesSubject.next(novas);
+      })
     );
   }
 
-  marcarTodasComoLidas(idUsuario: number): Observable<any> {
+  // ---------- MARCAR TODAS COMO LIDAS ----------
+  marcarTodasComoLidas(idUsuario: number) {
     return this.http.put(
       `${this.apiUrl}/usuario/${idUsuario}/marcar-todas`,
       {},
       { headers: this.getAuthHeaders() }
-    );
+    ).pipe(tap(() => this.carregarNaoLidas()));
   }
 }

@@ -7,7 +7,7 @@ import { AuthService } from '../../auth/auth.service';
   selector: 'app-lista-notificacoes',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './lista.component.html',
+  templateUrl: './lista.component.html'
 })
 export class ListaComponent implements OnInit {
 
@@ -20,38 +20,27 @@ export class ListaComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    console.log('ListaComponent iniciado!');
-
     this.auth.getPerfil().subscribe(usuario => {
-      if (!usuario || usuario.id === undefined || usuario.id === null) {
-        console.error("Erro: ID do usuário não encontrado no perfil", usuario);
-        return;
-      }
+      if (!usuario?.id) return;
+      this.usuarioId = usuario.id;
 
-      this.usuarioId = usuario.id;  // ← agora o ID é armazenado
-
-      this.service.listarPorUsuario(this.usuarioId).subscribe(data => {
-        console.log('Notificações recebidas:', data);
-        this.notificacoes = data;
-      });
+      // Carrega notificações e assina BehaviorSubject
+      this.service.carregarNaoLidas();
+      this.service.notificacoes$.subscribe(data => this.notificacoes = data);
     });
   }
 
   marcar(id: number) {
-    this.service.marcarComoLida(id).subscribe(() => {
+    this.service.marcarComoLida(id).subscribe(novaNotificacao => {
+      // Atualiza array local e BehaviorSubject
       this.notificacoes = this.notificacoes.map(n =>
-        n.id === id ? { ...n, lida: true } : n
+        n.id === novaNotificacao.id ? novaNotificacao : n
       );
     });
   }
-
+  
   marcarTodas() {
     if (!this.usuarioId) return;
-
-    this.service.marcarTodasComoLidas(this.usuarioId).subscribe(() => {
-      this.service.listarPorUsuario(this.usuarioId).subscribe(novas => {
-        this.notificacoes = novas;
-      });
-    });
+    this.service.marcarTodasComoLidas(this.usuarioId).subscribe();
   }
 }

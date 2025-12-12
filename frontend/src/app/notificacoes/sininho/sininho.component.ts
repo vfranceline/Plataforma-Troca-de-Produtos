@@ -21,44 +21,26 @@ export class SininhoComponent implements OnInit {
     private notificationService: NotificationService,
     private auth: AuthService,
     private snack: MatSnackBar
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.auth.getPerfil().subscribe(usuario => {
-      if (!usuario.id) {
-        console.error("ID do usuário não definido!", usuario);
-        return;
-      }
-
+      if (!usuario?.id) return;
       this.usuarioId = usuario.id;
-      this.carregarNaoLidas();
+
+      // Carrega notificações e assina BehaviorSubject
+      this.notificationService.carregarNaoLidas();
+      this.notificationService.notificacoes$.subscribe(data => {
+        this.notificacoesNaoLidas = data;
+        localStorage.setItem('notificacoesNaoLidas', JSON.stringify(data));
+      });
     });
   }
 
-  carregarNaoLidas() {
-    this.notificationService.listarNaoLidas()
-      .subscribe(data => {
-        const quantidadeAnterior = this.notificacoesNaoLidas.length;
-
-        this.notificacoesNaoLidas = data;
-
-        // 🔔 Exibe snackbar apenas se chegou nova notificação
-        if (data.length > quantidadeAnterior) {
-          this.snack.open('Você recebeu uma nova notificação!', 'OK', {
-            duration: 3000
-          });
-        }
-      });
-  }
-
   marcarComoLida(id: number) {
-    this.notificationService.marcarComoLida(id)
-      .subscribe(() => {
-        this.snack.open('Notificação marcada como lida.', 'OK', {
-          duration: 3000
-        });
-
-        this.carregarNaoLidas();
-      });
+    this.notificationService.marcarComoLida(id).subscribe(() => {
+      this.snack.open('Notificação marcada como lida.', 'OK', { duration: 3000 });
+      // BehaviorSubject atualiza contador automaticamente
+    });
   }
 }
