@@ -79,9 +79,13 @@ public class PropostaService {
         Proposta p = propostaRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
 
-        if (!p.getDestinatario().getId().equals(usuarioLogado.getId())) {
+       if (
+            !p.getDestinatario().getId().equals(usuarioLogado.getId()) &&
+            !p.getRemetente().getId().equals(usuarioLogado.getId())
+        ) {
             throw new RuntimeException("Você não pode aceitar esta proposta.");
         }
+
 
         if (p.getStatus() != StatusProposta.PENDENTE) {
             throw new RuntimeException("Esta proposta já foi processada.");

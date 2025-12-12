@@ -40,7 +40,6 @@ export class PropostasService {
     return this.http.post(`${this.apiUrl}/${id}/aceitar`, null, { responseType: 'text' });
   }
 
-
   recusar(id: number): Observable<any> {
     return this.http.post(`${this.apiUrl}/${id}/recusar`, null, { responseType: 'text' });
   }
