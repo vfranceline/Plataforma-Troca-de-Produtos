@@ -7,7 +7,7 @@ import { CadastrarProdutoComponent } from './produtos/cadastrar-produto/cadastra
 import { ProdutoDetalhesComponent } from './produtos/listar-produtos/produto-detalhes.component';
 import { MeusProdutosComponent } from './produtos/meus-produtos/meus-produtos.component';
 import { authGuard } from './auth/auth.guard';
-
+import { FavoritosComponent } from './produtos/favoritos/favoritos.component';
 
 export const routes: Routes = [
     { path: 'login', component: LoginComponent },
@@ -15,12 +15,13 @@ export const routes: Routes = [
     { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
 
     { path: 'produtos', component: ListarProdutosComponent },
-    
+
     { path: 'meus-produtos', component: MeusProdutosComponent, canActivate: [authGuard] },
     { path: 'produtos/cadastrar', component: CadastrarProdutoComponent, canActivate: [authGuard] },
     { path: 'produtos/editar/:id', component: CadastrarProdutoComponent, canActivate: [authGuard] },
     { path: 'produtos/detalhes/:id', component: ProdutoDetalhesComponent, canActivate: [authGuard] },
   { path: 'trocas', loadChildren: () => import('./trocas/trocas.module').then(m => m.TrocasModule) },
+    { path: 'me/favoritos', component: FavoritosComponent, canActivate: [authGuard] },
 
     { path: '', redirectTo: 'login', pathMatch: 'full' }
 

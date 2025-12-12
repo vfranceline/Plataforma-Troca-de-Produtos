@@ -56,7 +56,7 @@ export class CadastrarProdutoComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Erro ao buscar dados, mas mantendo na tela:', err);
+        console.error('Erro ao buscar dados: ', err);
         // Não redirecionamos mais aqui, deixamos você na tela
       }
     });
@@ -100,7 +100,6 @@ export class CadastrarProdutoComponent implements OnInit {
         }
       });
     } else {
-      // --- CRIAÇÃO REAL ---
       this.service.criar(produto, this.imagemSelecionada!, email).subscribe({
         next: () => {
           alert('Cadastrado com sucesso!');
@@ -108,7 +107,7 @@ export class CadastrarProdutoComponent implements OnInit {
         },
         error: (err) => {
           console.error(err);
-          alert('Erro do Servidor ao criar: ' + err.status);
+          alert('Erro do ao criar: ' + err.status + ', verifique se todos os campos estão preenchidos corretamente');
         }
       });
     }
