@@ -13,13 +13,17 @@
            Produtos Disponíveis
         </a>
 
-        <a *ngIf="isLoggedIn()" class="nav-link text-white" routerLink="/meus-produtos" routerLinkActive="active" style="cursor: pointer;">
+        <a *ngIf="isLoggedIn()" class="nav-link text-white" routerLink="/meus-produtos" routerLinkActive="active">
            Meus Produtos
         </a>
 
         <a class="btn btn-outline-light btn-sm" routerLink="/produtos/cadastrar">
            Anunciar Agora
         </a>
+
+        <ng-container *ngIf="isLoggedIn()">
+          <app-sininho></app-sininho>
+        </ng-container>
 
         <a *ngIf="isLoggedIn()" class="nav-link text-white" routerLink="/me/favoritos" routerLinkActive="active" style="cursor: pointer;">
             Meus Favoritos
@@ -29,7 +33,7 @@
            Entrar
         </a>
 
-        <button *ngIf="isLoggedIn()" class="btn btn-link nav-link text-white" routerLink="/perfil" routerLinkActive="active" style="text-decoration: none;">
+        <button *ngIf="isLoggedIn()" class="btn btn-link nav-link text-white" routerLink="/perfil" style="text-decoration: none;">
            Meu Perfil
         </button>
 
