@@ -79,18 +79,18 @@ public class ProdutoController {
                 return ResponseEntity.status(403).body("Usuário não autenticado.");
             }
 
-            if (imagem != null && !imagem.isEmpty()) {
-                if (imagem.getSize() > 2 * 1024 * 1024) {
-                    return ResponseEntity.badRequest().body("Imagem muito grande. Máximo 2MB!");
-                }
-                String nomeArquivo = System.currentTimeMillis() + "_" + imagem.getOriginalFilename();
-                Path caminho = Paths.get("uploads/" + nomeArquivo);
-                Files.createDirectories(caminho.getParent());
-                Files.write(caminho, imagem.getBytes());
-                produto.setFoto(caminho.toString());
+            if (imagem == null || imagem.isEmpty()) {
+                return ResponseEntity.badRequest().body("A imagem é obrigatória!");
             }
+            if (imagem.getSize() > 2 * 1024 * 1024) {
+                return ResponseEntity.badRequest().body("Imagem muito grande. Máximo 2MB!");
+            }
+            String nomeArquivo = System.currentTimeMillis() + "_" + imagem.getOriginalFilename();
+            Path caminho = Paths.get("uploads/" + nomeArquivo);
+            Files.createDirectories(caminho.getParent());
+            Files.write(caminho, imagem.getBytes());
+            produto.setFoto(caminho.toString());
 
-            // O dono agora é pego do Token, não do parametro
             produto.setDono(usuarioLogado);
             
             return ResponseEntity.ok(produtoRepository.save(produto));
