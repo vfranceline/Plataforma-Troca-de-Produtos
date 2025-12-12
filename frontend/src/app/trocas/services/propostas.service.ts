@@ -52,10 +52,16 @@ export class PropostasService {
     return this.http.put(`${this.apiUrl}/${id}/confirmar`, {}, this.getHeaders());
   }
 
-  /**  Enviar contraproposta */
-  enviarContraproposta(id: number, body: any): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}/contraproposta`, body, this.getHeaders());
+
+  enviarContraproposta(propostaId: number, produtoId: number) {
+    return this.http.post(
+      `http://localhost:8080/propostas/${propostaId}/contraproposta?produtoId=${produtoId}`,
+      {},
+      this.getHeaders()
+    ); ;
   }
+
+
 
   cancelar(id: number): Observable<any> {
     return this.http.put(`${this.apiUrl}/${id}/cancelar`, {}, this.getHeaders());

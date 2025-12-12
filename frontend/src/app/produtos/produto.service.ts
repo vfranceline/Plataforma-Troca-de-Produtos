@@ -79,5 +79,14 @@ export class ProdutoService {
   }
 
 
+  enviarContraproposta(propostaId: number, produtoId: number) {
+    return this.http.post(
+      `http://localhost:8080/propostas/${propostaId}/contraproposta?produtoId=${produtoId}`,
+      {},
+      { headers: this.getHeaders() }
+    );
+  }
+
+
 }
 

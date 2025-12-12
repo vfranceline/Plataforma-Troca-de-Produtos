@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { PropostasService } from '../services/propostas.service';
 import { Proposta } from '../proposta.model';
 import { AuthService } from '../../auth/auth.service';
+import { ProdutoService } from '../../produtos/produto.service';
 
 @Component({
   selector: 'app-recebidas',
@@ -12,39 +13,50 @@ import { AuthService } from '../../auth/auth.service';
 export class RecebidasComponent implements OnInit {
 
   propostas: Proposta[] = [];
+  produtosUsuario: any[] = [];
+  propostaAbertaParaContraproposta: number | null = null;
+  propostaSelecionadaId: number | null = null;
+  produtoSelecionadoId: number | null = null;
 
   constructor(
-    private propostasService: PropostasService,
-    private auth: AuthService
+    private readonly propostasService: PropostasService,
+    private readonly produtosService: ProdutoService,
+    private readonly auth: AuthService
   ) {}
 
   ngOnInit(): void {
     this.carregarPropostas();
+    this.carregarProdutosUsuario();
   }
 
   carregarPropostas() {
     this.propostasService.getRecebidas().subscribe({
-      next: (data) => {
-        console.log("Recebidas:", data);
-        this.propostas = data;
-      },
-      error: (err) => console.error("Erro:", err)
+      next: (data) => this.propostas = data,
+      error: (err) => console.error("Erro ao carregar recebidas:", err)
     });
   }
 
-
+  carregarProdutosUsuario() {
+    this.auth.getUserId().subscribe({
+      next: (userId) => {
+        this.produtosService.getByUsuario(userId).subscribe({
+          next: (data) => this.produtosUsuario = data,
+          error: (err) => console.error("Erro ao carregar produtos:", err)
+        });
+      },
+      error: (err) => console.error("Erro ao obter ID:", err)
+    });
+  }
 
   aceitar(id: number) {
     this.propostasService.aceitar(id).subscribe({
       next: () => {
         alert("Proposta aceita!");
-        this.carregarPropostas(); // <--- recarrega do backend
+        this.carregarPropostas();
       },
       error: (err) => console.error("Erro ao aceitar:", err)
     });
   }
-
-
 
   recusar(id: number) {
     this.propostasService.recusar(id).subscribe({
@@ -55,5 +67,45 @@ export class RecebidasComponent implements OnInit {
       error: (err) => console.error("Erro ao recusar:", err)
     });
   }
+
+  abrirContraproposta(propostaId: number) {
+    this.propostaAbertaParaContraproposta = propostaId;
+  }
+
+  enviarContraproposta(propostaId: number, produtoId: number) {
+    this.propostasService.enviarContraproposta(propostaId, produtoId).subscribe({
+      next: () => {
+        alert("Contraproposta enviada!");
+        this.propostaAbertaParaContraproposta = null;
+        this.carregarPropostas();
+      },
+      error: (err) => {
+        console.error("Erro ao enviar contraproposta:", err);
+        alert("Não foi possível enviar.");
+      }
+    });
+  }
+
+  confirmarContraproposta() {
+    if (!this.propostaSelecionadaId || !this.produtoSelecionadoId) {
+      alert("Selecione um produto.");
+      return;
+    }
+
+    this.propostasService.enviarContraproposta(
+      this.propostaSelecionadaId,
+      this.produtoSelecionadoId
+    ).subscribe({
+      next: () => {
+        alert("Contraproposta enviada!");
+        this.carregarPropostas();
+      },
+      error: (err) => {
+        console.error("Erro ao enviar contraproposta:", err);
+        alert("Não foi possível enviar.");
+      }
+    });
+  }
+
 
 }

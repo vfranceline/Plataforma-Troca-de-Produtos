@@ -1,10 +1,31 @@
-<h2>Propostas Recebidas</h2>
+<div *ngFor="let p of propostas" class="card">
 
-<ul>
-  <li *ngFor="let p of propostas">
-    <strong>ID:</strong> {{ p.id }} -
-    <strong>Status:</strong> {{ p.status }}
-    <button (click)="aceitar(p.id)">Aceitar</button>
-    <button (click)="recusar(p.id)">Recusar</button>
-  </li>
-</ul>
+  <h3>Proposta recebida</h3>
+
+  <p><strong>Produto desejado:</strong> {{ p.produtoDesejado.nome }}</p>
+  <p><strong>Produto oferecido:</strong> {{ p.produtoOferecido.nome }}</p>
+  <p><strong>Status:</strong> {{ p.status }}</p>
+
+  <button (click)="aceitar(p.id)" *ngIf="p.status === 'PENDENTE'">Aceitar</button>
+  <button (click)="recusar(p.id)" *ngIf="p.status === 'PENDENTE'">Recusar</button>
+
+  <button (click)="abrirContraproposta(p.id)">
+    Enviar contraproposta
+  </button>
+
+  <div *ngIf="propostaAbertaParaContraproposta === p.id" style="margin-top: 10px;">
+
+    <label for="produtoSelecionado">Selecione o produto para oferecer:</label>
+    <select id="produtoSelecionado" #produtoSelecionado>
+      <option *ngFor="let prod of produtosUsuario" [value]="prod.id">
+        {{ prod.nome }}
+      </option>
+    </select>
+
+    <button (click)="enviarContraproposta(p.id, +produtoSelecionado.value)">
+      Confirmar Contraproposta
+    </button>
+
+  </div>
+
+</div>

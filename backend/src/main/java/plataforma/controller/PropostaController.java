@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import plataforma.dto.PropostaDTO;
@@ -59,7 +60,7 @@ public class PropostaController {
         return ResponseEntity.ok("Proposta aceita com sucesso!");
     }
 
-    @PutMapping("/{id}/recusar")
+   @PutMapping("/{id}/recusar")
     public ResponseEntity<?> recusar(@PathVariable Long id,
                                     @AuthenticationPrincipal Usuario usuarioLogado) {
 
@@ -67,7 +68,20 @@ public class PropostaController {
             return ResponseEntity.status(403).body("Usuário não autenticado.");
 
         propostaService.recusar(id, usuarioLogado);
-        return ResponseEntity.ok("Proposta recusada com sucesso!");
+
+        return ResponseEntity.ok("Proposta recusada. Você pode fazer uma contraproposta.");
     }
+
+   @PostMapping("/{propostaId}/contraproposta")
+    public ResponseEntity<?> enviar(
+            @PathVariable Long propostaId,
+            @RequestParam Long produtoId,
+            @AuthenticationPrincipal Usuario usuario
+    ) {
+        propostaService.enviarContraproposta(propostaId, produtoId, usuario);
+        return ResponseEntity.ok().build();
+    }
+
+
 
 }
