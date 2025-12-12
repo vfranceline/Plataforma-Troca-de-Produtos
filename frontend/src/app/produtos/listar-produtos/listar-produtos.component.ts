@@ -15,88 +15,68 @@ import { AuthService } from '../../auth/auth.service';
 })
 export class ListarProdutosComponent implements OnInit {
   private service = inject(ProdutoService);
-  private route = inject(ActivatedRoute);
   private authService = inject(AuthService);
 
   produtos: Produto[] = [];
-  favoritos: number[] = [];
+  idsFavoritos: Set<number> = new Set(); // Usando Set para busca rápida O(1)
 
   meuId: number | undefined;
-  emailUsuarioLogado: string | null = null;  // verificar dono
+  estaLogado: boolean = false;
 
   filtroNome: string = '';
   filtroCategoria: string = '';
 
   ngOnInit() {
-    this.emailUsuarioLogado = localStorage.getItem('user_email');
-    this.carregarFavoritos();
+    this.estaLogado = this.authService.isAuthenticated();
+    this.carregarProdutos();
 
-    if(this.authService.isAuthenticated()){
-      this.authService.getPerfil().subscribe({
-        next: (usuario) => {
-          this.meuId = usuario.id;
-          this.carregarProdutos();
-        },
-        error: () => this.carregarProdutos()
-      });
-    } else {
-      this.carregarProdutos();
+    // Se estiver logado, carrega os favoritos reais do banco
+    if (this.estaLogado) {
+      this.carregarFavoritosDoBackend();
     }
   }
 
-  carregarProdutos(donoId?: number) {
-    this.service.listar(this.filtroNome, this.filtroCategoria, donoId, this.meuId).subscribe({
-      next: (dados: Produto[]) => {
-        this.produtos = dados;
-      },
-      error: (e: any) => console.error(e)
+  carregarProdutos() {
+    this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
+      next: (dados) => this.produtos = dados,
+      error: (e) => console.error(e)
     });
   }
 
-  // Verifica se o produto é do usuário logado
-  isDono(produto: Produto): boolean {
-    if (!this.emailUsuarioLogado || !produto.dono) return false;
-    return produto.dono.email === this.emailUsuarioLogado;
-  }
-
-  excluirProduto(id: number) {
-    if (confirm('Tem certeza que deseja excluir este produto?')) {
-      this.service.excluir(id).subscribe({
-        next: () => {
-          alert('Produto excluído com sucesso!');
-          this.carregarProdutos(); // atualiza lista
-        },
-        error: (err) => {
-          console.error(err);
-          alert('Erro ao excluir. Verifique se você é o dono.');
-        }
-      });
-    }
-  }
-
-  aplicarFiltros() {
-    this.service.listar(this.filtroNome, this.filtroCategoria).subscribe(dados => this.produtos = dados);
+  carregarFavoritosDoBackend() {
+    this.service.listarFavoritos().subscribe({
+      next: (favoritos) => {
+        // Mapeia apenas os IDs para saber quais pintar de vermelho
+        this.idsFavoritos = new Set(favoritos.map(p => p.id));
+      },
+      error: (err) => console.error('Erro ao carregar favoritos', err)
+    });
   }
 
   toggleFavorito(id: number) {
-    if (!id) return;
-    if (this.favoritos.includes(id)) {
-      this.favoritos = this.favoritos.filter(fav => fav !== id);
-    } else {
-      this.favoritos.push(id);
+    if (!this.estaLogado) {
+      alert('Faça login para favoritar produtos!');
+      return;
     }
-    localStorage.setItem('meus_favoritos', JSON.stringify(this.favoritos));
-  }
 
-  carregarFavoritos() {
-    const dados = localStorage.getItem('meus_favoritos');
-    if (dados) {
-      this.favoritos = JSON.parse(dados);
+    if (this.idsFavoritos.has(id)) {
+      // Remover
+      this.service.removerFavorito(id).subscribe(() => {
+        this.idsFavoritos.delete(id); // Atualiza visualmente instantaneamente
+      });
+    } else {
+      // Adicionar
+      this.service.adicionarFavorito(id).subscribe(() => {
+        this.idsFavoritos.add(id); // Atualiza visualmente instantaneamente
+      });
     }
   }
 
   favorito(id: number): boolean {
-    if (!id) return false;
-    return this.favoritos.includes(id);
+    return this.idsFavoritos.has(id);
+  }
+
+  aplicarFiltros() {
+    this.carregarProdutos();
   }
 }

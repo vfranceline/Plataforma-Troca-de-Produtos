@@ -1,14 +1,14 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
   <div class="container">
     <a class="navbar-brand" routerLink="/produtos" style="cursor: pointer;">Foguetinho Trocas</a>
-    
+
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
       <div class="navbar-nav ms-auto gap-3 align-items-center">
-        
+
         <a class="nav-link text-white" routerLink="/produtos" routerLinkActive="active" style="cursor: pointer;">
            Produtos Disponíveis
         </a>
@@ -19,6 +19,10 @@
 
         <a class="btn btn-outline-light btn-sm" routerLink="/produtos/cadastrar">
            Anunciar Agora
+        </a>
+
+        <a *ngIf="isLoggedIn()" class="nav-link text-white" routerLink="/me/favoritos" routerLinkActive="active" style="cursor: pointer;">
+            Meus Favoritos
         </a>
 
         <a *ngIf="!isLoggedIn()" class="nav-link text-white" routerLink="/login">

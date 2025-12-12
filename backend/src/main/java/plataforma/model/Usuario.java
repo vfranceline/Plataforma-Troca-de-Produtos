@@ -1,11 +1,22 @@
 package plataforma.model;
 
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Usuario {
@@ -31,6 +42,27 @@ public class Usuario {
     //TODO
     // @OneToMany(mappedBy = "usuario")
     // private List<Proposta> historicoTrocas;
+
+    @ManyToMany
+    @JoinTable(
+        name = "tb_favoritos",
+        joinColumns = @JoinColumn(name = "usuario_id"),
+        inverseJoinColumns = @JoinColumn(name = "produto_id")
+    )
+
+    @JsonIgnore 
+    private Set<Produto> favoritos = new HashSet<>();
+
+    public Set<Produto> getFavoritos() { return favoritos; }
+    public void setFavoritos(Set<Produto> favoritos) { this.favoritos = favoritos; }
+    
+    public void adicionarFavorito(Produto produto) {
+        this.favoritos.add(produto);
+    }
+    
+    public void removerFavorito(Produto produto) {
+        this.favoritos.remove(produto);
+    }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
