@@ -2,13 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { NotificationService, Notificacao } from '../notification.service';
 import { AuthService } from '../../auth/auth.service';
 import { CommonModule } from '@angular/common';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { RouterModule } from '@angular/router';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-sininho',
   standalone: true,
-  imports: [CommonModule, MatSnackBarModule, RouterModule],
+  imports: [CommonModule, RouterModule, MatSnackBarModule],
   templateUrl: './sininho.component.html',
   styleUrls: ['./sininho.component.css']
 })
@@ -33,14 +33,11 @@ export class SininhoComponent implements OnInit {
       this.notificationService.notificacoes$.subscribe(data => {
         this.notificacoesNaoLidas = data;
         localStorage.setItem('notificacoesNaoLidas', JSON.stringify(data));
-      });
-    });
-  }
 
-  marcarComoLida(id: number) {
-    this.notificationService.marcarComoLida(id).subscribe(() => {
-      this.snack.open('Notificação marcada como lida.', 'OK', { duration: 3000 });
-      // BehaviorSubject atualiza contador automaticamente
+        if (data.length > 0) {
+          this.snack.open(`Você possui ${data.length} notificações não lidas.`, 'OK', { duration: 4000 });
+        }
+      });
     });
   }
 }
