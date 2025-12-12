@@ -1,0 +1,10 @@
+<h2>Propostas Recebidas</h2>
+
+<ul>
+  <li *ngFor="let p of propostas">
+    <strong>ID:</strong> {{ p.id }} -
+    <strong>Status:</strong> {{ p.status }}
+    <button (click)="aceitar(p.id)">Aceitar</button>
+    <button (click)="recusar(p.id)">Recusar</button>
+  </li>
+</ul>
