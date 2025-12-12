@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Meus Itens Favoritos</h2>
+
+  <div *ngIf="produtos.length === 0" class="alert alert-warning">
+    Você ainda não tem produtos favoritos.
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let p of produtos">
+      <div class="card h-100 shadow-sm">
+
+        <div class="card-img-top bg-light d-flex align-items-center justify-content-center overflow-hidden" style="height: 200px;">
+           <img *ngIf="p.foto" [src]="'http://localhost:8080/' + p.foto" class="w-100 h-100 object-fit-cover">
+           <span *ngIf="!p.foto" class="text-muted">Sem Foto</span>
+        </div>
+
+        <div class="card-body">
+          <h5 class="card-title">{{ p.nome }}</h5>
+          <p class="card-text text-muted">{{ p.descricao | slice:0:50 }}...</p>
+        </div>
+
+        <div class="card-footer bg-white d-flex gap-2">
+            <a [routerLink]="['/produtos/detalhes', p.id]" class="btn btn-primary flex-grow-1 btn-sm">
+              Ver favorito
+            </a>
+            <button (click)="removerFavorito(p.id)" class="btn btn-outline-danger btn-sm">
+              Remover favorito
+            </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
