@@ -35,28 +35,24 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
-            // Configura o CORS (Cross-Origin Resource Sharing) para permitir que o Angular acesse o Backend
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            // Desabilita CSRF pois estamos usando autenticação via Token (Stateless), não via Sessão/Cookies
             .csrf(csrf -> csrf.disable())
-            // Define que a aplicação não guardará estado/sessão do usuário no servidor (Stateless)
+            .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.disable())) // necessário para H2
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(req -> {
-                // 1. Permite requisições OPTIONS (Preflight) globalmente - Essencial para evitar erros de CORS em PUT/DELETE
                 req.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
-                
-                // 2. Libera endpoints públicos (Login, Registro e visualização de Produtos)
                 req.requestMatchers(HttpMethod.POST, "/auth/**").permitAll();
                 req.requestMatchers(HttpMethod.GET, "/produtos/**").permitAll();
-                req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll(); // Libera acesso às imagens
-
-                // 3. Qualquer outra rota exige que o usuário esteja autenticado (Token válido)
-                req.anyRequest().authenticated(); 
+                req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll();
+                
+                req.requestMatchers("/h2-console/**").permitAll(); // LIBERA H2
+                
+                req.anyRequest().authenticated();
             })
-            // Adiciona nosso filtro de Token ANTES do filtro padrão de usuário/senha do Spring
             .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
             .build();
     }
+    
 
     /**
      * Configuração detalhada do CORS

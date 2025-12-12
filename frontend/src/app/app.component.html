@@ -8,12 +8,12 @@
 
     <div class="collapse navbar-collapse" id="navbarNav">
       <div class="navbar-nav ms-auto gap-3 align-items-center">
-        
-        <a class="nav-link text-white" routerLink="/produtos" routerLinkActive="active" style="cursor: pointer;">
+
+        <a class="nav-link text-white" routerLink="/produtos" routerLinkActive="active">
            Produtos Disponíveis
         </a>
 
-        <a *ngIf="isLoggedIn()" class="nav-link text-white" routerLink="/meus-produtos" routerLinkActive="active" style="cursor: pointer;">
+        <a *ngIf="isLoggedIn()" class="nav-link text-white" routerLink="/meus-produtos" routerLinkActive="active">
            Meus Produtos
         </a>
 
@@ -21,11 +21,15 @@
            Anunciar Agora
         </a>
 
+        <ng-container *ngIf="isLoggedIn()">
+          <app-sininho></app-sininho>
+        </ng-container>
+
         <a *ngIf="!isLoggedIn()" class="nav-link text-white" routerLink="/login">
            Entrar
         </a>
 
-        <button *ngIf="isLoggedIn()" class="btn btn-link nav-link text-white" routerLink="/perfil" routerLinkActive="active" style="text-decoration: none;">
+        <button *ngIf="isLoggedIn()" class="btn btn-link nav-link text-white" routerLink="/perfil" style="text-decoration: none;">
            Meu Perfil
         </button>
 
