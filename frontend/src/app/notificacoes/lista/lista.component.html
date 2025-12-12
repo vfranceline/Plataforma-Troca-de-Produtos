@@ -1,0 +1,40 @@
+<div class="container mt-3">
+
+  <h3 class="mb-3">Notificações</h3>
+
+  <!-- Botão para marcar todas -->
+  <button 
+    class="btn btn-primary mb-3"
+    (click)="marcarTodas()"
+    [disabled]="notificacoes.length === 0">
+    Marcar todas como lidas
+  </button>
+
+  <!-- Se não houver notificações -->
+  <div *ngIf="notificacoes.length === 0" class="alert alert-info">
+    Nenhuma notificação encontrada.
+  </div>
+
+  <!-- Lista de notificações -->
+  <ul class="list-group">
+    <li 
+      *ngFor="let n of notificacoes" 
+      class="list-group-item d-flex justify-content-between align-items-center">
+
+      <div>
+        <strong>{{ n.mensagem }}</strong>
+        <br>
+        <small *ngIf="n.lida" class="text-success">✔ Lida</small>
+      </div>
+
+      <button 
+        *ngIf="!n.lida"
+        class="btn btn-sm btn-outline-success"
+        (click)="marcar(n.id)">
+        Marcar como lida
+      </button>
+
+    </li>
+  </ul>
+
+</div>

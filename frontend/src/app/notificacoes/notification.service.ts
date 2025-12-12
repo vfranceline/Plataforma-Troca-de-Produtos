@@ -18,28 +18,49 @@ export class NotificationService {
 
   constructor(private http: HttpClient) { }
 
+  // ---------- HEADERS COM TOKEN ----------
   private getAuthHeaders(): HttpHeaders {
-    const token = localStorage.getItem('token'); 
+    const token = localStorage.getItem('token');
     return new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
   }
 
+  // ---------- LISTAR TODAS ----------
   listarTodas(): Observable<Notificacao[]> {
-    return this.http.get<Notificacao[]>(this.apiUrl);
+    return this.http.get<Notificacao[]>(this.apiUrl, {
+      headers: this.getAuthHeaders()
+    });
   }
 
-  listarPorUsuario(usuario: string): Observable<Notificacao[]> {
-    return this.http.get<Notificacao[]>(`${this.apiUrl}/usuario/${usuario}`);
+  // ---------- LISTAR POR USUÁRIO ----------
+  listarPorUsuario(id: number): Observable<Notificacao[]> {
+    return this.http.get<Notificacao[]>(`${this.apiUrl}/usuario/${id}`, {
+      headers: this.getAuthHeaders()
+    });
   }
 
+  // ---------- LISTAR NÃO LIDAS ----------
   listarNaoLidas(): Observable<Notificacao[]> {
     return this.http.get<Notificacao[]>(`${this.apiUrl}/nao-lidas`, {
       headers: this.getAuthHeaders()
     });
-  }  
+  }
 
-  marcarComoLida(id: number): Observable<Notificacao> {
-    return this.http.put<Notificacao>(`${this.apiUrl}/${id}/lida`, {});
+  // ---------- MARCAR COMO LIDA ----------
+  marcarComoLida(id: number): Observable<any> {
+    return this.http.put(
+      `${this.apiUrl}/${id}/lida`,
+      {}, // body vazio (necessário no PUT)
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
+  marcarTodasComoLidas(idUsuario: number): Observable<any> {
+    return this.http.put(
+      `${this.apiUrl}/usuario/${idUsuario}/marcar-todas`,
+      {},
+      { headers: this.getAuthHeaders() }
+    );
   }
 }

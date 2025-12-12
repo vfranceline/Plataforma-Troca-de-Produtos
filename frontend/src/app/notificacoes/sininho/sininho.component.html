@@ -1,32 +1,51 @@
-<div class="dropdown">
+<li class="nav-item dropdown">
 
-  <button class="btn btn-outline-secondary position-relative" type="button" id="dropdownNotificacoes"
-    data-bs-toggle="dropdown" aria-expanded="false" (click)="carregarNaoLidas()">
-    <i class="material-icons">notifications</i>
+  <button 
+    class="btn position-relative p-0 border-0 bg-transparent nav-link" 
+    id="dropdownNotificacoes" 
+    data-bs-toggle="dropdown" 
+    aria-expanded="false" 
+    title="Notificações"
+  >
+    <span class="material-icons-outlined fs-4 text-white">
+      notifications_none
+    </span>
 
-    <span *ngIf="notificacoesNaoLidas.length > 0"
+    <span 
+      *ngIf="notificacoesNaoLidas.length > 0"
       class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-      [attr.aria-label]="notificacoesNaoLidas.length + ' notificações não lidas'">
+    >
       {{ notificacoesNaoLidas.length }}
-      <span class="visually-hidden">notificações não lidas</span>
     </span>
   </button>
 
-  <ul class="dropdown-menu dropdown-menu-end mt-2" aria-labelledby="dropdownNotificacoes">
 
-    <li *ngIf="notificacoesNaoLidas.length === 0" class="dropdown-item text-muted text-center nao-lida">
-      Nenhuma notificação nova
+  <ul 
+    class="dropdown-menu dropdown-menu-end" 
+    aria-labelledby="dropdownNotificacoes"
+    style="min-width: 250px;" 
+  >
+
+    <li *ngIf="notificacoesNaoLidas.length === 0">
+      <span class="dropdown-item-text text-muted text-center">
+        Nenhuma notificação nova
+      </span>
     </li>
 
-    <li *ngFor="let n of notificacoesNaoLidas" class="dropdown-item dropdown-item-custom">
-      <a href="#" class="text-decoration-none text-dark">{{ n.mensagem }}</a>
+    <li *ngFor="let n of notificacoesNaoLidas">
+      <a class="dropdown-item text-wrap" style="white-space: normal;">{{ n.mensagem }}</a>
     </li>
 
     <li *ngIf="notificacoesNaoLidas.length > 0">
       <hr class="dropdown-divider">
     </li>
-    <li *ngIf="notificacoesNaoLidas.length > 0">
-      <a class="dropdown-item text-center" href="/notificacoes">Ver Todas</a>
+
+    <li>
+      <a class="dropdown-item text-center fw-bold" routerLink="/notificacoes">
+        Ver Todas
+      </a>
     </li>
+
   </ul>
-</div>
+
+</li>
