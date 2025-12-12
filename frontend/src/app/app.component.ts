@@ -2,11 +2,12 @@ import { Component, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, Router } from '@angular/router'; 
 import { CommonModule } from '@angular/common'; 
 import { SininhoComponent } from './notificacoes/sininho/sininho.component';
+import { AvaliacaoComponent } from './notificacoes/avaliacao/avaliacao.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, CommonModule, SininhoComponent], 
+  imports: [RouterOutlet, RouterLink, CommonModule, SininhoComponent, AvaliacaoComponent], 
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

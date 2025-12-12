@@ -1,0 +1,29 @@
+<div class="card shadow p-4 mx-auto" style="max-width: 400px;">
+  
+  <h5 class="text-center mb-3">Avaliar</h5>
+
+  <div class="d-flex justify-content-center mb-3">
+    <span 
+      *ngFor="let n of [1,2,3,4,5]" 
+      (click)="selecionarEstrela(n)" 
+      class="fs-1 mx-1"
+      style="cursor: pointer; color: #f5c518;"
+    >
+      {{ n <= estrelasSelecionadas ? '★' : '☆' }}
+    </span>
+  </div>
+
+  <div class="mb-3">
+    <textarea 
+      class="form-control"
+      [(ngModel)]="comentario" 
+      placeholder="Escreva um comentário (opcional)" 
+      rows="4">
+    </textarea>
+  </div>
+
+  <button class="btn btn-primary w-100 py-2" (click)="enviarAvaliacao()">
+    Enviar Avaliação
+  </button>
+
+</div>
