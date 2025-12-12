@@ -4,7 +4,7 @@ import { AuthService } from '../../auth/auth.service';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-
+import { filter, switchMap, take, pairwise, startWith } from 'rxjs';
 @Component({
   selector: 'app-sininho',
   standalone: true,
@@ -15,7 +15,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 export class SininhoComponent implements OnInit {
 
   notificacoesNaoLidas: Notificacao[] = [];
-  usuarioId!: number;
+  usuarioId?: number;
 
   constructor(
     private notificationService: NotificationService,
@@ -24,20 +24,36 @@ export class SininhoComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.auth.getPerfil().subscribe(usuario => {
-      if (!usuario?.id) return;
-      this.usuarioId = usuario.id;
+    // 1️⃣ Espera o usuário logar
+    this.auth.getPerfil().pipe(
+      filter(usuario => !!usuario?.id),
+      take(1),
+      switchMap(usuario => {
+        if (!usuario?.id) throw new Error('Usuário inválido');
+        this.usuarioId = usuario.id; // TS sabe que é number
+        this.notificationService.carregarNaoLidas();
+        return this.notificationService.notificacoes$;
+      })
+    )
+      .pipe(
+        startWith([] as Notificacao[]), // para poder comparar com estado inicial vazio
+        pairwise() // pega [anterior, atual] a cada emissão
+      )
+      .subscribe(([prev, curr]) => {
+        this.notificacoesNaoLidas = curr;
+        localStorage.setItem('notificacoesNaoLidas', JSON.stringify(curr));
 
-      // Carrega notificações e assina BehaviorSubject
-      this.notificationService.carregarNaoLidas();
-      this.notificationService.notificacoes$.subscribe(data => {
-        this.notificacoesNaoLidas = data;
-        localStorage.setItem('notificacoesNaoLidas', JSON.stringify(data));
-
-        if (data.length > 0) {
-          this.snack.open(`Você possui ${data.length} notificações não lidas.`, 'OK', { duration: 4000 });
+        // 3️⃣ Verifica novas notificações
+        const novas = curr.filter(n => !prev.some(p => p.id === n.id));
+        if (novas.length > 0) {
+          this.snack.open(`Você possui ${novas.length} novas notificações.`, 'OK', { duration: 4000 });
         }
       });
+
+    // 4️⃣ Assinatura contínua para atualizar badge do sino
+    this.notificationService.notificacoes$.subscribe(data => {
+      this.notificacoesNaoLidas = data;
+      localStorage.setItem('notificacoesNaoLidas', JSON.stringify(data));
     });
   }
 }
