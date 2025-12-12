@@ -7,6 +7,7 @@ import { Produto } from './produto.model';
   providedIn: 'root'
 })
 export class ProdutoService {
+
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:8080/produtos';
 
@@ -70,5 +71,13 @@ export class ProdutoService {
     // 4. Enviamos o header com o token
     return this.http.delete<void>(`${this.apiUrl}/${id}`, { headers: this.getHeaders() });
   }
+
+    getByUsuario(userId: number): Observable<any> {
+    return this.http.get(`http://localhost:8080/produtos/usuario/${userId}`, {
+      headers: this.getHeaders()
+    });
+  }
+
+
 }
 
