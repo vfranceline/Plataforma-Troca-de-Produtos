@@ -24,4 +24,6 @@ export const routes: Routes = [
     { path: 'notificacoes', component: ListaComponent, canActivate: [authGuard] },
 
     { path: '', redirectTo: 'login', pathMatch: 'full' }
-];
+
+
+  ];

@@ -4,6 +4,16 @@
     <a routerLink="/produtos/cadastrar" class="btn btn-success">
       + Anunciar Produto
     </a>
+    <div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+    Pedidos de Troca
+  </button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" routerLink="/trocas/recebidas">Propostas Recebidas</a></li>
+    <li><a class="dropdown-item" routerLink="/trocas/enviadas">Propostas Enviadas</a></li>
+  </ul>
+</div>
+
   </div>
 
   <div class="card p-3 mb-4 bg-light">
@@ -59,12 +69,31 @@
              Vendedor: {{ p.dono.nome }}
           </small>
         </div>
+          <span
+          class="badge"
+          [ngClass]="{
+            'bg-success': p.status === 'DISPONIVEL',
+            'bg-warning': p.status === 'EM_NEGOCIACAO',
+            'bg-danger': p.status === 'TROCADO'
+          }">
+          {{ p.status }}
+        </span>
 
         <div class="card-footer bg-white border-top-0">
             <a [routerLink]="['/produtos/detalhes', p.id]"
                class="btn btn-outline-primary w-100 btn-sm">
                Ver Detalhes
             </a>
+
+          <a *ngIf="!isDono(p)"
+            [routerLink]="['/trocas/criar', p.id]"
+            [queryParams]="{ desejado: p.id }"
+            class="btn btn-success w-100 btn-sm mt-2">
+            Trocar
+          </a>
+
+
+
         </div>
       </div>
     </div>

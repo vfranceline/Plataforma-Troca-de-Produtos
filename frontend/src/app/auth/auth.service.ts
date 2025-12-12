@@ -29,7 +29,7 @@ export class AuthService{
         const headers = new HttpHeaders({
             'Authorization': `Bearer ${token}`
         });
-        
+
         // faz a requisição mandando o token pro backend saber quem somos
         return this.http.get<Usuario>(`${this.apiUrl}/usuarios/me`, { headers });
     }
@@ -50,16 +50,20 @@ export class AuthService{
     /**
      * Verifica se existe um usuário logado checando se há um token no LocalStorage.
      * Usado principalmente pelo AuthGuard para proteger rotas.
-     */    
+     */
     isAuthenticated(): boolean {
         const token = localStorage.getItem('token')
         return !!token; //true se tiver token, falso caso nn tenha
     }
 
+    login(email: string, senha: string): Observable<any> {
+      return this.http.post(`${this.apiUrl}/login`, { email, senha });
+    }
+
     /**
      * Realiza o logout do usuário.
      * Limpa os dados do navegador e redireciona para o login.
-     */    
+     */
     logout(): void {
         localStorage.removeItem('token');
         localStorage.removeItem('user_email');
