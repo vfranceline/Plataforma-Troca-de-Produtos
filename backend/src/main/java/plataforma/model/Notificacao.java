@@ -1,4 +1,7 @@
 package plataforma.model;
+
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -9,12 +12,20 @@ public class Notificacao {
     private Long id;
 
     private Long usuarioDestino;
-
     private String mensagem;
-
     private boolean lida = false;
+    private LocalDateTime dataExpiracao;
 
-    public Notificacao() {}
+    public LocalDateTime getDataExpiracao() {
+        return dataExpiracao;
+    }
+
+    public void setDataExpiracao(LocalDateTime dataExpiracao) {
+        this.dataExpiracao = dataExpiracao;
+    }
+
+    public Notificacao() {
+    }
 
     public Notificacao(Long usuarioDestino, String mensagem) {
         this.usuarioDestino = usuarioDestino;
@@ -52,4 +63,3 @@ public class Notificacao {
         this.lida = lida;
     }
 }
-

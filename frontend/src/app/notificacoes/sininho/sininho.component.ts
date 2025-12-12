@@ -60,23 +60,18 @@ export class SininhoComponent implements OnInit {
   }
 
   verificarVencidas() {
+    console.log("Verificando notificações vencidas!");
     const agora = new Date().getTime();
 
     const vencidas = this.notificacoesNaoLidas.filter(n => {
       if (!n.dataExpiracao) return false;
-      const expiracao = new Date(n.dataExpiracao).getTime();
+      const expiracao = new Date(n.dataExpiracao.replace(' ', 'T')).getTime();
       return expiracao < agora && !n.lida;
     });
 
-    vencidas.forEach(n => {
-      this.snack.open(`Tarefa / proposta expirou: ${n.mensagem}`, 'OK', { duration: 4000 });
-    });
-
-    // Remover do array local e atualizar LocalStorage
     if (vencidas.length > 0) {
-      this.notificacoesNaoLidas = this.notificacoesNaoLidas.filter(n => !vencidas.includes(n));
-      localStorage.setItem('notificacoesNaoLidas', JSON.stringify(this.notificacoesNaoLidas));
-    }
+      const mensagens = vencidas.map(n => n.mensagem).join(', ');
+      this.snack.open(`Propostas vencidas: ${mensagens}`, 'OK', { duration: 5000 });
+    }    
   }
-
 }
