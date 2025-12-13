@@ -22,11 +22,6 @@ public class NotificacaoService {
         return notificacaoRepository.save(notificacao);
     }
 
-    // Listar todas as notificações
-    public List<Notificacao> listarTodas() {
-        return notificacaoRepository.findAll();
-    }
-
     // Listar notificações de um usuário
     public List<Notificacao> listarPorUsuario(Long usuarioDestino) {
         return notificacaoRepository.findByUsuarioDestino(usuarioDestino);
@@ -57,5 +52,20 @@ public class NotificacaoService {
         }
 
         notificacaoRepository.saveAll(notificacoes);
+    }
+
+    public void marcarAvaliacaoComoResolvida(
+            Long idUsuario,
+            Long idProposta) {
+
+        notificacaoRepository
+                .findByUsuarioDestinoAndTipoAndReferenciaId(
+                        idUsuario,
+                        "AVALIACAO_PENDENTE",
+                        idProposta)
+                .ifPresent(n -> {
+                    n.setLida(true);
+                    notificacaoRepository.save(n);
+                });
     }
 }

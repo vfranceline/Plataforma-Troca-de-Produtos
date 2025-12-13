@@ -45,7 +45,7 @@ export class NotificationService {
 
   carregarTodas() {
     this.http.get<Notificacao[]>(
-      `${this.apiUrl}`, {
+      `${this.apiUrl}/minhas`, {
       headers: this.getAuthHeaders()
     }).subscribe(data => this.todasSubject.next(data));
   }

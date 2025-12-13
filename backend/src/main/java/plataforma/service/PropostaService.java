@@ -106,9 +106,18 @@ public class PropostaService {
 
         notificacaoService.criarNotificacao(
                 p.getRemetente().getId(),
-                "Sua proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi aceita!",
-                "PROPOSTA_ACEITA",
+                "Avalie a troca realizada." + p.getRemetente().getNome(),
+                "AVALIACAO_PENDENTE",
                 p.getId());
+
+        notificacaoService.criarNotificacao(
+                p.getDestinatario().getId(),
+                "Avalie a troca realizada." + p.getDestinatario().getNome(),
+                "AVALIACAO_PENDENTE",
+                p.getId());
+
+        System.out.println("Remetente: " + p.getRemetente().getId());
+        System.out.println("Destinatário: " + p.getDestinatario().getId());
 
         propostaRepository.save(p);
     }

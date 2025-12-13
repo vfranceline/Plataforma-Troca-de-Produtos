@@ -1,0 +1,69 @@
+package plataforma.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import plataforma.model.Avaliacao;
+import plataforma.model.Proposta;
+import plataforma.model.StatusProposta;
+import plataforma.model.Usuario;
+import plataforma.repository.AvaliacaoRepository;
+import plataforma.repository.PropostaRepository;
+
+@Service
+public class AvaliacaoService {
+
+    @Autowired
+    private AvaliacaoRepository repository;
+
+    @Autowired
+    private PropostaRepository propostaRepository;
+
+    @Autowired
+    private NotificacaoService notificacaoService;
+
+    public Avaliacao criar(Long idProposta, int estrelas, String comentario, Usuario usuario) {
+
+        // ⭐ Validação das estrelas
+        if (estrelas < 1 || estrelas > 5) {
+            throw new RuntimeException("Número de estrelas inválido.");
+        }
+
+        Proposta proposta = propostaRepository.findById(idProposta)
+                .orElseThrow(() -> new RuntimeException("Proposta não encontrada."));
+
+        // ⭐ Só avalia proposta aceita
+        if (proposta.getStatus() != StatusProposta.ACEITA) {
+            throw new RuntimeException("A proposta ainda não foi concluída.");
+        }
+
+        // ⭐ Só participantes podem avaliar
+        if (!proposta.getRemetente().equals(usuario) &&
+                !proposta.getDestinatario().equals(usuario)) {
+            throw new RuntimeException("Você não participa desta troca.");
+        }
+
+        // ⭐ Bloqueia avaliação duplicada
+        if (repository.existsByPropostaAndUsuario(proposta, usuario)) {
+            throw new RuntimeException("Avaliação já realizada.");
+        }
+
+        Avaliacao avaliacao = new Avaliacao(usuario, proposta, estrelas, comentario);
+        notificacaoService.marcarAvaliacaoComoResolvida(
+                usuario.getId(),
+                idProposta);
+
+        return repository.save(avaliacao);
+    }
+
+    public List<Avaliacao> listarTodas() {
+        return repository.findAll();
+    }
+
+    // ⭐ Média por usuário
+    public Double mediaPorUsuario(Long idUsuario) {
+        return repository.mediaPorUsuario(idUsuario);
+    }
+}

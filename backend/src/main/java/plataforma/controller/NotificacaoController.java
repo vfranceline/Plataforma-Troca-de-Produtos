@@ -19,17 +19,11 @@ public class NotificacaoController {
     @Autowired
     private NotificacaoService notificacaoService;
 
-    // GET /notificacoes – lista todas
-    @GetMapping
-    public ResponseEntity<List<Notificacao>> listarTodas() {
-        return ResponseEntity.ok(notificacaoService.listarTodas());
-    }
-
     // GET /notificacoes/usuario/{usuarioDestino}
-    @GetMapping("/usuario/{usuarioDestino}")
-    public ResponseEntity<List<Notificacao>> listarPorUsuario(@PathVariable Long usuarioDestino) {
-        return ResponseEntity.ok(notificacaoService.listarPorUsuario(usuarioDestino));
-    }
+    @GetMapping("/minhas")
+    public List<Notificacao> listarMinhas(@AuthenticationPrincipal Usuario usuario) {
+        return notificacaoService.listarPorUsuario(usuario.getId());
+    }    
 
     // GET /notificacoes/usuario/{usuarioDestino}/nao-lidas
     // Listar notificações não lidas do usuário logado

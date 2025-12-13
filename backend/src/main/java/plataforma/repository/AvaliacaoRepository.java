@@ -5,8 +5,15 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import plataforma.model.Avaliacao;
+import plataforma.model.Proposta;
+import plataforma.model.Usuario;
 
 public interface AvaliacaoRepository extends JpaRepository<Avaliacao, Long> {
-    @Query("SELECT AVG(a.estrelas) FROM Avaliacao a WHERE a.idUsuario = :idUsuario")
+
+    // ⭐ Média de estrelas por usuário avaliado
+    @Query("SELECT AVG(a.estrelas) FROM Avaliacao a WHERE a.usuario.id = :idUsuario")
     Double mediaPorUsuario(@Param("idUsuario") Long idUsuario);
+
+    // Impede avaliação duplicada
+    boolean existsByPropostaAndUsuario(Proposta proposta, Usuario usuario);
 }

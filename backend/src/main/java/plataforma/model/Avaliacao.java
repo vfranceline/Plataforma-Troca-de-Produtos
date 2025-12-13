@@ -9,49 +9,57 @@ public class Avaliacao {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long idProposta; // ou idTroca
-    private Long idUsuario;
-    
-    public Long getIdUsuario() {
-        return idUsuario;
-    }
+    @ManyToOne(optional = false)
+    private Usuario usuario;
 
-    public void setIdUsuario(Long idUsuario) {
-        this.idUsuario = idUsuario;
-    }
+    @ManyToOne(optional = false)
+    private Proposta proposta;
 
-    private int estrelas;    // 1 a 5
+    private int estrelas;
     private String comentario;
 
-    public Long getIdProposta() {
-        return idProposta;
+    public Avaliacao() {}
+
+    public Avaliacao(Usuario usuario, Proposta proposta, int estrelas, String comentario) {
+        this.usuario = usuario;
+        this.proposta = proposta;
+        this.estrelas = estrelas;
+        this.comentario = comentario;
     }
 
-    public void setIdProposta(Long idProposta) {
-        this.idProposta = idProposta;
+    public Long getId() {
+        return id;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public Proposta getProposta() {
+        return proposta;
     }
 
     public int getEstrelas() {
         return estrelas;
     }
 
-    public void setEstrelas(int estrelas) {
-        this.estrelas = estrelas;
-    }
-
     public String getComentario() {
         return comentario;
     }
 
-    public void setComentario(String comentario) {
-        this.comentario = comentario;
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
-    public Avaliacao() {}
+    public void setProposta(Proposta proposta) {
+        this.proposta = proposta;
+    }
 
-    public Avaliacao(Long idProposta, int estrelas, String comentario) {
-        this.idProposta = idProposta;
+    public void setEstrelas(int estrelas) {
         this.estrelas = estrelas;
+    }
+
+    public void setComentario(String comentario) {
         this.comentario = comentario;
     }
 }

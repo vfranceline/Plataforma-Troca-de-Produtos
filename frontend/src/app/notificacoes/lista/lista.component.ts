@@ -59,10 +59,13 @@ export class ListaComponent implements OnInit {
         this.router.navigate(['/trocas/recebidas']);
         break;
 
-      case 'PROPOSTA_ACEITA':
       case 'PROPOSTA_RECUSADA':
       case 'PROPOSTA_CANCELADA':
         this.router.navigate(['/trocas/enviadas']);
+        break;
+
+      case 'AVALIACAO_PENDENTE':
+        this.router.navigate(['/avaliar', n.referenciaId]);
         break;
 
       default:
