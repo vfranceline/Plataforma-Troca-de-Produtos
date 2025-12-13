@@ -119,7 +119,13 @@ public class PropostaService {
             throw new RuntimeException("Esta proposta já foi processada.");
         }
 
+        Produto desejado = p.getProdutoDesejado();
+        Produto oferecido = p.getProdutoOferecido();
         p.setStatus(StatusProposta.RECUSADA);
+        
+        desejado.setStatus(StatusProduto.DISPONIVEL);
+        oferecido.setStatus(StatusProduto.DISPONIVEL);
+
         propostaRepository.save(p);
 
     
