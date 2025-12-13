@@ -10,4 +10,5 @@ export interface Proposta {
   usuarioInteressadoId: number;
   status: 'PENDENTE' | 'ACEITA' | 'RECUSADA' | 'CANCELADA';
   dataProposta: string;
+  remetente: number;
 }

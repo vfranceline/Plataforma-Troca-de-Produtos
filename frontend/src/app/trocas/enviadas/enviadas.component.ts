@@ -22,7 +22,10 @@ export class EnviadasComponent implements OnInit {
     private readonly auth: AuthService
   ) {}
 
-  ngOnInit(): void {
+    usuarioLogado!: any;
+
+  ngOnInit() {
+    this.usuarioLogado = this.auth.getPerfil();
     this.carregarPropostas();
     this.carregarProdutosUsuario();
   }
@@ -43,6 +46,19 @@ export class EnviadasComponent implements OnInit {
         });
       },
       error: (err) => console.error("Erro ao obter ID do usuário:", err)
+    });
+  }
+
+
+
+
+    cancelar(id: number) {
+    this.propostasService.cancelar(id).subscribe({
+      next: () => {
+        alert('Proposta cancelada!');
+        this.carregarPropostas();
+      },
+      error: err => console.error('Erro ao cancelar:', err)
     });
   }
 

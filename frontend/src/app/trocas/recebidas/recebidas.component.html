@@ -8,24 +8,9 @@
 
   <button (click)="aceitar(p.id)" *ngIf="p.status === 'PENDENTE'">Aceitar</button>
   <button (click)="recusar(p.id)" *ngIf="p.status === 'PENDENTE'">Recusar</button>
+  <span *ngIf="p.status === 'CANCELADA'">
+    ❌ Proposta cancelada pelo remetente
+  </span>
 
-  <button (click)="abrirContraproposta(p.id)">
-    Enviar contraproposta
-  </button>
-
-  <div *ngIf="propostaAbertaParaContraproposta === p.id" style="margin-top: 10px;">
-
-    <label for="produtoSelecionado">Selecione o produto para oferecer:</label>
-    <select id="produtoSelecionado" #produtoSelecionado>
-      <option *ngFor="let prod of produtosUsuario" [value]="prod.id">
-        {{ prod.nome }}
-      </option>
-    </select>
-
-    <button (click)="enviarContraproposta(p.id, +produtoSelecionado.value)">
-      Confirmar Contraproposta
-    </button>
-
-  </div>
 
 </div>

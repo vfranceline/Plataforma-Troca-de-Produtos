@@ -4,6 +4,14 @@
   <p><strong>Produto desejado:</strong> {{ p.produtoDesejado.nome }}</p>
   <p><strong>Status:</strong> {{ p.status }}</p>
 
+  <button
+    *ngIf="
+      p.status === 'PENDENTE'
+    "
+    (click)="cancelar(p.id)"
+  >
+    Cancelar
+  </button>
 
 </div>
 

@@ -1,7 +1,5 @@
 package plataforma.service;
 
-import java.nio.file.AccessDeniedException;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -128,39 +126,6 @@ public class PropostaService {
     }
 
 
-    
-   @Transactional
-    public void enviarContraproposta(Long propostaId, Long produtoId, Usuario usuarioLogado) throws AccessDeniedException {
-
-        Proposta proposta = propostaRepository.findById(propostaId)
-            .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
-
-        // Somente o DESTINATÁRIO pode enviar a contraproposta
-        if (!proposta.getDestinatario().getId().equals(usuarioLogado.getId())) {
-            throw new AccessDeniedException("Você não pode enviar contraproposta para esta proposta");
-        }
-
-        Produto produto = produtoRepository.findById(produtoId)
-            .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
-
-        // Produto precisa ser do usuário que está enviando
-        if (!produto.getDono().getId().equals(usuarioLogado.getId())) {
-            throw new AccessDeniedException("O produto não pertence ao usuário logado");
-        }
-
-        // Criar nova proposta "invertida"
-        Proposta contraproposta = new Proposta();
-        contraproposta.setProdutoOferecido(produto);
-        contraproposta.setProdutoDesejado(proposta.getProdutoOferecido());
-        contraproposta.setRemetente(usuarioLogado);
-        contraproposta.setDestinatario(proposta.getRemetente());
-        contraproposta.setStatus(StatusProposta.PENDENTE);
-
-        propostaRepository.save(contraproposta);
-    }
-
-
-
     // CANCELAR PROPOSTA
     @Transactional
     public void cancelar(Long id, Usuario usuarioLogado) {
@@ -180,8 +145,9 @@ public class PropostaService {
         Produto oferecido = p.getProdutoOferecido();
 
         p.setStatus(StatusProposta.CANCELADA);
+        desejado.setStatus(StatusProduto.DISPONIVEL);
+        oferecido.setStatus(StatusProduto.DISPONIVEL);
 
-        // Produtos só mudam para TROCADO quando a proposta é aceita.
 
         propostaRepository.save(p);
     }

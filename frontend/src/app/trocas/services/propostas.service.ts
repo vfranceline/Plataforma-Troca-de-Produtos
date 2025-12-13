@@ -76,18 +76,21 @@ export class PropostasService {
   }
 
 
-  enviarContraproposta(propostaId: number, produtoId: number) {
-    return this.http.post(
-      `http://localhost:8080/propostas/${propostaId}/contraproposta?produtoId=${produtoId}`,
+
+
+ cancelar(id: number) {
+    const token = localStorage.getItem('token');
+
+    return this.http.put(
+      `${this.apiUrl}/${id}/cancelar`,
       {},
-      this.getHeaders()
-    ); ;
-  }
-
-
-
-  cancelar(id: number): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}/cancelar`, {}, this.getHeaders());
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        responseType: 'text'
+      }
+    );
   }
 
 

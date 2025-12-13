@@ -59,8 +59,6 @@ export class RecebidasComponent implements OnInit {
     });
   }
 
-
-
   recusar(id: number) {
     this.propostasService.recusar(id).subscribe({
       next: () => {
@@ -71,44 +69,7 @@ export class RecebidasComponent implements OnInit {
     });
   }
 
-  abrirContraproposta(propostaId: number) {
-    this.propostaAbertaParaContraproposta = propostaId;
-  }
 
-  enviarContraproposta(propostaId: number, produtoId: number) {
-    this.propostasService.enviarContraproposta(propostaId, produtoId).subscribe({
-      next: () => {
-        alert("Contraproposta enviada!");
-        this.propostaAbertaParaContraproposta = null;
-        this.carregarPropostas();
-      },
-      error: (err) => {
-        console.error("Erro ao enviar contraproposta:", err);
-        alert("Não foi possível enviar.");
-      }
-    });
-  }
-
-  confirmarContraproposta() {
-    if (!this.propostaSelecionadaId || !this.produtoSelecionadoId) {
-      alert("Selecione um produto.");
-      return;
-    }
-
-    this.propostasService.enviarContraproposta(
-      this.propostaSelecionadaId,
-      this.produtoSelecionadoId
-    ).subscribe({
-      next: () => {
-        alert("Contraproposta enviada!");
-        this.carregarPropostas();
-      },
-      error: (err) => {
-        console.error("Erro ao enviar contraproposta:", err);
-        alert("Não foi possível enviar.");
-      }
-    });
-  }
 
 
 }
