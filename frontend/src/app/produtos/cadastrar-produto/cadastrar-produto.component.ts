@@ -74,42 +74,62 @@ export class CadastrarProdutoComponent implements OnInit {
 
   onSubmit() {
     // tenta enviar mesmo se houver campos faltando p testar erros do backen
-    const formValues = this.produtoForm.value;
-    const email = localStorage.getItem('user_email'); // Pega se tiver, se não tiver vai null mesmo
+      const formValues = this.produtoForm.value;
+      // O email não é mais necessário aqui pois o backend pega do token,
+      // mas mantemos a assinatura do service por enquanto se ele exigir.
+      const email = localStorage.getItem('user_email');
 
-    const produto: Produto = {
-      id: this.produtoId ?? 0,
-      nome: formValues.nome || '',
-      descricao: formValues.descricao || '',
-      categoria: formValues.categoria as any,
-      condicao: formValues.condicao as any,
-      status: 'DISPONIVEL',
-      dono: this.produtoAtual?.dono
-    } as Produto;
+      const produto: Produto = {
+        id: this.produtoId ?? 0,
+        nome: formValues.nome || '',
+        descricao: formValues.descricao || '',
+        categoria: formValues.categoria as any,
+        condicao: formValues.condicao as any,
+        status: 'DISPONIVEL',
+        dono: this.produtoAtual?.dono
+      } as Produto;
 
-    if (this.isEdicao) {
-      // --- EDIÇÃO REAL ---
-      this.service.atualizar(produto, this.imagemSelecionada).subscribe({
-        next: () => {
-          alert('Atualizado com sucesso!');
-          this.router.navigate(['/produtos']);
-        },
-        error: (err) => {
-          console.error(err);
-          alert('Erro do Servidor ao atualizar: ' + err.status);
+      // Função auxiliar para tratar erros
+      const tratarErro = (err: any) => {
+        console.error('Erro na requisição:', err);
+        let mensagem = 'Ocorreu um erro inesperado.';
+
+        if (err.status === 400 && err.error) {
+          // Verifica se é erro de regra de negócio (ex: "imagem obrigatória")
+          // ou erro de validação de campos (ex: "nome muito curto")
+          if (err.error.erro) {
+              mensagem = err.error.erro;
+          } else {
+              // Pega os valores do objeto de erro (ex: {nome: "erro...", descricao: "erro..."})
+              const listaErros = Object.values(err.error).join('\n');
+              mensagem = listaErros || 'Verifique os dados preenchidos.';
+          }
+        } else if (err.status === 403) {
+          mensagem = 'Você não tem permissão para realizar esta ação.';
+        } else if (err.status === 413) {
+          mensagem = 'A imagem enviada é muito grande (Máx 2MB).'; // Erro comum de upload
         }
-      });
-    } else {
-      this.service.criar(produto, this.imagemSelecionada!, email).subscribe({
-        next: () => {
-          alert('Cadastrado com sucesso!');
-          this.router.navigate(['/produtos']);
-        },
-        error: (err) => {
-          console.error(err);
-          alert('Erro do ao criar: ' + err.status + ', verifique se todos os campos estão preenchidos corretamente');
-        }
-      });
+
+        alert(mensagem);
+      };
+
+      if (this.isEdicao) {
+        // --- EDIÇÃO REAL ---
+        this.service.atualizar(produto, this.imagemSelecionada).subscribe({
+          next: () => {
+            alert('Atualizado com sucesso!');
+            this.router.navigate(['/produtos']);
+          },
+          error: (err) => tratarErro(err)
+        });
+      } else {
+        this.service.criar(produto, this.imagemSelecionada!, email).subscribe({
+          next: () => {
+            alert('Cadastrado com sucesso!');
+            this.router.navigate(['/produtos']);
+          },
+          error: (err) => tratarErro(err)
+        });
+      }
     }
-  }
 }

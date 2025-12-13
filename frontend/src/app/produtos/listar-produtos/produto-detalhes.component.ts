@@ -70,7 +70,15 @@ export class ProdutoDetalhesComponent implements OnInit {
         },
         error: (err) => {
           console.error(err);
-          alert('Erro ao excluir: ' + (err.statusText || 'Erro desconhecido'));
+          let msg = 'Erro ao excluir produto.';
+
+          if (err.error && err.error.erro) {
+            msg = err.error.erro;
+          } else if (err.status === 403) {
+            msg = 'Permissão negada.';
+          }
+
+          alert(msg);
         }
       });
     }

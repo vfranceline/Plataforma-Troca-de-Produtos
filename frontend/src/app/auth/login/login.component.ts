@@ -40,11 +40,15 @@ export class LoginComponent {
               localStorage.clear();
 
               localStorage.setItem('token', res.token);
+              // Armazena o email para uso futuro, se necessário
               localStorage.setItem('user_email', this.loginForm.get('email')?.value);
-              
-              localStorage.setItem('user_nome', res.nome);
 
-              this.mensagem = `Bem-vindo(a), ${res.nome}!`;
+              // O backend retorna 'nome' no corpo, conforme seu LoginDTO/Response
+              if (res.nome) {
+                localStorage.setItem('user_nome', res.nome);
+              }
+
+              this.mensagem = `Bem-vindo(a), ${res.nome || 'Usuário'}!`;
               this.tipoMensagem = 'sucesso';
 
               // Redireciona para o perfil após 1 segundo
@@ -52,27 +56,34 @@ export class LoginComponent {
                   this.router.navigate(['/perfil']);
               }, 1000);
             } else {
-              // Se chegou aqui, o login foi 200 OK, mas sem dados
-              this.mensagem = 'Login realizado, mas o servidor não enviou o token. Verifique o Backend.';
+              // Se chegou aqui, o login foi 200 OK, mas sem token no corpo
+              this.mensagem = 'Login realizado, mas o servidor não enviou o token.';
               this.tipoMensagem = 'erro';
-              console.error('Erro: Resposta 200 OK mas corpo vazio (null).');
+              console.error('Erro: Resposta 200 OK mas corpo sem token:', res);
             }
           },
-
-          //   localStorage.setItem('token', res.token); // Salva o token
-
-          //   this.tipoMensagem = 'sucesso';
-          //   this.mensagem = 'Login realizado com sucesso! Bem-vindo(a) ' + res.nome;
-          //   // this.router.navigate(['/home']); // TO-DO futuramente redirecionar
-          // },
-          error: (err) => {
+          // Tratamento de Erros
+          error: (err: any) => { // Adicionado tipagem ': any' para corrigir o erro TS7006
             console.error('Erro no login: ', err);
-
             this.tipoMensagem = 'erro';
 
             if (err.status === 401) {
               this.mensagem = 'Email ou senha incorretos.';
-            } else if (err.status === 0) {
+            }
+            else if (err.status === 400 && err.error) {
+              // Trata erros de validação (ex: email inválido) ou regra de negócio
+              if (err.error.erro) {
+                this.mensagem = err.error.erro;
+              } else {
+                // Junta mensagens de erro de validação (Bean Validation)
+                // Verifica se err.error é um objeto antes de tentar extrair valores
+                const msgErro = typeof err.error === 'object'
+                  ? Object.values(err.error).join(' | ')
+                  : 'Dados inválidos.';
+                this.mensagem = msgErro || 'Verifique os dados informados.';
+              }
+            }
+            else if (err.status === 0) {
               this.mensagem = 'Não foi possível conectar ao servidor (Backend desligado?).';
             } else {
               this.mensagem = 'Ocorreu um erro inesperado. Tente novamente.';
@@ -80,6 +91,7 @@ export class LoginComponent {
           }
         });
     } else {
+      // Caso o formulário esteja inválido antes de enviar
       this.mensagem = 'Preencha todos os campos corretamente.';
       this.tipoMensagem = 'erro';
     }

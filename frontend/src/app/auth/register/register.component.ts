@@ -31,9 +31,27 @@ export class RegisterComponent {
           },
           error: (err) => {
             console.error(err);
-            alert('Erro ao cadastrar. Tente novamente.');
+            let mensagem = 'Erro ao cadastrar. Tente novamente.';
+
+            if (err.status === 400 && err.error) {
+                // Se for mensagem de erro de regra (Ex: Email já cadastrado)
+                if (err.error.erro) {
+                    mensagem = err.error.erro;
+                } else if (typeof err.error === 'object') {
+                    // Se for validação de campos (Bean Validation)
+                    mensagem = Object.values(err.error).join('\n');
+                } else if (typeof err.error === 'string') {
+                    mensagem = err.error;
+                }
+            } else if (err.status === 0) {
+                mensagem = 'Não foi possível conectar ao servidor.';
+            }
+
+            alert(mensagem);
           }
         });
+    } else {
+        alert('Preencha todos os campos corretamente.');
     }
   }
 }
