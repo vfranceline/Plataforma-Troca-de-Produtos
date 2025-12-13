@@ -2,21 +2,25 @@ package plataforma.controller;
 
 import java.util.Collections;
 import java.util.Map;
+import java.util.Set;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import plataforma.dto.UsuarioUpdateDTO;
+import plataforma.model.Produto;
 import plataforma.model.Usuario;
-import plataforma.dto.*;
 import plataforma.repository.ProdutoRepository;
 import plataforma.repository.UsuarioRepository;
-import org.springframework.security.crypto.password.PasswordEncoder;
 
 /**
  * Controller responsável pelas operações relacionadas ao Usuário.
@@ -120,5 +124,37 @@ public class UsuarioController {
         repository.deleteById(usuarioLogado.getId());
         
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/me/favoritos")
+    public ResponseEntity<Set<Produto>> listarFavoritos() {
+        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();        
+        Usuario usuario = repository.findById(usuarioLogado.getId()).orElseThrow();
+
+        return ResponseEntity.ok(usuario.getFavoritos());
+    }
+
+    @PostMapping("/me/favoritos/{produtoId}")
+    public ResponseEntity<?> adicionarFavorito(@PathVariable Long produtoId) {
+        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        Usuario usuario = repository.findById(usuarioLogado.getId()).orElseThrow();
+        
+        return produtoRepository.findById(produtoId).map(produto -> {
+            usuario.adicionarFavorito(produto);
+            repository.save(usuario);
+            return ResponseEntity.ok().build();
+        }).orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/me/favoritos/{produtoId}")
+    public ResponseEntity<?> removerFavorito(@PathVariable Long produtoId) {
+        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        Usuario usuario = repository.findById(usuarioLogado.getId()).orElseThrow();
+
+        return produtoRepository.findById(produtoId).map(produto -> {
+            usuario.removerFavorito(produto);
+            repository.save(usuario);
+            return ResponseEntity.noContent().build();
+        }).orElse(ResponseEntity.notFound().build());
     }
 }

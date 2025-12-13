@@ -10,6 +10,7 @@ export class ProdutoService {
 
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:8080/produtos';
+  private apiUsuariosUrl = 'http://localhost:8080/usuarios';
 
   // 1. Recupera o token do localStorage para enviar ao backend
   private getHeaders(): HttpHeaders {
@@ -78,6 +79,17 @@ export class ProdutoService {
     });
   }
 
+  listarFavoritos(): Observable<Produto[]> {
+    return this.http.get<Produto[]>(`${this.apiUsuariosUrl}/me/favoritos`, { headers: this.getHeaders() });
+  }
+
+  adicionarFavorito(produtoId: number): Observable<void> {
+    return this.http.post<void>(`${this.apiUsuariosUrl}/me/favoritos/${produtoId}`, {}, { headers: this.getHeaders() });
+  }
+
+  removerFavorito(produtoId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUsuariosUrl}/me/favoritos/${produtoId}`, { headers: this.getHeaders() });
+  }
 
 }
 

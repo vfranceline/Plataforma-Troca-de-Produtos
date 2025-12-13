@@ -1,17 +1,21 @@
 package plataforma.controller;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import plataforma.dto.LoginDTO;
 import plataforma.model.Usuario;
 import plataforma.repository.UsuarioRepository;
 import plataforma.service.TokenService;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/auth")
@@ -28,33 +32,42 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDTO dados) {
-        // System.out.println(">>> 1. RECEBI LOGIN: " + dados.email()); // Debug
+
         Optional<Usuario> user = repository.findByEmail(dados.email());
-        
-        //TO-DO adicionar um JWT
-        // Validação simplificada (apenas para teste inicial)
-        if (user.isPresent() && passwordEncoder.matches(dados.senha(), user.get().getSenha())) {
 
-            String token = tokenService.gerarToken(user.get());
-            // System.out.println(">>> 2. TOKEN GERADO: " + token); // Debug
-
-            Map<String, String> response = new HashMap<>();
-            response.put("token", token); // Futuramente será um JWT real
-            response.put("nome", user.get().getNome());
-
-            // System.out.println(">>> 3. RETORNANDO MAPA: " + response); // Debug
-
-            return ResponseEntity.ok(response);
+        if (user.isEmpty()) {
+            return ResponseEntity.status(401).body("Email ou senha inválidos");
         }
-        
-        // System.out.println(">>> FALHA NO LOGIN (Senha errada ou usuário não existe)");
-        return ResponseEntity.status(401).body("Email ou senha inválidos");
+
+        // Verifica senha
+        if (!passwordEncoder.matches(dados.senha(), user.get().getSenha())) {
+            return ResponseEntity.status(401).body("Email ou senha inválidos");
+        }
+
+        // ---- GERA TOKEN JWT REAL ----
+        String token = tokenService.gerarToken(user.get());
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("token", token);
+        response.put("nome", user.get().getNome());
+        response.put("email", user.get().getEmail());
+        response.put("id", user.get().getId());
+
+        return ResponseEntity.ok(response);
     }
-    
+
     @PostMapping("/register")
-    public ResponseEntity<Usuario> register(@RequestBody Usuario usuario) {
+    public ResponseEntity<?> register(@RequestBody Usuario usuario) {
+
+        // Evita duplicação de email
+        if (repository.findByEmail(usuario.getEmail()).isPresent()) {
+            return ResponseEntity.badRequest()
+                    .body("Este e-mail já está cadastrado.");
+        }
+
         usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
-        Usuario novoUsuario = repository.save(usuario);
-        return ResponseEntity.ok(novoUsuario);
+        Usuario novo = repository.save(usuario);
+
+        return ResponseEntity.ok(novo);
     }
 }

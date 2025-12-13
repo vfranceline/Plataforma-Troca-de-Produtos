@@ -37,28 +37,60 @@ export class PropostasService {
   }
 
   /** Aceitar proposta */
-    aceitar(id: number) {
-    return this.http.put(`${this.apiUrl}/${id}/aceitar`, {}, this.getHeaders());
-  }
+  aceitar(id: number) {
+      const token = localStorage.getItem('token');
+
+      return this.http.put(
+        `${this.apiUrl}/${id}/aceitar`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          },
+          responseType: 'text'
+        }
+      );
+    }
+
 
 
 
   /** Recusar proposta */
-  recusar(id: number): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}/recusar`, {}, this.getHeaders());
+    recusar(id: number) {
+    const token = localStorage.getItem('token');
+
+    return this.http.put(
+      `${this.apiUrl}/${id}/recusar`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        responseType: 'text'
+      }
+    );
   }
 
   confirmar(id: number): Observable<any> {
     return this.http.put(`${this.apiUrl}/${id}/confirmar`, {}, this.getHeaders());
   }
 
-  /**  Enviar contraproposta */
-  enviarContraproposta(id: number, body: any): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}/contraproposta`, body, this.getHeaders());
-  }
 
-  cancelar(id: number): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}/cancelar`, {}, this.getHeaders());
+
+
+ cancelar(id: number) {
+    const token = localStorage.getItem('token');
+
+    return this.http.put(
+      `${this.apiUrl}/${id}/cancelar`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        responseType: 'text'
+      }
+    );
   }
 
 
