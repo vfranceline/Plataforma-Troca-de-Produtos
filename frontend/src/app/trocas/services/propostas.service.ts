@@ -56,8 +56,19 @@ export class PropostasService {
 
 
   /** Recusar proposta */
-  recusar(id: number): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}/recusar`, {}, this.getHeaders());
+    recusar(id: number) {
+    const token = localStorage.getItem('token');
+
+    return this.http.put(
+      `${this.apiUrl}/${id}/recusar`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        responseType: 'text'
+      }
+    );
   }
 
   confirmar(id: number): Observable<any> {

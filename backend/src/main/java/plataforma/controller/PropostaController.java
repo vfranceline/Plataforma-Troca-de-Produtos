@@ -5,7 +5,6 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -69,18 +68,7 @@ public class PropostaController {
      @PutMapping("/{id}/recusar")
     public ResponseEntity<?> recusar(
             @PathVariable Long id,
-            @AuthenticationPrincipal UserDetails userDetails) {
-
-        if (userDetails == null) {
-            return ResponseEntity
-                    .status(403)
-                    .body("Usuário não autenticado.");
-        }
-
-        Usuario usuarioLogado = usuarioRepository
-                .findByEmail(userDetails.getUsername())
-                .orElseThrow(() ->
-                        new RuntimeException("Usuário não encontrado"));
+            @AuthenticationPrincipal Usuario usuarioLogado) {
 
         propostaService.recusar(id, usuarioLogado);
 

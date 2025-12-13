@@ -117,6 +117,10 @@ public class PropostaService {
             throw new RuntimeException("Apenas o destinatário pode recusar a proposta.");
         }
 
+        if (p.getStatus() != StatusProposta.PENDENTE) {
+            throw new RuntimeException("Esta proposta já foi processada.");
+        }
+
         p.setStatus(StatusProposta.RECUSADA);
         propostaRepository.save(p);
 
