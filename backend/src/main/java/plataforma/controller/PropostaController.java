@@ -56,26 +56,15 @@ public class PropostaController {
         return propostaService.enviadas(usuarioLogado);
     }
 
-    @PutMapping("/{id}/aceitar")
+   @PutMapping("/{id}/aceitar")
     public ResponseEntity<?> aceitar(
             @PathVariable Long id,
-            @AuthenticationPrincipal UserDetails userDetails) {
-
-        if (userDetails == null) {
-            return ResponseEntity
-                    .status(403)
-                    .body("Usuário não autenticado.");
-        }
-
-        Usuario usuarioLogado = usuarioRepository
-                .findByEmail(userDetails.getUsername())
-                .orElseThrow(() ->
-                        new RuntimeException("Usuário não encontrado"));
+            @AuthenticationPrincipal Usuario usuarioLogado) {
 
         propostaService.aceitar(id, usuarioLogado);
-
         return ResponseEntity.ok("Proposta aceita com sucesso!");
     }
+
    
      @PutMapping("/{id}/recusar")
     public ResponseEntity<?> recusar(

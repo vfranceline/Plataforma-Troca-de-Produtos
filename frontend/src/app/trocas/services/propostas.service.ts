@@ -37,9 +37,21 @@ export class PropostasService {
   }
 
   /** Aceitar proposta */
-    aceitar(id: number) {
-    return this.http.put(`${this.apiUrl}/${id}/aceitar`, {}, this.getHeaders());
-  }
+  aceitar(id: number) {
+      const token = localStorage.getItem('token');
+
+      return this.http.put(
+        `${this.apiUrl}/${id}/aceitar`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          },
+          responseType: 'text'
+        }
+      );
+    }
+
 
 
 

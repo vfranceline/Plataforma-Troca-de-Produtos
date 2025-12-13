@@ -53,7 +53,7 @@ export class RecebidasComponent implements OnInit {
     this.propostasService.aceitar(id).subscribe({
       next: () => {
         alert("Proposta aceita!");
-        this.carregarPropostas(); // <--- recarrega do backend
+        this.carregarPropostas();
       },
       error: (err) => console.error("Erro ao aceitar:", err)
     });
