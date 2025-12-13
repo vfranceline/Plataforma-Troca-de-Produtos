@@ -3,6 +3,8 @@ package plataforma.repository;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import jakarta.transaction.Transactional;
 import plataforma.model.Categoria;
@@ -23,4 +25,7 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 
     @Transactional
     void deleteByDono(Usuario dono);
+
+    @Query("SELECT p FROM Usuario u JOIN u.favoritos p WHERE u.id = :usuarioId AND p.ativo = true")
+    List<Produto> findFavoritosAtivosPorUsuario(@Param("usuarioId") Long usuarioId);
 }
