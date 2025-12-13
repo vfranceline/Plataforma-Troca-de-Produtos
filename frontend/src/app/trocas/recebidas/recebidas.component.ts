@@ -3,6 +3,8 @@ import { PropostasService } from '../services/propostas.service';
 import { Proposta } from '../proposta.model';
 import { AuthService } from '../../auth/auth.service';
 import { ProdutoService } from '../../produtos/produto.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../notificacoes/notification.service';
 
 @Component({
   selector: 'app-recebidas',
@@ -21,8 +23,10 @@ export class RecebidasComponent implements OnInit {
   constructor(
     private readonly propostasService: PropostasService,
     private readonly produtosService: ProdutoService,
-    private readonly auth: AuthService
-  ) {}
+    private readonly auth: AuthService,
+    private readonly notificationService: NotificationService,
+    private readonly snack: MatSnackBar
+  ) { }
 
   ngOnInit(): void {
     this.carregarPropostas();
@@ -52,24 +56,36 @@ export class RecebidasComponent implements OnInit {
   aceitar(id: number) {
     this.propostasService.aceitar(id).subscribe({
       next: () => {
-        alert("Proposta aceita!");
+        this.snack.open('Proposta aceita com sucesso!', 'OK', {
+          duration: 3000
+        });
+
+        this.notificationService.carregarNaoLidas();
         this.carregarPropostas();
       },
-      error: (err) => console.error("Erro ao aceitar:", err)
+      error: () => {
+        this.snack.open('Erro ao aceitar proposta', 'OK', {
+          duration: 3000
+        });
+      }
     });
   }
 
   recusar(id: number) {
     this.propostasService.recusar(id).subscribe({
       next: () => {
-        alert("Proposta recusada!");
+        this.snack.open('Proposta recusada!', 'OK', {
+          duration: 3000
+        });
+
+        this.notificationService.carregarNaoLidas();
         this.carregarPropostas();
       },
-      error: (err) => console.error("Erro ao recusar:", err)
+      error: () => {
+        this.snack.open('Erro ao recusar proposta', 'OK', {
+          duration: 3000
+        });
+      }
     });
   }
-
-
-
-
 }

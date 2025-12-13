@@ -3,6 +3,8 @@ import { Component, OnInit } from '@angular/core';
 import { PropostasService } from '../services/propostas.service';
 import { AuthService } from '../../auth/auth.service';
 import { ProdutoService } from '../../produtos/produto.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../notificacoes/notification.service';
 
 @Component({
   selector: 'app-enviadas',
@@ -19,10 +21,12 @@ export class EnviadasComponent implements OnInit {
   constructor(
     private propostasService: PropostasService,
     private produtosService: ProdutoService,
-    private readonly auth: AuthService
-  ) {}
+    private readonly auth: AuthService,
+    private readonly notificationService: NotificationService,
+    private readonly snack: MatSnackBar
+  ) { }
 
-    usuarioLogado!: any;
+  usuarioLogado!: any;
 
   ngOnInit() {
     this.usuarioLogado = this.auth.getPerfil();
@@ -49,20 +53,21 @@ export class EnviadasComponent implements OnInit {
     });
   }
 
-
-
-
-    cancelar(id: number) {
+  cancelar(id: number) {
     this.propostasService.cancelar(id).subscribe({
       next: () => {
-        alert('Proposta cancelada!');
+        this.snack.open('Proposta cancelada com sucesso!', 'OK', {
+          duration: 3000
+        });
+
+        this.notificationService.carregarNaoLidas();
         this.carregarPropostas();
       },
-      error: err => console.error('Erro ao cancelar:', err)
+      error: () => {
+        this.snack.open('Erro ao cancelar proposta', 'OK', {
+          duration: 3000
+        });
+      }
     });
   }
-
-
-
-
 }

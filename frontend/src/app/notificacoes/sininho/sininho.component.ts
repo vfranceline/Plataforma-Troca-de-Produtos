@@ -57,6 +57,7 @@ export class SininhoComponent implements OnInit {
     });
 
     setInterval(() => this.verificarVencidas(), 30000);
+    setInterval(() => this.notificationService.carregarNaoLidas(), 5000);
   }
 
   verificarVencidas() {

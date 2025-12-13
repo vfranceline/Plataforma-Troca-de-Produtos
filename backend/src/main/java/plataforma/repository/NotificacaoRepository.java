@@ -11,4 +11,6 @@ public interface NotificacaoRepository extends JpaRepository<Notificacao, Long> 
 
     // Buscar todas as notificações NÃO lidas de um usuário
     List<Notificacao> findByUsuarioDestinoAndLidaFalse(Long usuarioDestino);
+
+    List<Notificacao> findByUsuarioDestinoAndLidaFalseOrderByDataCriacaoDesc(Long usuarioId);
 }

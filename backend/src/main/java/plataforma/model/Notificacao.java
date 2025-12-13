@@ -15,6 +15,12 @@ public class Notificacao {
     private String mensagem;
     private boolean lida = false;
     private LocalDateTime dataExpiracao;
+    private LocalDateTime dataCriacao;
+
+    @PrePersist
+    public void prePersist() {
+        this.dataCriacao = LocalDateTime.now();
+    }
 
     public LocalDateTime getDataExpiracao() {
         return dataExpiracao;

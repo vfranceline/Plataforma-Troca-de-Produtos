@@ -26,12 +26,12 @@ INSERT INTO TB_PRODUTOS (nome, descricao, categoria, condicao, status, foto, usu
 -- ===================================
 -- INSERINDO NOTIFICAÇÕES
 -- ===================================
-INSERT INTO NOTIFICACAO (usuario_destino, mensagem, lida, data_expiracao) VALUES
-(1, 'Você recebeu uma nova proposta pelo seu produto Geladeira Frost Free', false, '2025-12-11T23:59:59'),
-(2, 'Seu produto Smartphone X foi marcado como em negociação', true, NULL),
-(3, 'Você recebeu uma avaliação positiva do usuário Alice', false, NULL),
-(1, 'Seu produto Geladeira Frost Free foi visualizado 10 vezes hoje', false, NULL),
-(2, 'Você recebeu uma nova proposta pelo Smartphone X', false, '2025-12-16T23:59:59'),
-(3, 'Avaliação recebida: Usuário Bruno avaliou você com 5 estrelas', false, NULL),
-(4, 'Seu produto Tablet Z foi marcado como em negociação', true, NULL),
-(5, 'Você recebeu uma avaliação positiva do usuário Carla', false, NULL);
+-- INSERT INTO NOTIFICACAO (usuario_destino, mensagem, lida, data_expiracao) VALUES
+-- (1, 'Você recebeu uma nova proposta pelo seu produto Geladeira Frost Free', false, '2025-12-11T23:59:59'),
+-- (2, 'Seu produto Smartphone X foi marcado como em negociação', true, NULL),
+-- (3, 'Você recebeu uma avaliação positiva do usuário Alice', false, NULL),
+-- (1, 'Seu produto Geladeira Frost Free foi visualizado 10 vezes hoje', false, NULL),
+-- (2, 'Você recebeu uma nova proposta pelo Smartphone X', false, '2025-12-16T23:59:59'),
+-- (3, 'Avaliação recebida: Usuário Bruno avaliou você com 5 estrelas', false, NULL),
+-- (4, 'Seu produto Tablet Z foi marcado como em negociação', true, NULL),
+-- (5, 'Você recebeu uma avaliação positiva do usuário Carla', false, NULL);

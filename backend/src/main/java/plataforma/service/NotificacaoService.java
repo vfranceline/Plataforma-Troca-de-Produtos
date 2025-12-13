@@ -31,7 +31,7 @@ public class NotificacaoService {
 
     // Listar notificações NÃO lidas de um usuário (para o sininho)
     public List<Notificacao> listarNaoLidas(Long usuarioDestino) {
-        return notificacaoRepository.findByUsuarioDestinoAndLidaFalse(usuarioDestino);
+        return notificacaoRepository.findByUsuarioDestinoAndLidaFalseOrderByDataCriacaoDesc(usuarioDestino);
     }
 
     // Marcar uma notificação como lida
