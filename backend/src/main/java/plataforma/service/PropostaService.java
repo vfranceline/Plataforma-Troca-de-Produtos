@@ -58,10 +58,13 @@ public class PropostaService {
         p.setRemetente(remetente);
         p.setDestinatario(desejado.getDono());
         p.setStatus(StatusProposta.PENDENTE);
+        propostaRepository.save(p);
 
         notificacaoService.criarNotificacao(p.getDestinatario().getId(),
-                "Você recebeu uma nova proposta de troca pelo seu produto: " + p.getProdutoDesejado().getNome());
-        return propostaRepository.save(p);
+                "Você recebeu uma nova proposta de troca pelo seu produto: " + p.getProdutoDesejado().getNome(),
+                "PROPOSTA_RECEBIDA", p.getId());
+
+        return p;
     }
 
     public java.util.List<Proposta> recebidas(Usuario user) {
@@ -101,8 +104,11 @@ public class PropostaService {
         produtoRepository.save(desejado);
         produtoRepository.save(oferecido);
 
-        notificacaoService.criarNotificacao(p.getRemetente().getId(), "Sua proposta foi aceita!");
-        notificacaoService.criarNotificacao(p.getDestinatario().getId(), "Troca concluída com sucesso!");
+        notificacaoService.criarNotificacao(
+                p.getRemetente().getId(),
+                "Sua proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi aceita!",
+                "PROPOSTA_ACEITA",
+                p.getId());
 
         propostaRepository.save(p);
     }
@@ -124,7 +130,11 @@ public class PropostaService {
 
         p.setStatus(StatusProposta.RECUSADA);
 
-        notificacaoService.criarNotificacao(p.getRemetente().getId(), "Sua proposta foi recusada.");
+        notificacaoService.criarNotificacao(
+                p.getRemetente().getId(),
+                "Sua proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi recusada.",
+                "PROPOSTA_RECUSADA",
+                p.getId());
 
         propostaRepository.save(p);
     }
@@ -150,6 +160,12 @@ public class PropostaService {
         p.setStatus(StatusProposta.CANCELADA);
         desejado.setStatus(StatusProduto.DISPONIVEL);
         oferecido.setStatus(StatusProduto.DISPONIVEL);
+
+        notificacaoService.criarNotificacao(
+                p.getDestinatario().getId(),
+                "A proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi cancelada.",
+                "PROPOSTA_CANCELADA",
+                p.getId());
 
         propostaRepository.save(p);
     }

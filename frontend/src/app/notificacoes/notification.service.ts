@@ -8,6 +8,8 @@ export interface Notificacao {
   mensagem: string;
   lida: boolean;
   dataExpiracao?: string;
+  tipo: string;
+  referenciaId?: number;
 }
 
 @Injectable({
@@ -17,8 +19,11 @@ export class NotificationService {
 
   private apiUrl = 'http://localhost:8080/notificacoes';
 
-  private notificacoesSubject = new BehaviorSubject<Notificacao[]>([]);
-  notificacoes$ = this.notificacoesSubject.asObservable();
+  private todasSubject = new BehaviorSubject<Notificacao[]>([]);
+  todas$ = this.todasSubject.asObservable();
+
+  private naoLidasSubject = new BehaviorSubject<Notificacao[]>([]);
+  naoLidas$ = this.naoLidasSubject.asObservable();
 
   constructor(private http: HttpClient) { }
 
@@ -30,42 +35,38 @@ export class NotificationService {
     });
   }
 
-  // ---------- LISTAR TODAS ----------
-  listarTodas(): Observable<Notificacao[]> {
-    return this.http.get<Notificacao[]>(this.apiUrl, {
-      headers: this.getAuthHeaders()
-    });
-  }
-
-  // ---------- LISTAR POR USUÁRIO ----------
-  listarPorUsuario(id: number): Observable<Notificacao[]> {
-    return this.http.get<Notificacao[]>(`${this.apiUrl}/usuario/${id}`, {
-      headers: this.getAuthHeaders()
-    });
-  }
-
-  // ---------- LISTAR NÃO LIDAS ----------
-  listarNaoLidas(): Observable<Notificacao[]> {
-    return this.http.get<Notificacao[]>(`${this.apiUrl}/nao-lidas`, {
-      headers: this.getAuthHeaders()
-    });
-  }
-
   // ---------- CARREGAR NO SUBJECT ----------
   carregarNaoLidas() {
-    this.listarNaoLidas().subscribe(data => this.notificacoesSubject.next(data));
+    this.http.get<Notificacao[]>(
+      `${this.apiUrl}/nao-lidas`, {
+      headers: this.getAuthHeaders()
+    }).subscribe(data => this.naoLidasSubject.next(data));
+  }
+
+  carregarTodas() {
+    this.http.get<Notificacao[]>(
+      `${this.apiUrl}`, {
+      headers: this.getAuthHeaders()
+    }).subscribe(data => this.todasSubject.next(data));
   }
 
   // ---------- MARCAR COMO LIDA ----------
   marcarComoLida(id: number) {
-    return this.http.put<Notificacao>(
-      `${this.apiUrl}/${id}/lida`,
-      {}, // body vazio
-      { headers: this.getAuthHeaders() } // ← headers com token
-    ).pipe(
+    return this.http.put<void>(`${this.apiUrl}/${id}/lida`, {}, {
+      headers: this.getAuthHeaders()
+    }).pipe(
       tap(() => {
-        const novas = this.notificacoesSubject.getValue().filter(n => +n.id !== +id);
-        this.notificacoesSubject.next(novas);
+        // Atualiza naoLidas
+        this.naoLidasSubject.next(
+          this.naoLidasSubject.value.filter(n => n.id !== id)
+        );
+
+        // Atualiza TODAS (marca como lida)
+        this.todasSubject.next(
+          this.todasSubject.value.map(n =>
+            n.id === id ? { ...n, lida: true } : n
+          )
+        );
       })
     );
   }
@@ -76,6 +77,14 @@ export class NotificationService {
       `${this.apiUrl}/usuario/${idUsuario}/marcar-todas`,
       {},
       { headers: this.getAuthHeaders() }
-    ).pipe(tap(() => this.carregarNaoLidas()));
+    ).pipe(
+      tap(() => {
+        this.todasSubject.next(
+          this.todasSubject.value.map(n => ({ ...n, lida: true }))
+        );
+        this.naoLidasSubject.next([]);
+      })
+    );
   }
+
 }

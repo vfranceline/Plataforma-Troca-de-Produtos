@@ -1,39 +1,38 @@
 <div class="container mt-3">
 
-  <h3 class="mb-3">Notificações</h3>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Notificações</h4>
 
-  <!-- Botão para marcar todas -->
-  <button 
-    class="btn btn-primary mb-3"
-    (click)="marcarTodas()"
-    [disabled]="notificacoes.length === 0">
-    Marcar todas como lidas
-  </button>
+    <button
+      class="btn btn-sm btn-outline-secondary"
+      (click)="marcarTodas()"
+      [disabled]="notificacoes.length === 0">
+      Marcar todas como lidas
+    </button>
+  </div>
 
-  <!-- Se não houver notificações -->
+  <!-- Sem notificações -->
   <div *ngIf="notificacoes.length === 0" class="alert alert-info">
     Nenhuma notificação encontrada.
   </div>
 
-  <!-- Lista de notificações -->
+  <!-- Lista -->
   <ul class="list-group">
-    <li 
-      *ngFor="let n of notificacoes" 
-      class="list-group-item d-flex justify-content-between align-items-center">
+    <li
+      *ngFor="let n of notificacoes"
+      class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+      [ngClass]="{ 'list-group-item-secondary': !n.lida }"
+      (click)="clicarNotificacao(n)"
+      style="cursor: pointer;"
+    >
+      <span>{{ n.mensagem }}</span>
 
-      <div>
-        <strong>{{ n.mensagem }}</strong>
-        <br>
-        <small *ngIf="n.lida" class="text-success">✔ Lida</small>
-      </div>
-
-      <button 
+      <!-- Indicador visual (bolinha) -->
+      <span
         *ngIf="!n.lida"
-        class="btn btn-sm btn-outline-success"
-        (click)="marcar(n.id)">
-        Marcar como lida
-      </button>
-
+        class="badge bg-primary rounded-pill">
+        Nova
+      </span>
     </li>
   </ul>
 

@@ -1,6 +1,9 @@
 package plataforma.service;
 
 import org.springframework.stereotype.Service;
+
+import jakarta.transaction.Transactional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import plataforma.model.Notificacao;
 import plataforma.repository.NotificacaoRepository;
@@ -14,8 +17,8 @@ public class NotificacaoService {
     private NotificacaoRepository notificacaoRepository;
 
     // Criar nova notificação
-    public Notificacao criarNotificacao(Long usuarioDestino, String mensagem) {
-        Notificacao notificacao = new Notificacao(usuarioDestino, mensagem);
+    public Notificacao criarNotificacao(Long usuarioDestino, String mensagem, String tipo, Long referenciaId) {
+        Notificacao notificacao = new Notificacao(usuarioDestino, mensagem, tipo, referenciaId);
         return notificacaoRepository.save(notificacao);
     }
 
@@ -35,10 +38,24 @@ public class NotificacaoService {
     }
 
     // Marcar uma notificação como lida
-    public Notificacao marcarComoLida(Long id) {
-        return notificacaoRepository.findById(id).map(n -> {
+    @Transactional
+    public void marcarComoLida(Long id) {
+        Notificacao n = notificacaoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Notificação não encontrada"));
+
+        n.setLida(true);
+        notificacaoRepository.save(n);
+    }
+
+    @Transactional
+    public void marcarTodasComoLidas(Long usuarioId) {
+        List<Notificacao> notificacoes = notificacaoRepository
+                .findByUsuarioDestinoAndLidaFalse(usuarioId);
+
+        for (Notificacao n : notificacoes) {
             n.setLida(true);
-            return notificacaoRepository.save(n);
-        }).orElseThrow(() -> new RuntimeException("Notificação não encontrada"));
+        }
+
+        notificacaoRepository.saveAll(notificacoes);
     }
 }

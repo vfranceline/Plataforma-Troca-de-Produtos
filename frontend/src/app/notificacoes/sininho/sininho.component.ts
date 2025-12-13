@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { filter, switchMap, take, pairwise, startWith } from 'rxjs';
+
 @Component({
   selector: 'app-sininho',
   standalone: true,
@@ -12,8 +13,11 @@ import { filter, switchMap, take, pairwise, startWith } from 'rxjs';
   templateUrl: './sininho.component.html',
   styleUrls: ['./sininho.component.css']
 })
+
 export class SininhoComponent implements OnInit {
 
+  private intervalVencidas!: any;
+  private intervalPolling!: any;
   notificacoesNaoLidas: Notificacao[] = [];
   usuarioId?: number;
 
@@ -32,7 +36,7 @@ export class SininhoComponent implements OnInit {
         if (!usuario?.id) throw new Error('Usuário inválido');
         this.usuarioId = usuario.id; // TS sabe que é number
         this.notificationService.carregarNaoLidas();
-        return this.notificationService.notificacoes$;
+        return this.notificationService.naoLidas$;
       })
     )
       .pipe(
@@ -41,7 +45,6 @@ export class SininhoComponent implements OnInit {
       )
       .subscribe(([prev, curr]) => {
         this.notificacoesNaoLidas = curr;
-        localStorage.setItem('notificacoesNaoLidas', JSON.stringify(curr));
 
         // 3️⃣ Verifica novas notificações
         const novas = curr.filter(n => !prev.some(p => p.id === n.id) && !n.lida);
@@ -50,14 +53,8 @@ export class SininhoComponent implements OnInit {
         }
       });
 
-    // 4️⃣ Assinatura contínua para atualizar badge do sino
-    this.notificationService.notificacoes$.subscribe(data => {
-      this.notificacoesNaoLidas = data;
-      localStorage.setItem('notificacoesNaoLidas', JSON.stringify(data));
-    });
-
-    setInterval(() => this.verificarVencidas(), 30000);
-    setInterval(() => this.notificationService.carregarNaoLidas(), 5000);
+    this.intervalVencidas = setInterval(() => this.verificarVencidas(), 30000);
+    this.intervalPolling = setInterval(() => this.notificationService.carregarNaoLidas(), 5000);
   }
 
   verificarVencidas() {
@@ -73,6 +70,11 @@ export class SininhoComponent implements OnInit {
     if (vencidas.length > 0) {
       const mensagens = vencidas.map(n => n.mensagem).join(', ');
       this.snack.open(`Propostas vencidas: ${mensagens}`, 'OK', { duration: 5000 });
-    }    
+    }
+  }
+
+  ngOnDestroy() {
+    clearInterval(this.intervalVencidas);
+    clearInterval(this.intervalPolling);
   }
 }

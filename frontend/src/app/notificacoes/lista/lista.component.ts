@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { NotificationService, Notificacao } from '../notification.service';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../auth/auth.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-lista-notificacoes',
@@ -14,6 +15,7 @@ export class ListaComponent implements OnInit {
 
   notificacoes: Notificacao[] = [];
   usuarioId!: number;
+  private router = inject(Router);
 
   constructor(
     private service: NotificationService,
@@ -27,23 +29,44 @@ export class ListaComponent implements OnInit {
       this.usuarioId = usuario.id;
 
       // Carrega notificações e assina BehaviorSubject
-      this.service.carregarNaoLidas();
-      this.service.notificacoes$.subscribe(data => this.notificacoes = data);
+      this.service.carregarTodas();
+      this.service.todas$.subscribe(data => this.notificacoes = data);
     });
   }
 
   marcar(id: number) {
-    this.service.marcarComoLida(id).subscribe(novaNotificacao => {
+    this.service.marcarComoLida(id).subscribe(() => {
       this.snack.open('Notificação marcada como lida.', 'OK', { duration: 3000 });
-      // Atualiza array local e BehaviorSubject
-      this.notificacoes = this.notificacoes.map(n =>
-        n.id === novaNotificacao.id ? novaNotificacao : n
-      );
     });
   }
 
   marcarTodas() {
     if (!this.usuarioId) return;
-    this.service.marcarTodasComoLidas(this.usuarioId).subscribe();
+    this.service.marcarTodasComoLidas(this.usuarioId).subscribe(() => {
+      this.service.carregarTodas();
+      this.service.carregarNaoLidas();
+    });
+  }
+
+  clicarNotificacao(n: Notificacao) {
+
+    if (!n.lida)
+      this.service.marcarComoLida(n.id).subscribe();
+
+    switch (n.tipo) {
+
+      case 'PROPOSTA_RECEBIDA':
+        this.router.navigate(['/trocas/recebidas']);
+        break;
+
+      case 'PROPOSTA_ACEITA':
+      case 'PROPOSTA_RECUSADA':
+      case 'PROPOSTA_CANCELADA':
+        this.router.navigate(['/trocas/enviadas']);
+        break;
+
+      default:
+        console.warn('Tipo de notificação não tratado:', n.tipo);
+    }
   }
 }

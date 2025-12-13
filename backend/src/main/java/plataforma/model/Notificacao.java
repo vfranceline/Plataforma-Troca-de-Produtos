@@ -16,6 +16,24 @@ public class Notificacao {
     private boolean lida = false;
     private LocalDateTime dataExpiracao;
     private LocalDateTime dataCriacao;
+    private String tipo; // "PROPOSTA_RECEBIDA", "PROPOSTA_ACEITA", "PROPOSTA_RECUSADA"
+    private Long referenciaId; // id da proposta
+    
+    public Long getReferenciaId() {
+        return referenciaId;
+    }
+
+    public void setReferenciaId(Long referenciaId) {
+        this.referenciaId = referenciaId;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
 
     @PrePersist
     public void prePersist() {
@@ -33,10 +51,12 @@ public class Notificacao {
     public Notificacao() {
     }
 
-    public Notificacao(Long usuarioDestino, String mensagem) {
+    public Notificacao(Long usuarioDestino, String mensagem, String tipo, Long referenciaId) {
         this.usuarioDestino = usuarioDestino;
         this.mensagem = mensagem;
         this.lida = false;
+        this.tipo = tipo;
+        this.referenciaId = referenciaId;
     }
 
     // Getters e setters
