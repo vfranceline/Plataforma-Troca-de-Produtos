@@ -55,7 +55,14 @@ export class RecebidasComponent implements OnInit {
         alert("Proposta aceita!");
         this.carregarPropostas();
       },
-      error: (err) => console.error("Erro ao aceitar:", err)
+      error: (err) => {
+        console.error("Erro ao aceitar:", err);
+        const mensagemErro = typeof err.error === 'string'
+            ? err.error
+            : 'Não foi possível aceitar a proposta. Tente novamente.';
+
+        alert(mensagemErro);
+      }
     });
   }
 
@@ -68,8 +75,4 @@ export class RecebidasComponent implements OnInit {
       error: (err) => console.error("Erro ao recusar:", err)
     });
   }
-
-
-
-
 }

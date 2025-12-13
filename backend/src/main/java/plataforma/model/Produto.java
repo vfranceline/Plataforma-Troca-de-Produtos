@@ -44,6 +44,9 @@ public class Produto {
 
     private LocalDateTime dataPostagem = LocalDateTime.now();
 
+    @Column(nullable = false)
+    private Boolean ativo = true;
+
     // --- Getters e Setters ---
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -71,4 +74,8 @@ public class Produto {
 
     public LocalDateTime getDataPostagem() { return dataPostagem; }
     public void setDataPostagem(LocalDateTime dataPostagem) { this.dataPostagem = dataPostagem; }
+
+    public Boolean getAtivo() { return ativo; }
+    public void setAtivo(Boolean ativo) { this.ativo = ativo; }
+
 }

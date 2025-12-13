@@ -33,8 +33,7 @@ public class PropostaController {
     }
 
     @PostMapping
-    public ResponseEntity<?> criar(@RequestBody PropostaDTO dto,
-                                   @AuthenticationPrincipal Usuario usuarioLogado) {
+    public ResponseEntity<?> criar(@RequestBody PropostaDTO dto, @AuthenticationPrincipal Usuario usuarioLogado) {
 
         if (usuarioLogado == null)
             return ResponseEntity.status(403).body("Usuário não autenticado.");
@@ -58,11 +57,15 @@ public class PropostaController {
             @PathVariable Long id,
             @AuthenticationPrincipal Usuario usuarioLogado) {
 
-        propostaService.aceitar(id, usuarioLogado);
-        return ResponseEntity.ok("Proposta aceita com sucesso!");
+        try {
+            propostaService.aceitar(id, usuarioLogado);
+            return ResponseEntity.ok("Proposta aceita com sucesso!");
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage()); // Captura o erro do Service e envia para o front
+        }
     }
 
-   
+
      @PutMapping("/{id}/recusar")
     public ResponseEntity<?> recusar(
             @PathVariable Long id,
@@ -81,8 +84,5 @@ public class PropostaController {
         propostaService.cancelar(id, usuarioLogado);
         return ResponseEntity.ok("Proposta cancelada com sucesso");
     }
-
-
-
 
 }
