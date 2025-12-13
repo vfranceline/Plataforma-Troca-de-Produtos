@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NotificationService, Notificacao } from '../notification.service';
 import { AuthService } from '../../auth/auth.service';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { filter, switchMap, take, pairwise, startWith } from 'rxjs';
 
@@ -24,7 +24,8 @@ export class SininhoComponent implements OnInit {
   constructor(
     private notificationService: NotificationService,
     private auth: AuthService,
-    private snack: MatSnackBar
+    private snack: MatSnackBar,
+    private router: Router
   ) { }
 
   ngOnInit() {
@@ -70,6 +71,34 @@ export class SininhoComponent implements OnInit {
     if (vencidas.length > 0) {
       const mensagens = vencidas.map(n => n.mensagem).join(', ');
       this.snack.open(`Propostas vencidas: ${mensagens}`, 'OK', { duration: 5000 });
+    }
+  }
+
+  clicarNotificacao(notificacao: Notificacao, event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation(); // evita fechar o dropdown antes do navigate
+
+    if (!notificacao.lida && this.usuarioId) {
+      this.notificationService.marcarComoLida(notificacao.id).subscribe(() => {
+        notificacao.lida = true;
+        this.notificacoesNaoLidas = this.notificacoesNaoLidas.filter(n => !n.lida);
+        this.notificationService.carregarTodas();
+      });
+    }
+
+    switch (notificacao.tipo) {
+      case 'PROPOSTA_RECEBIDA':
+        this.router.navigate(['/trocas/recebidas']);
+        break;
+      case 'PROPOSTA_RECUSADA':
+      case 'PROPOSTA_CANCELADA':
+        this.router.navigate(['/trocas/enviadas']);
+        break;
+      case 'AVALIACAO_PENDENTE':
+        this.router.navigate(['/avaliar', notificacao.referenciaId]);
+        break;
+      default:
+        console.warn('Tipo de notificação não tratado:', notificacao.tipo);
     }
   }
 

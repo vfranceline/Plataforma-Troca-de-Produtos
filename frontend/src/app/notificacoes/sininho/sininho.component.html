@@ -19,21 +19,27 @@
     </span>
   </button>
 
-
   <ul 
     class="dropdown-menu dropdown-menu-end" 
     aria-labelledby="dropdownNotificacoes"
-    style="min-width: 250px;" 
+    style="min-width: 250px;"
   >
-
+    <!-- Sem notificações -->
     <li *ngIf="notificacoesNaoLidas.length === 0">
       <span class="dropdown-item-text text-muted text-center">
         Nenhuma notificação nova
       </span>
     </li>
 
+    <!-- Lista de notificações -->
     <li *ngFor="let n of notificacoesNaoLidas">
-      <a class="dropdown-item text-wrap" style="white-space: normal;">{{ n.mensagem }}</a>
+      <a 
+        class="dropdown-item text-wrap" 
+        style="white-space: normal; cursor: pointer;"
+        (click)="clicarNotificacao(n, $event)"
+      >
+        {{ n.mensagem }}
+      </a>
     </li>
 
     <li *ngIf="notificacoesNaoLidas.length > 0">
@@ -45,7 +51,6 @@
         Ver Todas
       </a>
     </li>
-
   </ul>
 
 </li>
