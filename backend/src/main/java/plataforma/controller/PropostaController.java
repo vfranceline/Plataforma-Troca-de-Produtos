@@ -2,7 +2,6 @@ package plataforma.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -17,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import plataforma.dto.PropostaDTO;
 import plataforma.model.Proposta;
 import plataforma.model.Usuario;
+import plataforma.repository.UsuarioRepository;
 import plataforma.service.PropostaService;
 
 @RestController
@@ -24,8 +24,13 @@ import plataforma.service.PropostaService;
 @CrossOrigin(origins = "*")
 public class PropostaController {
 
-    @Autowired
-    private PropostaService propostaService;
+    private final PropostaService propostaService;
+    private final UsuarioRepository usuarioRepository;
+
+    public PropostaController(PropostaService propostaService, UsuarioRepository usuarioRepository) {
+        this.propostaService = propostaService;
+        this.usuarioRepository = usuarioRepository;
+    }
 
     @PostMapping
     public ResponseEntity<?> criar(@RequestBody PropostaDTO dto,
@@ -49,25 +54,35 @@ public class PropostaController {
     }
 
    @PutMapping("/{id}/aceitar")
-    public ResponseEntity<?> aceitar(@PathVariable Long id,
-                                    @AuthenticationPrincipal Usuario usuarioLogado) {
-
-        if (usuarioLogado == null)
-            return ResponseEntity.status(403).body("Usuário não autenticado.");
+    public ResponseEntity<?> aceitar(
+            @PathVariable Long id,
+            @AuthenticationPrincipal Usuario usuarioLogado) {
 
         propostaService.aceitar(id, usuarioLogado);
         return ResponseEntity.ok("Proposta aceita com sucesso!");
     }
 
-    @PutMapping("/{id}/recusar")
-    public ResponseEntity<?> recusar(@PathVariable Long id,
-                                    @AuthenticationPrincipal Usuario usuarioLogado) {
-
-        if (usuarioLogado == null)
-            return ResponseEntity.status(403).body("Usuário não autenticado.");
+   
+     @PutMapping("/{id}/recusar")
+    public ResponseEntity<?> recusar(
+            @PathVariable Long id,
+            @AuthenticationPrincipal Usuario usuarioLogado) {
 
         propostaService.recusar(id, usuarioLogado);
+
         return ResponseEntity.ok("Proposta recusada com sucesso!");
     }
+
+    @PutMapping("/{id}/cancelar")
+    public ResponseEntity<?> cancelar(
+            @PathVariable Long id,
+            @AuthenticationPrincipal Usuario usuarioLogado) {
+
+        propostaService.cancelar(id, usuarioLogado);
+        return ResponseEntity.ok("Proposta cancelada com sucesso");
+    }
+
+
+
 
 }

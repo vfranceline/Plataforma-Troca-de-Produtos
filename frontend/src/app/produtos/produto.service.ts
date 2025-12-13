@@ -90,6 +90,6 @@ export class ProdutoService {
   removerFavorito(produtoId: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUsuariosUrl}/me/favoritos/${produtoId}`, { headers: this.getHeaders() });
   }
-  
+
 }
 

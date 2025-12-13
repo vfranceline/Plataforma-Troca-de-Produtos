@@ -82,4 +82,18 @@ export class AuthService{
 
         return this.http.delete<void>(`${this.apiUrl}/usuarios/me`, { headers });
     }
+
+
+    getUserId(): Observable<number> {
+    return new Observable<number>(observer => {
+      this.getPerfil().subscribe({
+        next: (user) => {
+          observer.next(user.id!);
+          observer.complete();
+        },
+        error: (err) => observer.error(err)
+      });
+    });
+  }
+
 }
