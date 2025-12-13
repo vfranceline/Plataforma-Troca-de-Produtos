@@ -59,7 +59,8 @@ public class PropostaService {
         p.setDestinatario(desejado.getDono());
         p.setStatus(StatusProposta.PENDENTE);
 
-        notificacaoService.criarNotificacao(p.getDestinatario().getId(), "Você recebeu uma nova proposta de troca.");
+        notificacaoService.criarNotificacao(p.getDestinatario().getId(),
+                "Você recebeu uma nova proposta de troca pelo seu produto: " + p.getProdutoDesejado().getNome());
         return propostaRepository.save(p);
     }
 
