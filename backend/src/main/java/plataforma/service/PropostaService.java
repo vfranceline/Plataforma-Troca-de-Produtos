@@ -106,13 +106,13 @@ public class PropostaService {
 
         notificacaoService.criarNotificacao(
                 p.getRemetente().getId(),
-                "Avalie a troca realizada." + p.getRemetente().getNome(),
+                "Avalie a troca realizada.",
                 "AVALIACAO_PENDENTE",
                 p.getId());
 
         notificacaoService.criarNotificacao(
                 p.getDestinatario().getId(),
-                "Avalie a troca realizada." + p.getDestinatario().getNome(),
+                "Avalie a troca realizada.",
                 "AVALIACAO_PENDENTE",
                 p.getId());
 

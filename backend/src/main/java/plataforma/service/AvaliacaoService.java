@@ -40,8 +40,8 @@ public class AvaliacaoService {
         }
 
         // ⭐ Só participantes podem avaliar
-        if (!proposta.getRemetente().equals(usuario) &&
-                !proposta.getDestinatario().equals(usuario)) {
+        if (!proposta.getRemetente().getId().equals(usuario.getId()) &&
+                !proposta.getDestinatario().getId().equals(usuario.getId())) {
             throw new RuntimeException("Você não participa desta troca.");
         }
 

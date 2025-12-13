@@ -25,7 +25,7 @@ export class AvaliacaoComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private service: NotificationService
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.idProposta = Number(this.route.snapshot.paramMap.get('id'));
@@ -36,36 +36,31 @@ export class AvaliacaoComponent implements OnInit {
   }
 
   enviarAvaliacao() {
-
     if (this.estrelasSelecionadas < 1) {
       alert('Selecione pelo menos 1 estrela.');
       return;
     }
-  
+
     const payload = {
       idProposta: this.idProposta,
       estrelas: this.estrelasSelecionadas,
       comentario: this.comentario
     };
-  
+
     const token = localStorage.getItem('token');
-  
-    const headers = {
-      Authorization: `Bearer ${token}`
-    };
-  
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+
     this.http.post(this.apiUrl, payload, { headers }).subscribe({
       next: () => {
         alert('Avaliação enviada com sucesso!');
-
         this.service.carregarNaoLidas();
         this.service.carregarTodas();
-  
         this.router.navigate(['/notificacoes']);
       },
       error: err => {
+        console.error('Erro ao enviar avaliação', err);
         alert(err.error?.message || 'Erro ao enviar avaliação.');
       }
     });
-  }  
+  }
 }
