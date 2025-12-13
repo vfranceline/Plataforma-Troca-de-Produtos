@@ -42,7 +42,7 @@ export class PerfilComponent implements OnInit {
         this.authService.getPerfil().subscribe({
             next: (dados) => {
                 this.usuario = dados; // Atualiza a variável usada no HTML
-                
+
                 // Preenche os campos do formulário com os dados vindos do banco
                 this.perfilForm.patchValue({
                     nome: dados.nome,
@@ -78,17 +78,20 @@ export class PerfilComponent implements OnInit {
                     this.perfilForm.patchValue({ senhaAntiga: '', novaSenha: ''}); // Limpa os campos de senha
                 },
                 error: (err) => {
-                    if (err.error && err.error.message) {
-                        alert(err.error.message);
-                    } else {
-                        // Fallback caso seja outro tipo de erro
-                        alert('Erro ao atualizar o perfil. Tente novamente.');
-                        console.error(err);
+                    console.error('Erro ao atualizar:', err);
+                    let msg = 'Erro ao atualizar o perfil.';
+
+                    if (err.status === 400 && err.error) {
+                         if (err.error.message) msg = err.error.message;
+                         else if (err.error.erro) msg = err.error.erro;
+                         else if (typeof err.error === 'object') msg = Object.values(err.error).join('\n');
                     }
+
+                    alert(msg);
                 }
             });
         } else {
-            alert('Verifique os campos do formulário');
+            alert('Verifique os campos do formulário (Senha deve ter mín. 6 caracteres).');
         }
     }
 
@@ -101,30 +104,24 @@ export class PerfilComponent implements OnInit {
         if(confirm("Tem certeza? Esta ação apagará sua conta e todos os seus produtos permanentemente.")) {
             this.authService.excluirConta().subscribe({
                 next: () => {
+                    // Remove backdrop do modal se existir
                     document.body.classList.remove('modal-open');
                     document.body.style.overflow = ''; // Reseta o scroll
-                    
+
                     // Encontra e remove o fundo escuro (backdrop) do modal
                     const backdrop = document.querySelector('.modal-backdrop');
                     if (backdrop) {
                         backdrop.remove();
                     }
-                    
+
                     alert('Conta excluída com sucesso.');
                     this.authService.logout();
                 },
                 error: (err) => {
-                    console.error("Erro detalhado:", err);
-                    
-                    // Tenta extrair a mensagem do backend, se houver
-                    let mensagem = 'Erro ao excluir conta.';
-                    if (err.error && err.error.message) {
-                        mensagem = err.error.message; // Mensagem JSON do backend
-                    } else if (typeof err.error === 'string') {
-                        mensagem = err.error; // Mensagem texto puro
-                    }
-                    
-                    alert(mensagem);
+                    console.error("Erro ao excluir:", err);
+                    let msg = 'Erro ao excluir conta.';
+                    if (err.error && err.error.message) msg = err.error.message;
+                    alert(msg);
                 }
             });
         }

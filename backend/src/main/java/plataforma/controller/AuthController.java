@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid; // Importante
 import plataforma.dto.LoginDTO;
 import plataforma.model.Usuario;
 import plataforma.repository.UsuarioRepository;
@@ -31,20 +32,18 @@ public class AuthController {
     private TokenService tokenService;
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginDTO dados) {
+    public ResponseEntity<?> login(@RequestBody @Valid LoginDTO dados) { // @Valid adicionado
 
         Optional<Usuario> user = repository.findByEmail(dados.email());
 
         if (user.isEmpty()) {
-            return ResponseEntity.status(401).body("Email ou senha inválidos");
+            return ResponseEntity.status(401).body(Map.of("erro", "Email ou senha inválidos"));
         }
 
-        // Verifica senha
         if (!passwordEncoder.matches(dados.senha(), user.get().getSenha())) {
-            return ResponseEntity.status(401).body("Email ou senha inválidos");
+            return ResponseEntity.status(401).body(Map.of("erro", "Email ou senha inválidos"));
         }
 
-        // ---- GERA TOKEN JWT REAL ----
         String token = tokenService.gerarToken(user.get());
 
         Map<String, Object> response = new HashMap<>();
@@ -57,12 +56,11 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody Usuario usuario) {
+    public ResponseEntity<?> register(@RequestBody @Valid Usuario usuario) { // @Valid adicionado
 
-        // Evita duplicação de email
         if (repository.findByEmail(usuario.getEmail()).isPresent()) {
             return ResponseEntity.badRequest()
-                    .body("Este e-mail já está cadastrado.");
+                    .body(Map.of("erro", "Este e-mail já está cadastrado."));
         }
 
         usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));

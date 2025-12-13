@@ -120,9 +120,24 @@ public class PropostaService {
         }
 
         p.setStatus(StatusProposta.RECUSADA);
-        propostaRepository.save(p);
 
-    
+        Produto desejado = p.getProdutoDesejado();
+        Produto oferecido = p.getProdutoOferecido();
+
+        // Volta o produto desejado para DISPONIVEL se não tiver sido excluído
+        if (desejado.getStatus() != StatusProduto.EXCLUIDO) {
+            desejado.setStatus(StatusProduto.DISPONIVEL);
+        }
+
+        // Volta o produto oferecido para DISPONIVEL se não tiver excluído
+        if (oferecido != null && oferecido.getStatus() != StatusProduto.EXCLUIDO) {
+            oferecido.setStatus(StatusProduto.DISPONIVEL);
+        }
+
+        // Salva as alterações nos produtos e na proposta
+        produtoRepository.save(desejado);
+        if (oferecido != null) produtoRepository.save(oferecido);
+        propostaRepository.save(p);
     }
 
 
@@ -151,7 +166,5 @@ public class PropostaService {
 
         propostaRepository.save(p);
     }
-     
-    
 }
 

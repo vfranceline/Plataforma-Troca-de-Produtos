@@ -26,8 +26,16 @@ export class FavoritosComponent implements OnInit {
   }
 
   removerFavorito(id: number) {
-    this.service.removerFavorito(id).subscribe(() => {
-      this.carregarFavoritos(); // Recarrega a lista após remover
+    if(!confirm('Remover dos favoritos?')) return;
+
+    this.service.removerFavorito(id).subscribe({
+      next: () => {
+        this.carregarFavoritos(); // Recarrega a lista após remover
+      },
+      error: (err) => {
+        console.error(err);
+        alert('Erro ao remover favorito. Tente novamente.');
+      }
     });
   }
 }

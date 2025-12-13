@@ -12,22 +12,14 @@ import { ProdutoService } from '../../produtos/produto.service';
 })
 export class EnviadasComponent implements OnInit {
   propostas: Proposta[] = [];
-  produtosDoUsuario: any[] = [];
-
-  contrapropostaPropostaId: number | null = null;
 
   constructor(
     private propostasService: PropostasService,
-    private produtosService: ProdutoService,
     private readonly auth: AuthService
   ) {}
 
-    usuarioLogado!: any;
-
   ngOnInit() {
-    this.usuarioLogado = this.auth.getPerfil();
     this.carregarPropostas();
-    this.carregarProdutosUsuario();
   }
 
   carregarPropostas() {
@@ -37,32 +29,20 @@ export class EnviadasComponent implements OnInit {
     });
   }
 
-  carregarProdutosUsuario() {
-    this.auth.getUserId().subscribe({
-      next: (userId: number) => {
-        this.produtosService.getByUsuario(userId).subscribe({
-          next: (data: any[]) => this.produtosDoUsuario = data,
-          error: (err: any) => console.error("Erro ao carregar produtos:", err)
-        });
-      },
-      error: (err) => console.error("Erro ao obter ID do usuário:", err)
-    });
-  }
+  cancelar(id: number) {
+    if(!confirm("Tem certeza que deseja cancelar esta proposta?")) return;
 
-
-
-
-    cancelar(id: number) {
     this.propostasService.cancelar(id).subscribe({
       next: () => {
-        alert('Proposta cancelada!');
+        alert('Proposta cancelada com sucesso!');
         this.carregarPropostas();
       },
-      error: err => console.error('Erro ao cancelar:', err)
+      error: err => {
+          console.error('Erro ao cancelar:', err);
+          let msg = "Erro ao cancelar proposta.";
+          if(err.error && err.error.erro) msg = err.error.erro;
+          alert(msg);
+      }
     });
   }
-
-
-
-
 }
