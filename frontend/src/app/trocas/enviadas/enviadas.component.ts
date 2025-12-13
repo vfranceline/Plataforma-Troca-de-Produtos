@@ -28,16 +28,11 @@ export class EnviadasComponent implements OnInit {
   }
 
   carregarPropostas() {
-    this.propostasService.getRecebidas().subscribe({
-      next: (data: Proposta[]) => {
-
-        this.propostas = data.filter((p: Proposta) => p.status !== "RESPONDIDA");
-
-      },
-      error: (err) => console.error("Erro ao carregar recebidas:", err)
+    this.propostasService.getEnviadas().subscribe({
+      next: data => this.propostas = data,
+      error: err => console.error("Erro ao carregar propostas enviadas:", err)
     });
   }
-
 
   carregarProdutosUsuario() {
     this.auth.getUserId().subscribe({

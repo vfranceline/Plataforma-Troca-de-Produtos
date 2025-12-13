@@ -8,6 +8,6 @@ export interface Proposta {
   produtoOferecido: Produto;
   produtoDesejado: Produto;
   usuarioInteressadoId: number;
-  status: 'PENDENTE' | 'ACEITA' | 'RECUSADA' | 'CANCELADA' | 'CONTRAPROPOSTA' | 'RESPONDIDA';
+  status: 'PENDENTE' | 'ACEITA' | 'RECUSADA' | 'CANCELADA';
   dataProposta: string;
 }

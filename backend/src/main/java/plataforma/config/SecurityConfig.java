@@ -44,6 +44,7 @@ public class SecurityConfig {
                 req.requestMatchers(HttpMethod.POST, "/auth/**").permitAll();
                 req.requestMatchers(HttpMethod.GET, "/produtos/**").permitAll();
                 req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll();
+                
                 req.requestMatchers("/h2-console/**").permitAll(); // LIBERA H2
                 
                 req.anyRequest().authenticated();

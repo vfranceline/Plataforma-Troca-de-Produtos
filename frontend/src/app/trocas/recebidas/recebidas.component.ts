@@ -31,16 +31,10 @@ export class RecebidasComponent implements OnInit {
 
   carregarPropostas() {
     this.propostasService.getRecebidas().subscribe({
-      next: (data: Proposta[]) => {
-
-        this.propostas = data.filter((p: Proposta) => p.status !== "RESPONDIDA");
-
-      },
+      next: (data) => this.propostas = data,
       error: (err) => console.error("Erro ao carregar recebidas:", err)
     });
   }
-
-
 
   carregarProdutosUsuario() {
     this.auth.getUserId().subscribe({
@@ -68,12 +62,12 @@ export class RecebidasComponent implements OnInit {
 
 
   recusar(id: number) {
-    this.propostasService.recusar(id).subscribe({ // Chama o serviço corrigido
+    this.propostasService.recusar(id).subscribe({
       next: () => {
         alert("Proposta recusada!");
         this.carregarPropostas();
       },
-      error: (err) => console.error("Erro ao recusar:", err) // Não deve mais ter o erro de parsing
+      error: (err) => console.error("Erro ao recusar:", err)
     });
   }
 

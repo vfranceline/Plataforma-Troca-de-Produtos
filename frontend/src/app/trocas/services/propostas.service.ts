@@ -36,16 +36,17 @@ export class PropostasService {
     return this.http.post(this.apiUrl, body, this.getHeaders());
   }
 
-  aceitar(id: number): Observable<any> {
-    return this.http.post(`${this.apiUrl}/${id}/aceitar`, null, { responseType: 'text' });
+  /** Aceitar proposta */
+    aceitar(id: number) {
+    return this.http.put(`${this.apiUrl}/${id}/aceitar`, {}, this.getHeaders());
   }
 
+
+
+  /** Recusar proposta */
   recusar(id: number): Observable<any> {
-    return this.http.post(`${this.apiUrl}/${id}/recusar`, null, { responseType: 'text' });
+    return this.http.put(`${this.apiUrl}/${id}/recusar`, {}, this.getHeaders());
   }
-
-
-
 
   confirmar(id: number): Observable<any> {
     return this.http.put(`${this.apiUrl}/${id}/confirmar`, {}, this.getHeaders());
