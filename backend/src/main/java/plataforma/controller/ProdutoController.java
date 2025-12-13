@@ -11,7 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.GetMapping; // Importante
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -21,7 +21,9 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import jakarta.validation.Valid;
 import plataforma.model.Produto;
+import plataforma.model.StatusProduto;
 import plataforma.model.Usuario;
 import plataforma.repository.ProdutoRepository;
 import plataforma.service.ProdutoService;
@@ -70,7 +72,7 @@ public class ProdutoController {
     // @AuthenticationPrincipal injeta o usuário do Token automaticamente
     @PostMapping(consumes = {"multipart/form-data"})
     public ResponseEntity<?> criar(
-            @RequestPart("produto") Produto produto,
+            @RequestPart("produto") @Valid Produto produto, // @Valid valida nome, descricao, categoria
             @RequestPart(value = "imagem", required = false) MultipartFile imagem,
             @AuthenticationPrincipal Usuario usuarioLogado) { 
 
@@ -80,11 +82,12 @@ public class ProdutoController {
             }
 
             if (imagem == null || imagem.isEmpty()) {
-                return ResponseEntity.badRequest().body("A imagem é obrigatória!");
+                return ResponseEntity.badRequest().body(java.util.Map.of("imagem", "A imagem é obrigatória!"));
             }
             if (imagem.getSize() > 2 * 1024 * 1024) {
-                return ResponseEntity.badRequest().body("Imagem muito grande. Máximo 2MB!");
+                return ResponseEntity.badRequest().body(java.util.Map.of("imagem", "Imagem muito grande. Máximo 2MB!"));
             }
+            
             String nomeArquivo = System.currentTimeMillis() + "_" + imagem.getOriginalFilename();
             Path caminho = Paths.get("uploads/" + nomeArquivo);
             Files.createDirectories(caminho.getParent());
@@ -92,6 +95,7 @@ public class ProdutoController {
             produto.setFoto(caminho.toString());
 
             produto.setDono(usuarioLogado);
+            produto.setAtivo(true); // Garante que nasce ativo
             
             return ResponseEntity.ok(produtoRepository.save(produto));
 
@@ -104,7 +108,7 @@ public class ProdutoController {
     @PutMapping(value = "/{id}", consumes = {"multipart/form-data"})
     public ResponseEntity<?> atualizar(
             @PathVariable Long id,
-            @RequestPart("produto") Produto produtoAtualizado,
+            @RequestPart("produto") @Valid Produto produtoAtualizado, // @Valid aqui também
             @RequestPart(value = "imagem", required = false) MultipartFile imagem,
             @AuthenticationPrincipal Usuario usuarioLogado) {
         
@@ -112,7 +116,7 @@ public class ProdutoController {
             
             // SEGURANÇA: Só o dono pode editar
             if (!produtoExistente.getDono().getId().equals(usuarioLogado.getId())) {
-                return ResponseEntity.status(403).body("Você não tem permissão para alterar este produto.");
+                return ResponseEntity.status(403).body("Proibido.");
             }
 
             produtoExistente.setNome(produtoAtualizado.getNome());
@@ -147,13 +151,15 @@ public class ProdutoController {
             }
 
             produto.setAtivo(false); // flag lógica
-            produto.setStatus(plataforma.model.StatusProduto.EXCLUIDO); // def status
+            produto.setStatus(StatusProduto.EXCLUIDO); // def status
             
             produtoRepository.save(produto);
+            
             return ResponseEntity.noContent().build();
         }).orElse(ResponseEntity.notFound().build());
     }
 
+    // LIXEIRA
     @GetMapping("/lixeira")
     public List<Produto> listarLixeira(@AuthenticationPrincipal Usuario usuarioLogado) {
         return produtoRepository.findByDonoAndAtivoFalse(usuarioLogado);
@@ -168,8 +174,7 @@ public class ProdutoController {
             }
 
             produto.setAtivo(true);
-            produto.setStatus(plataforma.model.StatusProduto.DISPONIVEL); // volta a ser DISPONIVEL qnd restaura
-            
+            produto.setStatus(StatusProduto.DISPONIVEL);
             return ResponseEntity.ok(produtoRepository.save(produto));
         }).orElse(ResponseEntity.notFound().build());
     }
@@ -177,9 +182,10 @@ public class ProdutoController {
 
     @GetMapping("/usuario/{id}")
     public List<Produto> listarPorUsuario(@PathVariable Long id) {
-        Usuario u = new Usuario(); 
-        u.setId(id);
-        return produtoRepository.findByDonoAndAtivoTrue(u);
+        // Ajustado para usar lógica direta ou via service se atualizado
+         Usuario u = new Usuario(); 
+         u.setId(id);
+         return produtoRepository.findByDonoAndAtivoTrue(u);
         // return produtoService.listarPorUsuario(id);
     }
 
