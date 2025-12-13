@@ -11,7 +11,7 @@ import plataforma.model.Usuario;
 public interface AvaliacaoRepository extends JpaRepository<Avaliacao, Long> {
 
     // ⭐ Média de estrelas por usuário avaliado
-    @Query("SELECT AVG(a.estrelas) FROM Avaliacao a WHERE a.usuario.id = :idUsuario")
+    @Query("SELECT AVG(a.estrelas) FROM Avaliacao a WHERE a.proposta.remetente.id = :idUsuario AND a.usuario.id <> :idUsuario OR a.proposta.destinatario.id = :idUsuario AND a.usuario.id <> :idUsuario")
     Double mediaPorUsuario(@Param("idUsuario") Long idUsuario);
 
     // Impede avaliação duplicada

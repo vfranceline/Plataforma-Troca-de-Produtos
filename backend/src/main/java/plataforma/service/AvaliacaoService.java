@@ -11,6 +11,7 @@ import plataforma.model.StatusProposta;
 import plataforma.model.Usuario;
 import plataforma.repository.AvaliacaoRepository;
 import plataforma.repository.PropostaRepository;
+import plataforma.repository.UsuarioRepository;
 
 @Service
 public class AvaliacaoService {
@@ -23,6 +24,9 @@ public class AvaliacaoService {
 
     @Autowired
     private NotificacaoService notificacaoService;
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
 
     public Avaliacao criar(Long idProposta, int estrelas, String comentario, Usuario usuario) {
 
@@ -55,7 +59,20 @@ public class AvaliacaoService {
                 usuario.getId(),
                 idProposta);
 
-        return repository.save(avaliacao);
+        Avaliacao salva = repository.save(avaliacao);
+
+        Usuario usuarioAvaliado = proposta.getRemetente().getId().equals(usuario.getId())
+                ? proposta.getDestinatario()
+                : proposta.getRemetente();
+
+        Double novaMedia = repository.mediaPorUsuario(usuarioAvaliado.getId());
+        if (novaMedia == null)
+            novaMedia = 0.0;
+
+        usuarioAvaliado.setAvaliacaoMedia(novaMedia);
+        usuarioRepository.save(usuarioAvaliado);
+
+        return salva;
     }
 
     public List<Avaliacao> listarTodas() {
