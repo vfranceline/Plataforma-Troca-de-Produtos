@@ -1,0 +1,25 @@
+<div class="p-3 bg-danger text-white">
+  HISTÓRICO DE TROCAS COMPONENTE CARREGADO
+</div>
+
+<div *ngIf="carregando">Carregando histórico...</div>
+
+<div *ngIf="!carregando && historico.length === 0" class="text-muted">
+  Você ainda não realizou nenhuma troca.
+</div>
+
+<div *ngFor="let h of historico" class="card mb-2 p-3">
+  <p class="mb-0">
+    Você trocou
+    <strong>{{ h.produtoOferecido?.nome }}</strong>
+    por
+    <strong>{{ h.produtoRecebido?.nome }}</strong>
+    com
+    <strong>
+      {{ h.usuarioProponente?.nome }} /
+      {{ h.usuarioReceptor?.nome }}
+    </strong>
+  </p>
+</div>
+
+

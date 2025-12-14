@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angula
 import { Router, RouterModule } from "@angular/router";
 import { AuthService } from "../auth.service";
 import { Usuario } from "../../usuario.model";
+import { HistoricoTrocasComponent } from "../../historico-trocas/historico-trocas.component";
 
 /**
  * Componente responsável por exibir e editar o perfil do usuário.
@@ -12,7 +13,7 @@ import { Usuario } from "../../usuario.model";
 @Component({
     selector: 'app-perfil',
     standalone: true,
-    imports: [ReactiveFormsModule, CommonModule, RouterModule],
+    imports: [ReactiveFormsModule, CommonModule, RouterModule, HistoricoTrocasComponent, HistoricoTrocasComponent],
     templateUrl: './perfil.component.html'
 })
 
@@ -42,7 +43,7 @@ export class PerfilComponent implements OnInit {
         this.authService.getPerfil().subscribe({
             next: (dados) => {
                 this.usuario = dados; // Atualiza a variável usada no HTML
-                
+
                 // Preenche os campos do formulário com os dados vindos do banco
                 this.perfilForm.patchValue({
                     nome: dados.nome,
@@ -103,19 +104,19 @@ export class PerfilComponent implements OnInit {
                 next: () => {
                     document.body.classList.remove('modal-open');
                     document.body.style.overflow = ''; // Reseta o scroll
-                    
+
                     // Encontra e remove o fundo escuro (backdrop) do modal
                     const backdrop = document.querySelector('.modal-backdrop');
                     if (backdrop) {
                         backdrop.remove();
                     }
-                    
+
                     alert('Conta excluída com sucesso.');
                     this.authService.logout();
                 },
                 error: (err) => {
                     console.error("Erro detalhado:", err);
-                    
+
                     // Tenta extrair a mensagem do backend, se houver
                     let mensagem = 'Erro ao excluir conta.';
                     if (err.error && err.error.message) {
@@ -123,7 +124,7 @@ export class PerfilComponent implements OnInit {
                     } else if (typeof err.error === 'string') {
                         mensagem = err.error; // Mensagem texto puro
                     }
-                    
+
                     alert(mensagem);
                 }
             });

@@ -6,15 +6,15 @@
   </div>
 
   <div *ngIf="usuario" class="row g-4">
-    
+
     <div class="col-lg-4">
       <div class="card border-0 shadow-sm text-center h-100">
         <div class="card-body py-5">
-          <div class="mb-4 mx-auto d-flex align-items-center justify-content-center bg-primary text-white rounded-circle shadow" 
+          <div class="mb-4 mx-auto d-flex align-items-center justify-content-center bg-primary text-white rounded-circle shadow"
                style="width: 120px; height: 120px; font-size: 3rem; font-weight: bold;">
             {{ usuario.nome.charAt(0).toUpperCase() }}
           </div>
-          
+
           <h3 class="card-title fw-bold mb-1">{{ usuario.nome }}</h3>
           <p class="text-muted mb-4">{{ usuario.email }}</p>
 
@@ -59,20 +59,10 @@
         </div>
       </div>
 
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-bottom-0 py-3">
-          <h5 class="card-title fw-bold mb-0">Histórico de Trocas</h5>
-        </div>
-        <div class="card-body p-0">
-          <div class="list-group list-group-flush">
-            <div class="list-group-item p-4 text-center text-muted bg-light">
-              <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-              <p class="mb-0">Nenhuma troca realizada ainda.</p>
-            </div>
-            
-            </div>
-        </div>
+      <div class="card-body p-0">
+        <app-historico-trocas></app-historico-trocas>
       </div>
+
     </div>
   </div>
 </div>
@@ -85,9 +75,9 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        
+
         <form [formGroup]="perfilForm" (ngSubmit)="salvarEdicao()">
-          
+
           <div class="mb-3">
             <label for="nome" class="form-label">Nome Completo</label>
             <input type="text" class="form-control" id="nome" formControlName="nome">
@@ -95,13 +85,13 @@
 
           <hr>
           <h6>Alterar Senha</h6>
-          
+
           <div class="mb-3">
             <label for="senhaAntiga" class="form-label">Senha Atual</label>
-            <input 
-              type="password" 
-              class="form-control" 
-              id="senhaAntiga" 
+            <input
+              type="password"
+              class="form-control"
+              id="senhaAntiga"
               formControlName="senhaAntiga"
               placeholder="Necessário para mudar a senha"
             >
@@ -109,11 +99,11 @@
 
           <div class="mb-3">
             <label for="novaSenha" class="form-label">Nova Senha</label>
-            <input 
-              type="password" 
-              class="form-control" 
-              id="novaSenha" 
-              formControlName="novaSenha" 
+            <input
+              type="password"
+              class="form-control"
+              id="novaSenha"
+              formControlName="novaSenha"
               placeholder="Deixe em branco se não quiser mudar"
             >
              <div *ngIf="perfilForm.get('novaSenha')?.hasError('minlength')" class="text-danger small">
@@ -127,9 +117,9 @@
             </button>
           </div>
         </form>
-        
+
         <hr class="my-4">
-        
+
         <div class="d-grid">
             <button type="button" class="btn btn-danger" (click)="excluirConta()">
                 <i class="bi bi-trash me-2"></i>Excluir Minha Conta Permanentemente

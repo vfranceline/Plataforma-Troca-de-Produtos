@@ -8,8 +8,8 @@
 
   <div class="row">
     <div class="col-md-4 mb-4" *ngFor="let p of produtos">
-      <div class="card h-100 shadow-sm border-primary"> 
-        
+      <div class="card h-100 shadow-sm border-primary">
+
         <div class="position-absolute top-0 end-0 m-2 z-1">
             <span class="badge bg-success">Seu Anúncio</span>
         </div>
@@ -28,20 +28,27 @@
           </p>
         </div>
 
-        <div class="card-footer bg-white d-flex gap-2">
-            <a [routerLink]="['/produtos/editar', p.id]" class="btn btn-warning flex-grow-1 btn-sm">
-              Editar
-            </a>
-            <button (click)="excluirProduto(p.id)" class="btn btn-danger flex-grow-1 btn-sm">
-              Excluir
-            </button>
-        </div>
+      <div *ngIf="p.status !== 'TROCADO'" class="d-flex gap-2">
+          <a [routerLink]="['/produtos/editar', p.id]"class="btn btn-warning flex-grow-1 btn-sm">
+            Editar
+          </a>
+          <button (click)="excluirProduto(p.id)"class="btn btn-danger flex-grow-1 btn-sm">
+            Excluir
+          </button>
+      </div>
+
+      <div *ngIf="p.status === 'TROCADO'" class="text-center">
+        <h6 class="text-success fw-bold mb-0">
+          🔄 Este seu produto já foi trocado
+        </h6>
+      </div>
+
       </div>
     </div>
 
     <div *ngIf="produtos.length === 0" class="col-12 text-center mt-5">
        <div class="alert alert-info">
-         Você ainda não anunciou nenhum produto para troca. 
+         Você ainda não anunciou nenhum produto para troca.
          <br>
          <a routerLink="/produtos/cadastrar" class="alert-link">Comece anunciando agora!</a>
        </div>

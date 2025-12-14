@@ -5,11 +5,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import plataforma.dto.PropostaDTO;
+import plataforma.model.HistoricoTroca;
 import plataforma.model.Produto;
 import plataforma.model.Proposta;
 import plataforma.model.StatusProduto;
 import plataforma.model.StatusProposta;
 import plataforma.model.Usuario;
+import plataforma.repository.HistoricoTrocaRepository;
 import plataforma.repository.ProdutoRepository;
 import plataforma.repository.PropostaRepository;
 
@@ -22,6 +24,8 @@ public class PropostaService {
     @Autowired
     private ProdutoRepository produtoRepository;
 
+    @Autowired
+    private HistoricoTrocaRepository historicoTrocaRepository;
 
     @Transactional
     public Proposta criar(PropostaDTO dto, Usuario remetente) {
@@ -98,12 +102,22 @@ public class PropostaService {
 
         p.setStatus(StatusProposta.ACEITA);
 
-        // SALVAR TUDO
+
+        // criar historico troca
+        HistoricoTroca historico = new HistoricoTroca();
+        historico.setUsuarioProponente(p.getRemetente());
+        historico.setUsuarioReceptor(p.getDestinatario());
+        historico.setProdutoOfertado(oferecido);
+        historico.setProdutoRecebido(desejado);
+
+        historicoTrocaRepository.save(historico);
+        //salvar 
         produtoRepository.save(desejado);
         produtoRepository.save(oferecido);
         propostaRepository.save(p);
     }
 
+        
     @Transactional
     public void recusar(Long idProposta, Usuario usuarioLogado) {
 
