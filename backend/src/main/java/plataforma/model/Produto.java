@@ -12,6 +12,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "tb_produtos")
@@ -21,12 +24,16 @@ public class Produto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O nome do produto é obrigatório")
+    @Size(min = 3, max = 100, message = "O nome deve ter entre 3 e 100 caracteres")
     @Column(nullable = false)
     private String nome;
 
+    @NotBlank(message = "A descrição é obrigatória")
     @Column(columnDefinition = "TEXT")
     private String descricao;
 
+    @NotNull(message = "A categoria é obrigatória")
     @Enumerated(EnumType.STRING)
     private Categoria categoria;
 
@@ -43,6 +50,9 @@ public class Produto {
     private Usuario dono;
 
     private LocalDateTime dataPostagem = LocalDateTime.now();
+
+    @Column(nullable = false)
+    private Boolean ativo = true;
 
     // --- Getters e Setters ---
     public Long getId() { return id; }
@@ -71,4 +81,8 @@ public class Produto {
 
     public LocalDateTime getDataPostagem() { return dataPostagem; }
     public void setDataPostagem(LocalDateTime dataPostagem) { this.dataPostagem = dataPostagem; }
+
+    public Boolean getAtivo() { return ativo; }
+    public void setAtivo(Boolean ativo) { this.ativo = ativo; }
+
 }

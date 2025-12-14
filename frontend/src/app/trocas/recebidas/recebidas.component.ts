@@ -14,9 +14,6 @@ export class RecebidasComponent implements OnInit {
 
   propostas: Proposta[] = [];
   produtosUsuario: any[] = [];
-  propostaAbertaParaContraproposta: number | null = null;
-  propostaSelecionadaId: number | null = null;
-  produtoSelecionadoId: number | null = null;
 
   constructor(
     private readonly propostasService: PropostasService,
@@ -26,7 +23,6 @@ export class RecebidasComponent implements OnInit {
 
   ngOnInit(): void {
     this.carregarPropostas();
-    this.carregarProdutosUsuario();
   }
 
   carregarPropostas() {
@@ -36,40 +32,40 @@ export class RecebidasComponent implements OnInit {
     });
   }
 
-  carregarProdutosUsuario() {
-    this.auth.getUserId().subscribe({
-      next: (userId) => {
-        this.produtosService.getByUsuario(userId).subscribe({
-          next: (data) => this.produtosUsuario = data,
-          error: (err) => console.error("Erro ao carregar produtos:", err)
-        });
-      },
-      error: (err) => console.error("Erro ao obter ID:", err)
-    });
-  }
-
-
   aceitar(id: number) {
+    if(!confirm("Deseja realmente aceitar esta troca? Os produtos serão marcados como TROCADOS.")) return;
+
     this.propostasService.aceitar(id).subscribe({
       next: () => {
-        alert("Proposta aceita!");
+        alert("Proposta aceita com sucesso! Parabéns pela troca.");
         this.carregarPropostas();
       },
-      error: (err) => console.error("Erro ao aceitar:", err)
+      error: (err) => {
+        console.error("Erro ao aceitar:", err);
+        let msg = 'Não foi possível aceitar a proposta.';
+
+        if (err.error) {
+            if (err.error.erro) msg = err.error.erro;
+            else if (typeof err.error === 'string') msg = err.error;
+        }
+        alert(msg);
+      }
     });
   }
 
   recusar(id: number) {
+    if(!confirm("Deseja recusar esta proposta?")) return;
+
     this.propostasService.recusar(id).subscribe({
       next: () => {
         alert("Proposta recusada!");
         this.carregarPropostas();
       },
-      error: (err) => console.error("Erro ao recusar:", err)
+      error: (err) => {
+        console.error("Erro ao recusar:", err);
+        alert("Erro ao recusar. Tente novamente.");
+      }
     });
   }
-
-
-
-
 }
+

@@ -3,6 +3,7 @@ package plataforma.controller;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -131,7 +132,12 @@ public class UsuarioController {
         Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();        
         Usuario usuario = repository.findById(usuarioLogado.getId()).orElseThrow();
 
-        return ResponseEntity.ok(usuario.getFavoritos());
+        // filtra apenas produtos que ativos
+        Set<Produto> favoritosAtivos = usuario.getFavoritos().stream()
+                .filter(produto -> Boolean.TRUE.equals(produto.getAtivo()))
+                .collect(Collectors.toSet());
+
+        return ResponseEntity.ok(favoritosAtivos);
     }
 
     @PostMapping("/me/favoritos/{produtoId}")

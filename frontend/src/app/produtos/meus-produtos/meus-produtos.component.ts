@@ -17,10 +17,8 @@ export class MeusProdutosComponent implements OnInit {
   produtos: Produto[] = [];
 
   ngOnInit() {
-    // 1. Pega o perfil para saber o ID
     this.authService.getPerfil().subscribe(usuario => {
        if (usuario && usuario.id) {
-         // 2. Busca APENAS produtos deste dono
          this.carregarProdutos(usuario.id);
        }
     });
@@ -29,15 +27,26 @@ export class MeusProdutosComponent implements OnInit {
   carregarProdutos(donoId: number) {
     this.service.listar(undefined, undefined, donoId).subscribe({
       next: (dados) => this.produtos = dados,
-      error: (e) => console.error(e)
+      error: (e) => console.error('Erro ao carregar produtos:', e)
     });
   }
 
   excluirProduto(id: number) {
-    if (confirm('Tem certeza?')) {
-      this.service.excluir(id).subscribe(() => {
-        // Recarrega a página ou a lista
-        window.location.reload(); 
+    if (confirm('Tem certeza que deseja excluir este produto?')) {
+      this.service.excluir(id).subscribe({
+        next: () => {
+            alert('Produto excluído com sucesso!');
+            // Recarrega a página para atualizar a lista
+            window.location.reload();
+        },
+        error: (err) => {
+            console.error(err);
+            let msg = 'Erro ao excluir produto.';
+            if (err.status === 403) msg = 'Você não tem permissão para excluir este produto.';
+            else if (err.error && err.error.erro) msg = err.error.erro;
+
+            alert(msg);
+        }
       });
     }
   }
