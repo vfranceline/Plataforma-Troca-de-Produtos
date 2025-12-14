@@ -52,13 +52,17 @@ export class ListarProdutosComponent implements OnInit {
     }
     if (!produto.dono || !produto.dono.id) {
       return false;
-    }    
+    }
     return produto.dono.id === this.meuId;
   }
 
   carregarProdutos() {
     this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
-      next: (dados: Produto[]) => this.produtos = dados,
+      next: (dados: Produto[]) => {
+        this.produtos = dados.filter(
+          (p: Produto) => p.status !== 'TROCADO'
+        );
+      },
       error: (e: any) => console.error(e)
     });
   }
