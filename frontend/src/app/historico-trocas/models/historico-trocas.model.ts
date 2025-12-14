@@ -1,7 +1,7 @@
 export interface HistoricoTroca {
   id: number;
 
-  produtoOferecido: {
+  produtoOfertado: {
     id: number;
     nome: string;
   };
