@@ -16,9 +16,6 @@ export class RecebidasComponent implements OnInit {
 
   propostas: Proposta[] = [];
   produtosUsuario: any[] = [];
-  propostaAbertaParaContraproposta: number | null = null;
-  propostaSelecionadaId: number | null = null;
-  produtoSelecionadoId: number | null = null;
 
   constructor(
     private readonly propostasService: PropostasService,
@@ -30,7 +27,6 @@ export class RecebidasComponent implements OnInit {
 
   ngOnInit(): void {
     this.carregarPropostas();
-    this.carregarProdutosUsuario();
   }
 
   carregarPropostas() {
@@ -40,20 +36,9 @@ export class RecebidasComponent implements OnInit {
     });
   }
 
-  carregarProdutosUsuario() {
-    this.auth.getUserId().subscribe({
-      next: (userId) => {
-        this.produtosService.getByUsuario(userId).subscribe({
-          next: (data) => this.produtosUsuario = data,
-          error: (err) => console.error("Erro ao carregar produtos:", err)
-        });
-      },
-      error: (err) => console.error("Erro ao obter ID:", err)
-    });
-  }
-
-
   aceitar(id: number) {
+    if(!confirm("Deseja realmente aceitar esta troca? Os produtos serão marcados como TROCADOS.")) return;
+
     this.propostasService.aceitar(id).subscribe({
       next: () => {
         this.snack.open('Proposta aceita com sucesso!', 'OK', {
@@ -72,6 +57,8 @@ export class RecebidasComponent implements OnInit {
   }
 
   recusar(id: number) {
+    if(!confirm("Deseja recusar esta proposta?")) return;
+
     this.propostasService.recusar(id).subscribe({
       next: () => {
         this.snack.open('Proposta recusada!', 'OK', {
@@ -89,3 +76,4 @@ export class RecebidasComponent implements OnInit {
     });
   }
 }
+

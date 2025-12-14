@@ -1,75 +1,71 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { PropostasService } from '../services/propostas.service';
 import { AuthService } from '../../auth/auth.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ProdutoService } from '../../produtos/produto.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
 import { NotificationService } from '../../notificacoes/notification.service';
 
 @Component({
   selector: 'app-criar-proposta',
   templateUrl: './criar-proposta.component.html',
-  standalone:false,
+  standalone: false,
   styleUrl: './criar-proposta.component.css'
 })
-export class CriarPropostaComponent {
+export class CriarPropostaComponent implements OnInit {
 
   produto: any;
   meusProdutos: any[] = [];
   form!: FormGroup;
+  carregando = false;
 
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
+    private router: Router, 
     private auth: AuthService,
     private produtosService: ProdutoService,
     private propostasService: PropostasService,
     private snack: MatSnackBar,
-    private router: Router,
     private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
-
-    // 1) Pega ID da rota
     const id = Number(this.route.snapshot.paramMap.get("id"));
-    console.log("ID vindo da rota:", id);
 
     if (!id || id === 0) {
-      console.error("ID inválido recebido!");
+      alert("Produto inválido.");
+      this.router.navigate(['/produtos']);
       return;
     }
 
-    // 2) Inicializa o form corretamente
     this.form = this.fb.group({
       produtoDesejadoId: [id, Validators.required],
       produtoOferecidoId: [null, Validators.required],
     });
 
-    // 3) Carrega o produto desejado
     this.produtosService.buscarPorId(id.toString()).subscribe({
-      next: (p) => {
-        console.log("Produto carregado:", p);
-        this.produto = p;
-      },
-      error: (err) => console.error("Erro ao carregar produto:", err)
+      next: (p) => this.produto = p,
+      error: (err) => {
+         console.error(err);
+         alert("Erro ao carregar produto desejado.");
+      }
     });
 
-    // 4) Carrega produtos do usuário
     this.auth.getPerfil().subscribe(user => {
       this.produtosService.getByUsuario(user.id!).subscribe({
         next: produtos => this.meusProdutos = produtos,
-        error: err => console.error("Erro ao carregar produtos do usuário:", err)
+        error: err => console.error("Erro ao carregar seus produtos:", err)
       });
     });
   }
 
-  carregando = false;
-
   onSubmit() {
-    if (this.form.invalid || this.carregando) return;
+    if (this.form.invalid || this.carregando) {
+        if(this.form.invalid) alert("Selecione um produto para oferecer na troca.");
+        return;
+    }
   
     this.carregando = true;
   

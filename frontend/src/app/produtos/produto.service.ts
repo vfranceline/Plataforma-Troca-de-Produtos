@@ -91,5 +91,13 @@ export class ProdutoService {
     return this.http.delete<void>(`${this.apiUsuariosUrl}/me/favoritos/${produtoId}`, { headers: this.getHeaders() });
   }
 
+  listarLixeira(): Observable<Produto[]> {
+    return this.http.get<Produto[]>(`${this.apiUrl}/lixeira`, { headers: this.getHeaders() });
+  }
+
+restaurar(id: number): Observable<Produto> {
+  return this.http.put<Produto>(`${this.apiUrl}/${id}/restaurar`, {}, { headers: this.getHeaders() });
+}
+
 }
 

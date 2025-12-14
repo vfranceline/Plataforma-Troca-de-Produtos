@@ -141,6 +141,23 @@ public class PropostaService {
 
         p.setStatus(StatusProposta.RECUSADA);
 
+        Produto desejado = p.getProdutoDesejado();
+        Produto oferecido = p.getProdutoOferecido();
+
+        // Volta o produto desejado para DISPONIVEL se não tiver sido excluído
+        if (desejado.getStatus() != StatusProduto.EXCLUIDO) {
+            desejado.setStatus(StatusProduto.DISPONIVEL);
+        }
+
+        // Volta o produto oferecido para DISPONIVEL se não tiver excluído
+        if (oferecido != null && oferecido.getStatus() != StatusProduto.EXCLUIDO) {
+            oferecido.setStatus(StatusProduto.DISPONIVEL);
+        }
+
+        // Salva as alterações nos produtos e na proposta
+        produtoRepository.save(desejado);
+        if (oferecido != null) produtoRepository.save(oferecido);
+
         notificacaoService.criarNotificacao(
                 p.getRemetente().getId(),
                 "Sua proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi recusada.",

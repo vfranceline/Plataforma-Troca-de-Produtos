@@ -16,8 +16,6 @@ export class EnviadasComponent implements OnInit {
   propostas: Proposta[] = [];
   produtosDoUsuario: any[] = [];
 
-  contrapropostaPropostaId: number | null = null;
-
   constructor(
     private propostasService: PropostasService,
     private produtosService: ProdutoService,
@@ -29,9 +27,7 @@ export class EnviadasComponent implements OnInit {
   usuarioLogado!: any;
 
   ngOnInit() {
-    this.usuarioLogado = this.auth.getPerfil();
     this.carregarPropostas();
-    this.carregarProdutosUsuario();
   }
 
   carregarPropostas() {
