@@ -49,12 +49,17 @@ export class CriarPropostaComponent implements OnInit {
       }
     });
 
-    this.auth.getPerfil().subscribe(user => {
-      this.produtosService.getByUsuario(user.id!).subscribe({
-        next: produtos => this.meusProdutos = produtos,
-        error: err => console.error("Erro ao carregar seus produtos:", err)
-      });
+   this.auth.getPerfil().subscribe(user => {
+    this.produtosService.getByUsuario(user.id!).subscribe({
+      next: produtos => {
+        this.meusProdutos = produtos.filter(
+          (p: any) => p.status !== 'TROCADO'
+        );
+      },
+      error: err => console.error("Erro ao carregar seus produtos:", err)
     });
+  });
+
   }
 
   onSubmit() {
