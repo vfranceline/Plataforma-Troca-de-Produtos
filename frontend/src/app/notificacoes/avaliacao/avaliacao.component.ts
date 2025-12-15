@@ -15,6 +15,11 @@ import { NotificationService } from '../notification.service';
 export class AvaliacaoComponent implements OnInit {
 
   idProposta!: number;
+
+  // ⭐ contexto da avaliação
+  produto!: string;
+  usuario!: string;
+
   estrelasSelecionadas = 0;
   comentario = '';
 
@@ -29,6 +34,26 @@ export class AvaliacaoComponent implements OnInit {
 
   ngOnInit() {
     this.idProposta = Number(this.route.snapshot.paramMap.get('id'));
+
+    const token = localStorage.getItem('token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+
+    // 🔹 Busca o contexto da avaliação
+    this.http.get<any>(
+      `http://localhost:8080/avaliacoes/contexto/${this.idProposta}`,
+      { headers }
+    ).subscribe({
+      next: res => {
+        console.log('Contexto recebido:', res);
+        this.produto = res.produto;
+        this.usuario = res.usuarioAvaliado;
+      },
+      error: err => {
+        console.error('Erro ao carregar contexto da avaliação', err);
+        alert(err.error?.message || 'Erro ao carregar informações da avaliação.');
+        this.router.navigate(['/notificacoes']);
+      }
+    });
   }
 
   selecionarEstrela(n: number) {

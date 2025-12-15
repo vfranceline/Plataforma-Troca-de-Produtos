@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import plataforma.dto.ContextoAvaliacaoDTO;
 import plataforma.model.Avaliacao;
 import plataforma.model.Proposta;
 import plataforma.model.StatusProposta;
@@ -82,5 +83,31 @@ public class AvaliacaoService {
     // ⭐ Média por usuário
     public Double mediaPorUsuario(Long idUsuario) {
         return repository.mediaPorUsuario(idUsuario);
+    }
+
+    public ContextoAvaliacaoDTO contextoAvaliacao(Long idProposta, Usuario usuario) {
+
+        Proposta proposta = propostaRepository.findById(idProposta)
+                .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
+
+        if (!proposta.getRemetente().getId().equals(usuario.getId()) &&
+                !proposta.getDestinatario().getId().equals(usuario.getId())) {
+            throw new RuntimeException("Você não participa desta troca.");
+        }
+
+        boolean souRemetente = proposta.getRemetente().getId().equals(usuario.getId());
+
+        String produto = souRemetente
+                ? proposta.getProdutoOferecido().getNome()
+                : proposta.getProdutoDesejado().getNome();
+
+        String usuarioAvaliado = souRemetente
+                ? proposta.getDestinatario().getNome()
+                : proposta.getRemetente().getNome();
+
+        return new ContextoAvaliacaoDTO(
+                idProposta,
+                produto,
+                usuarioAvaliado);
     }
 }

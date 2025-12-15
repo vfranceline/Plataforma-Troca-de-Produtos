@@ -53,4 +53,20 @@ public class AvaliacaoController {
     public Double mediaPorUsuario(@PathVariable Long idUsuario) {
         return service.mediaPorUsuario(idUsuario);
     }
+
+    @GetMapping("/contexto/{idProposta}")
+    public ResponseEntity<?> contextoAvaliacao(
+            @PathVariable Long idProposta,
+            @AuthenticationPrincipal Usuario usuario) {
+
+        try {
+            return ResponseEntity.ok(
+                    service.contextoAvaliacao(idProposta, usuario));
+        } catch (RuntimeException e) {
+            return ResponseEntity
+                    .status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("message", e.getMessage()));
+        }
+    }
+
 }
