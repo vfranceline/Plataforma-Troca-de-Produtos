@@ -183,10 +183,15 @@ public class PropostaService {
         Produto oferecido = p.getProdutoOferecido();
 
         p.setStatus(StatusProposta.CANCELADA);
-        desejado.setStatus(StatusProduto.DISPONIVEL);
-        oferecido.setStatus(StatusProduto.DISPONIVEL);
 
-
+        //se o produto já foi trocado, não altera o status dele
+        if (p.getProdutoDesejado().getStatus() != StatusProduto.TROCADO){
+            desejado.setStatus(StatusProduto.DISPONIVEL);
+            if (p.getProdutoOferecido().getStatus() != StatusProduto.TROCADO){
+                oferecido.setStatus(StatusProduto.DISPONIVEL);
+            }
+        }
+        
         propostaRepository.save(p);
     }
 }
