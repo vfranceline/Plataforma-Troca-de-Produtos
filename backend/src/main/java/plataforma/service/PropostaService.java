@@ -5,11 +5,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import plataforma.dto.PropostaDTO;
+import plataforma.model.HistoricoTroca;
 import plataforma.model.Produto;
 import plataforma.model.Proposta;
 import plataforma.model.StatusProduto;
 import plataforma.model.StatusProposta;
 import plataforma.model.Usuario;
+import plataforma.repository.HistoricoTrocaRepository;
 import plataforma.repository.ProdutoRepository;
 import plataforma.repository.PropostaRepository;
 
@@ -22,6 +24,8 @@ public class PropostaService {
     @Autowired
     private ProdutoRepository produtoRepository;
 
+    @Autowired
+    private HistoricoTrocaRepository historicoTrocaRepository;
 
     @Transactional
     public Proposta criar(PropostaDTO dto, Usuario remetente) {
@@ -92,18 +96,36 @@ public class PropostaService {
         Produto desejado = p.getProdutoDesejado();
         Produto oferecido = p.getProdutoOferecido();
 
+        // impedir troca de produtos excluídos/trocados
+        if (desejado.getStatus() == StatusProduto.EXCLUIDO || desejado.getStatus() == StatusProduto.TROCADO || oferecido.getStatus() == StatusProduto.EXCLUIDO || oferecido.getStatus() == StatusProduto.TROCADO) {
+            p.setStatus(StatusProposta.CANCELADA);
+            propostaRepository.save(p);
+        
+            throw new RuntimeException("Não é possível aceitar a proposta: um dos produtos foi excluído ou já trocado.");
+        }
+
         // bloquear novos usos
         desejado.setStatus(StatusProduto.TROCADO);
         oferecido.setStatus(StatusProduto.TROCADO);
 
         p.setStatus(StatusProposta.ACEITA);
 
-        // SALVAR TUDO
+
+        // criar historico troca
+        HistoricoTroca historico = new HistoricoTroca();
+        historico.setUsuarioProponente(p.getRemetente());
+        historico.setUsuarioReceptor(p.getDestinatario());
+        historico.setProdutoOfertado(oferecido);
+        historico.setProdutoRecebido(desejado);
+
+        historicoTrocaRepository.save(historico);
+        //salvar 
         produtoRepository.save(desejado);
         produtoRepository.save(oferecido);
         propostaRepository.save(p);
     }
 
+        
     @Transactional
     public void recusar(Long idProposta, Usuario usuarioLogado) {
 
@@ -119,24 +141,25 @@ public class PropostaService {
             throw new RuntimeException("Esta proposta já foi processada.");
         }
 
-        p.setStatus(StatusProposta.RECUSADA);
-
         Produto desejado = p.getProdutoDesejado();
         Produto oferecido = p.getProdutoOferecido();
+        p.setStatus(StatusProposta.RECUSADA);
+
 
         // Volta o produto desejado para DISPONIVEL se não tiver sido excluído
-        if (desejado.getStatus() != StatusProduto.EXCLUIDO) {
+        if (desejado.getStatus() == StatusProduto.EM_NEGOCIACAO) {
             desejado.setStatus(StatusProduto.DISPONIVEL);
         }
 
         // Volta o produto oferecido para DISPONIVEL se não tiver excluído
-        if (oferecido != null && oferecido.getStatus() != StatusProduto.EXCLUIDO) {
+        if (oferecido != null && oferecido.getStatus() == StatusProduto.EM_NEGOCIACAO) {
             oferecido.setStatus(StatusProduto.DISPONIVEL);
         }
 
         // Salva as alterações nos produtos e na proposta
         produtoRepository.save(desejado);
         if (oferecido != null) produtoRepository.save(oferecido);
+
         propostaRepository.save(p);
     }
 
@@ -160,10 +183,15 @@ public class PropostaService {
         Produto oferecido = p.getProdutoOferecido();
 
         p.setStatus(StatusProposta.CANCELADA);
-        desejado.setStatus(StatusProduto.DISPONIVEL);
-        oferecido.setStatus(StatusProduto.DISPONIVEL);
 
-
+        //se o produto já foi trocado, não altera o status dele
+        if (p.getProdutoDesejado().getStatus() != StatusProduto.TROCADO){
+            desejado.setStatus(StatusProduto.DISPONIVEL);
+            if (p.getProdutoOferecido().getStatus() != StatusProduto.TROCADO){
+                oferecido.setStatus(StatusProduto.DISPONIVEL);
+            }
+        }
+        
         propostaRepository.save(p);
     }
 }

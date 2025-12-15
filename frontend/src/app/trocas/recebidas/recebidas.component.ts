@@ -45,8 +45,21 @@ export class RecebidasComponent implements OnInit {
         let msg = 'Não foi possível aceitar a proposta.';
 
         if (err.error) {
-            if (err.error.erro) msg = err.error.erro;
-            else if (typeof err.error === 'string') msg = err.error;
+            if (typeof err.error === 'object' && err.error.erro) {
+                msg = err.error.erro;
+            }
+            else if (typeof err.error === 'string') {
+                try {
+                    const parsedError = JSON.parse(err.error);
+                    if (parsedError.erro) {
+                        msg = parsedError.erro;
+                    } else {
+                        msg = err.error;
+                    }
+                } catch (e) {
+                    msg = err.error;
+                }
+            }
         }
         alert(msg);
       }
