@@ -30,7 +30,11 @@ export class ListaComponent implements OnInit {
 
       // Carrega notificações e assina BehaviorSubject
       this.service.carregarTodas();
-      this.service.todas$.subscribe(data => this.notificacoes = data);
+      this.service.todas$.subscribe(data => {
+        this.notificacoes = [...data].sort(
+          (a, b) => b.id - a.id
+        );
+      });
     });
   }
 
