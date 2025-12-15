@@ -46,7 +46,7 @@ public class SecurityConfig {
                 req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll();
                 req.requestMatchers("/h2-console/**").permitAll(); // LIBERA H2
                 req.requestMatchers("/propostas/**").authenticated();
-
+                req.requestMatchers("/api/historico-trocas/**").authenticated();
                 req.anyRequest().authenticated();
             })
             .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)

@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angula
 import { Router, RouterModule } from "@angular/router";
 import { AuthService } from "../auth.service";
 import { Usuario } from "../../usuario.model";
+import { HistoricoTrocasComponent } from "../../historico-trocas/historico-trocas.component";
 
 /**
  * Componente responsável por exibir e editar o perfil do usuário.
@@ -12,7 +13,7 @@ import { Usuario } from "../../usuario.model";
 @Component({
     selector: 'app-perfil',
     standalone: true,
-    imports: [ReactiveFormsModule, CommonModule, RouterModule],
+    imports: [ReactiveFormsModule, CommonModule, RouterModule, HistoricoTrocasComponent, HistoricoTrocasComponent],
     templateUrl: './perfil.component.html'
 })
 
@@ -118,10 +119,17 @@ export class PerfilComponent implements OnInit {
                     this.authService.logout();
                 },
                 error: (err) => {
-                    console.error("Erro ao excluir:", err);
-                    let msg = 'Erro ao excluir conta.';
-                    if (err.error && err.error.message) msg = err.error.message;
-                    alert(msg);
+                    console.error("Erro detalhado:", err);
+
+                    // Tenta extrair a mensagem do backend, se houver
+                    let mensagem = 'Erro ao excluir conta.';
+                    if (err.error && err.error.message) {
+                        mensagem = err.error.message; // Mensagem JSON do backend
+                    } else if (typeof err.error === 'string') {
+                        mensagem = err.error; // Mensagem texto puro
+                    }
+
+                    alert(mensagem);
                 }
             });
         }

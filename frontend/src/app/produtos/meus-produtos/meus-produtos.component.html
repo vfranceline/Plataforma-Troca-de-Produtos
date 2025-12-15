@@ -32,14 +32,21 @@
           </p>
         </div>
 
-        <div class="card-footer bg-white d-flex gap-2">
-            <a [routerLink]="['/produtos/editar', p.id]" class="btn btn-warning flex-grow-1 btn-sm">
-              Editar
-            </a>
-            <button (click)="excluirProduto(p.id)" class="btn btn-danger flex-grow-1 btn-sm">
-              Excluir
-            </button>
-        </div>
+      <div *ngIf="p.status !== 'TROCADO'" class="d-flex gap-2">
+          <a [routerLink]="['/produtos/editar', p.id]"class="btn btn-warning flex-grow-1 btn-sm">
+            Editar
+          </a>
+          <button (click)="excluirProduto(p.id)"class="btn btn-danger flex-grow-1 btn-sm">
+            Excluir
+          </button>
+      </div>
+
+      <div *ngIf="p.status === 'TROCADO'" class="text-center">
+        <h6 class="text-success fw-bold mb-0">
+          🔄 Este seu produto já foi trocado
+        </h6>
+      </div>
+
       </div>
     </div>
 

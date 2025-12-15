@@ -1,15 +1,7 @@
-FROM ubuntu:22.04
+FROM node:24-alpine
+RUN npm install -g @angular/cli@19 #pra corrigir erro de notificacoes
 
-# Instala Node.js 20
-RUN apt-get update && \
-    apt-get install -y curl gnupg && \
-    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
-    apt-get install -y nodejs && \
-    apt-get clean
-
-RUN npm install -g @angular/cli
-
-WORKDIR /angular
+WORKDIR /app
 
 # Copia dependências e instala
 COPY package.json package-lock.json ./
@@ -21,4 +13,4 @@ COPY . .
 EXPOSE 4200
 
 # Inicia o servidor
-CMD ["npm", "run", "start", "--", "--host", "0.0.0.0"]
+CMD ["ng", "serve", "--host", "0.0.0.0", "--disable-host-check"]
