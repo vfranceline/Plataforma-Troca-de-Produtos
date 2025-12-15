@@ -96,6 +96,14 @@ public class PropostaService {
         Produto desejado = p.getProdutoDesejado();
         Produto oferecido = p.getProdutoOferecido();
 
+        // impedir troca de produtos excluídos/trocados
+        if (desejado.getStatus() == StatusProduto.EXCLUIDO || desejado.getStatus() == StatusProduto.TROCADO || oferecido.getStatus() == StatusProduto.EXCLUIDO || oferecido.getStatus() == StatusProduto.TROCADO) {
+            p.setStatus(StatusProposta.CANCELADA);
+            propostaRepository.save(p);
+        
+            throw new RuntimeException("Não é possível aceitar a proposta: um dos produtos foi excluído ou já trocado.");
+        }
+
         // bloquear novos usos
         desejado.setStatus(StatusProduto.TROCADO);
         oferecido.setStatus(StatusProduto.TROCADO);
