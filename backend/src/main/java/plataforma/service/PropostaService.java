@@ -190,6 +190,7 @@ public class PropostaService {
                 "PROPOSTA_RECUSADA",
                 p.getId());
 
+
         propostaRepository.save(p);
     }
 
@@ -220,6 +221,11 @@ public class PropostaService {
                 oferecido.setStatus(StatusProduto.DISPONIVEL);
             }
         }
+        notificacaoService.criarNotificacao(
+                p.getDestinatario().getId(),
+                "A proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi cancelada",
+                "PROPOSTA_CANCELADA",
+                p.getId());
         
         propostaRepository.save(p);
     }
