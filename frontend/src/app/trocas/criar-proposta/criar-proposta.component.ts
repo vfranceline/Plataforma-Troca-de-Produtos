@@ -4,6 +4,8 @@ import { PropostasService } from '../services/propostas.service';
 import { AuthService } from '../../auth/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProdutoService } from '../../produtos/produto.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../notificacoes/notification.service';
 
 @Component({
   selector: 'app-criar-proposta',
@@ -21,10 +23,12 @@ export class CriarPropostaComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
-    private router: Router, // Injete o router para redirecionar se precisar
+    private router: Router, 
     private auth: AuthService,
     private produtosService: ProdutoService,
-    private propostasService: PropostasService
+    private propostasService: PropostasService,
+    private snack: MatSnackBar,
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -67,26 +71,22 @@ export class CriarPropostaComponent implements OnInit {
         if(this.form.invalid) alert("Selecione um produto para oferecer na troca.");
         return;
     }
-
+  
     this.carregando = true;
-
+  
     this.propostasService.criarProposta(this.form.value).subscribe({
       next: () => {
-        alert("Proposta enviada com sucesso!");
-        this.router.navigate(['/trocas/enviadas']); // Redireciona para listar propostas
+        this.snack.open('Proposta enviada com sucesso!', 'OK', {
+          duration: 3000
+        });
+    
+        this.notificationService.carregarNaoLidas();
+        this.router.navigate(['/trocas/enviadas']);
       },
-      error: err => {
-        console.error(err);
-        this.carregando = false;
-
-        let msg = "Erro ao enviar proposta.";
-        if (err.status === 400 && err.error) {
-            if (err.error.erro) msg = err.error.erro;
-            else if (typeof err.error === 'string') msg = err.error;
-        }
-        alert(msg);
-      },
-      complete: () => {
+      error: () => {
+        this.snack.open('Erro ao enviar proposta', 'OK', {
+          duration: 3000
+        });
         this.carregando = false;
       }
     });

@@ -3,6 +3,8 @@ import { Component, OnInit } from '@angular/core';
 import { PropostasService } from '../services/propostas.service';
 import { AuthService } from '../../auth/auth.service';
 import { ProdutoService } from '../../produtos/produto.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../notificacoes/notification.service';
 
 @Component({
   selector: 'app-enviadas',
@@ -12,11 +14,17 @@ import { ProdutoService } from '../../produtos/produto.service';
 })
 export class EnviadasComponent implements OnInit {
   propostas: Proposta[] = [];
+  produtosDoUsuario: any[] = [];
 
   constructor(
     private propostasService: PropostasService,
-    private readonly auth: AuthService
-  ) {}
+    private produtosService: ProdutoService,
+    private readonly auth: AuthService,
+    private readonly notificationService: NotificationService,
+    private readonly snack: MatSnackBar
+  ) { }
+
+  usuarioLogado!: any;
 
   ngOnInit() {
     this.carregarPropostas();
@@ -29,19 +37,32 @@ export class EnviadasComponent implements OnInit {
     });
   }
 
-  cancelar(id: number) {
-    if(!confirm("Tem certeza que deseja cancelar esta proposta?")) return;
+  carregarProdutosUsuario() {
+    this.auth.getUserId().subscribe({
+      next: (userId: number) => {
+        this.produtosService.getByUsuario(userId).subscribe({
+          next: (data: any[]) => this.produtosDoUsuario = data,
+          error: (err: any) => console.error("Erro ao carregar produtos:", err)
+        });
+      },
+      error: (err) => console.error("Erro ao obter ID do usuário:", err)
+    });
+  }
 
+  cancelar(id: number) {
     this.propostasService.cancelar(id).subscribe({
       next: () => {
-        alert('Proposta cancelada com sucesso!');
+        this.snack.open('Proposta cancelada com sucesso!', 'OK', {
+          duration: 3000
+        });
+
+        this.notificationService.carregarNaoLidas();
         this.carregarPropostas();
       },
-      error: err => {
-          console.error('Erro ao cancelar:', err);
-          let msg = "Erro ao cancelar proposta.";
-          if(err.error && err.error.erro) msg = err.error.erro;
-          alert(msg);
+      error: () => {
+        this.snack.open('Erro ao cancelar proposta', 'OK', {
+          duration: 3000
+        });
       }
     });
   }

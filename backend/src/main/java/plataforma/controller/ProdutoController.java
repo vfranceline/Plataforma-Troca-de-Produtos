@@ -26,6 +26,7 @@ import plataforma.model.Produto;
 import plataforma.model.StatusProduto;
 import plataforma.model.Usuario;
 import plataforma.repository.ProdutoRepository;
+import plataforma.service.NotificacaoService;
 import plataforma.service.ProdutoService;
 
 @RestController
@@ -33,11 +34,17 @@ import plataforma.service.ProdutoService;
 @CrossOrigin(origins = "*")
 public class ProdutoController {
 
+    private final NotificacaoService notificacaoService;
+
     @Autowired
     private ProdutoRepository produtoRepository;
 
     @Autowired
     private ProdutoService produtoService;
+
+    ProdutoController(NotificacaoService notificacaoService) {
+        this.notificacaoService = notificacaoService;
+    }
     // GET - Público (Definido no SecurityConfig)
     @GetMapping
     public List<Produto> listar(
@@ -154,6 +161,7 @@ public class ProdutoController {
             produto.setStatus(StatusProduto.EXCLUIDO); // def status
             
             produtoRepository.save(produto);
+            notificacaoService.notificarProdutoFavoritoExcluido(produto);
             
             return ResponseEntity.noContent().build();
         }).orElse(ResponseEntity.notFound().build());

@@ -22,6 +22,9 @@ public class PropostaService {
     private PropostaRepository propostaRepository;
 
     @Autowired
+    private NotificacaoService notificacaoService;
+
+    @Autowired
     private ProdutoRepository produtoRepository;
 
     @Autowired
@@ -38,7 +41,7 @@ public class PropostaService {
 
         // BLOQUEAR produtos já trocados
         if (desejado.getStatus() == StatusProduto.TROCADO ||
-            oferecido.getStatus() == StatusProduto.TROCADO) {
+                oferecido.getStatus() == StatusProduto.TROCADO) {
             throw new RuntimeException("Um dos produtos já foi trocado.");
         }
 
@@ -60,10 +63,14 @@ public class PropostaService {
         p.setRemetente(remetente);
         p.setDestinatario(desejado.getDono());
         p.setStatus(StatusProposta.PENDENTE);
+        propostaRepository.save(p);
 
-        return propostaRepository.save(p);
+        notificacaoService.criarNotificacao(p.getDestinatario().getId(),
+                "Você recebeu uma nova proposta de troca pelo seu produto: " + p.getProdutoDesejado().getNome(),
+                "PROPOSTA_RECEBIDA", p.getId());
+
+        return p;
     }
-
 
     public java.util.List<Proposta> recebidas(Usuario user) {
         return propostaRepository.findByDestinatario(user);
@@ -73,21 +80,17 @@ public class PropostaService {
         return propostaRepository.findByRemetente(user);
     }
 
-
     // ACEITAR PROPOSTA
     @Transactional
     public void aceitar(Long id, Usuario usuarioLogado) {
 
         Proposta p = propostaRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
+                .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
 
-       if (
-            !p.getDestinatario().getId().equals(usuarioLogado.getId()) &&
-            !p.getRemetente().getId().equals(usuarioLogado.getId())
-        ) {
+        if (!p.getDestinatario().getId().equals(usuarioLogado.getId()) &&
+                !p.getRemetente().getId().equals(usuarioLogado.getId())) {
             throw new RuntimeException("Você não pode aceitar esta proposta.");
         }
-
 
         if (p.getStatus() != StatusProposta.PENDENTE) {
             throw new RuntimeException("Esta proposta já foi processada.");
@@ -122,7 +125,27 @@ public class PropostaService {
         //salvar 
         produtoRepository.save(desejado);
         produtoRepository.save(oferecido);
+
+        notificacaoService.criarNotificacao(
+                p.getRemetente().getId(),
+                "Avalie a troca do produto '" + p.getProdutoOferecido().getNome() + "' com "
+                        + p.getDestinatario().getNome(),
+                "AVALIACAO_PENDENTE",
+                p.getId());
+
+        notificacaoService.criarNotificacao(
+                p.getDestinatario().getId(),
+                "Avalie a troca do produto '" + p.getProdutoDesejado().getNome() + "' com "
+                        + p.getRemetente().getNome(),
+                "AVALIACAO_PENDENTE",
+                p.getId());
+
+        System.out.println("Remetente: " + p.getRemetente().getId());
+        System.out.println("Destinatário: " + p.getDestinatario().getId());
+
         propostaRepository.save(p);
+        notificacaoService.notificarProdutoFavoritoTrocado(oferecido);
+        notificacaoService.notificarProdutoFavoritoTrocado(desejado);
     }
 
         
@@ -158,18 +181,25 @@ public class PropostaService {
 
         // Salva as alterações nos produtos e na proposta
         produtoRepository.save(desejado);
-        if (oferecido != null) produtoRepository.save(oferecido);
+        if (oferecido != null)
+            produtoRepository.save(oferecido);
+
+        notificacaoService.criarNotificacao(
+                p.getRemetente().getId(),
+                "Sua proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi recusada.",
+                "PROPOSTA_RECUSADA",
+                p.getId());
+
 
         propostaRepository.save(p);
     }
-
 
     // CANCELAR PROPOSTA
     @Transactional
     public void cancelar(Long id, Usuario usuarioLogado) {
 
         Proposta p = propostaRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
+                .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
 
         if (!p.getRemetente().getId().equals(usuarioLogado.getId())) {
             throw new RuntimeException("Você não pode cancelar esta proposta.");
@@ -191,8 +221,13 @@ public class PropostaService {
                 oferecido.setStatus(StatusProduto.DISPONIVEL);
             }
         }
+        notificacaoService.criarNotificacao(
+                p.getDestinatario().getId(),
+                "A proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi cancelada",
+                "PROPOSTA_CANCELADA",
+                p.getId());
         
         propostaRepository.save(p);
     }
-}
 
+}

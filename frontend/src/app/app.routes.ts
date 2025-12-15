@@ -10,23 +10,32 @@ import { authGuard } from './auth/auth.guard';
 import { loginGuard } from './auth/login.guard';
 import { FavoritosComponent } from './produtos/favoritos/favoritos.component';
 import { LixeiraComponent } from './produtos/lixeira/lixeira.component';
+import { ListaComponent } from './notificacoes/lista/lista.component';
 
 export const routes: Routes = [
-    { path: 'login', component: LoginComponent, canActivate: [loginGuard] },
-    { path: 'register', component: RegisterComponent, canActivate: [loginGuard] },
-    { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
+  { path: 'login', component: LoginComponent, canActivate: [loginGuard] },
+  { path: 'register', component: RegisterComponent, canActivate: [loginGuard] },
+  { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
 
-    { path: 'produtos', component: ListarProdutosComponent },
+  { path: 'produtos', component: ListarProdutosComponent },
 
-    { path: 'meus-produtos', component: MeusProdutosComponent, canActivate: [authGuard] },
-    { path: 'produtos/cadastrar', component: CadastrarProdutoComponent, canActivate: [authGuard] },
-    { path: 'produtos/editar/:id', component: CadastrarProdutoComponent, canActivate: [authGuard] },
-    { path: 'produtos/detalhes/:id', component: ProdutoDetalhesComponent, canActivate: [authGuard] },
-    { path: 'trocas', loadChildren: () => import('./trocas/trocas.module').then(m => m.TrocasModule) },
-    { path: 'me/favoritos', component: FavoritosComponent, canActivate: [authGuard] },
-    { path: 'produtos/lixeira', component: LixeiraComponent, canActivate: [authGuard] },
+  { path: 'meus-produtos', component: MeusProdutosComponent, canActivate: [authGuard] },
+  { path: 'produtos/cadastrar', component: CadastrarProdutoComponent, canActivate: [authGuard] },
+  { path: 'produtos/editar/:id', component: CadastrarProdutoComponent, canActivate: [authGuard] },
+  { path: 'produtos/detalhes/:id', component: ProdutoDetalhesComponent, canActivate: [authGuard] },
+  
+  { path: 'notificacoes', component: ListaComponent, canActivate: [authGuard] },
+  {
+    path: 'avaliar/:id',
+    loadComponent: () =>
+      import('./notificacoes/avaliacao/avaliacao.component')
+        .then(m => m.AvaliacaoComponent)
+  },
+  { path: 'trocas', loadChildren: () => import('./trocas/trocas.module').then(m => m.TrocasModule) },
+  { path: 'me/favoritos', component: FavoritosComponent, canActivate: [authGuard] },
+  { path: 'produtos/lixeira', component: LixeiraComponent, canActivate: [authGuard] },
 
-    { path: '', redirectTo: 'produtos', pathMatch: 'full' }
+  { path: '', redirectTo: 'produtos', pathMatch: 'full' }
 
 
-  ];
+];

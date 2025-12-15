@@ -1,4 +1,7 @@
 package plataforma.model;
+
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -9,17 +12,51 @@ public class Notificacao {
     private Long id;
 
     private Long usuarioDestino;
-
     private String mensagem;
-
     private boolean lida = false;
+    private LocalDateTime dataExpiracao;
+    private LocalDateTime dataCriacao;
+    private String tipo; // "PROPOSTA_RECEBIDA", "PROPOSTA_ACEITA", "PROPOSTA_RECUSADA"
+    private Long referenciaId; // id da proposta
+    
+    public Long getReferenciaId() {
+        return referenciaId;
+    }
 
-    public Notificacao() {}
+    public void setReferenciaId(Long referenciaId) {
+        this.referenciaId = referenciaId;
+    }
 
-    public Notificacao(Long usuarioDestino, String mensagem) {
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
+    @PrePersist
+    public void prePersist() {
+        this.dataCriacao = LocalDateTime.now();
+    }
+
+    public LocalDateTime getDataExpiracao() {
+        return dataExpiracao;
+    }
+
+    public void setDataExpiracao(LocalDateTime dataExpiracao) {
+        this.dataExpiracao = dataExpiracao;
+    }
+
+    public Notificacao() {
+    }
+
+    public Notificacao(Long usuarioDestino, String mensagem, String tipo, Long referenciaId) {
         this.usuarioDestino = usuarioDestino;
         this.mensagem = mensagem;
         this.lida = false;
+        this.tipo = tipo;
+        this.referenciaId = referenciaId;
     }
 
     // Getters e setters
@@ -52,4 +89,3 @@ public class Notificacao {
         this.lida = lida;
     }
 }
-
