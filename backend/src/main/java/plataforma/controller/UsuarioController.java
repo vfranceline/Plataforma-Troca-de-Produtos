@@ -129,12 +129,12 @@ public class UsuarioController {
 
     @GetMapping("/me/favoritos")
     public ResponseEntity<Set<Produto>> listarFavoritos() {
-        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();        
+        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         Usuario usuario = repository.findById(usuarioLogado.getId()).orElseThrow();
 
-        // filtra apenas produtos que ativos
+        // filtra apenas produtos que ativos, nao foram trocados e nao foram excluidos
         Set<Produto> favoritosAtivos = usuario.getFavoritos().stream()
-                .filter(produto -> Boolean.TRUE.equals(produto.getAtivo()))
+                .filter(produto -> Boolean.TRUE.equals(produto.getAtivo()) && produto.getStatus() != plataforma.model.StatusProduto.TROCADO && produto.getStatus() != plataforma.model.StatusProduto.EXCLUIDO)
                 .collect(Collectors.toSet());
 
         return ResponseEntity.ok(favoritosAtivos);

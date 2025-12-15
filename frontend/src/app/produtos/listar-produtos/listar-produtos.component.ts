@@ -29,11 +29,12 @@ export class ListarProdutosComponent implements OnInit {
 
   ngOnInit() {
     this.estaLogado = this.authService.isAuthenticated();
-    this.carregarProdutos();
 
     if (this.estaLogado) {
       this.carregarMeuPerfil();
       this.carregarFavoritosDoBackend();
+    } else {
+      this.carregarProdutos();
     }
   }
 
@@ -41,10 +42,12 @@ export class ListarProdutosComponent implements OnInit {
     this.authService.getPerfil().subscribe({
       next: (usuario: Usuario) => {
         this.meuId = usuario.id;
+        this.carregarProdutos();
       },
       error: (err: any) => console.error('Erro ao carregar perfil', err)
     });
   }
+
 
   isDono(produto: Produto): boolean {
     if (!this.estaLogado || !this.meuId) {
@@ -52,13 +55,28 @@ export class ListarProdutosComponent implements OnInit {
     }
     if (!produto.dono || !produto.dono.id) {
       return false;
-    }    
+    }
     return produto.dono.id === this.meuId;
   }
 
   carregarProdutos() {
     this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
-      next: (dados: Produto[]) => this.produtos = dados,
+      next: (dados: Produto[]) => {
+        this.produtos = dados.filter((p: Produto) => {
+          // remove produtos já trocados
+          if (p.status === 'TROCADO') {
+            return false;
+          }
+
+          // se estiver logado, remove os próprios produtos
+          if (this.estaLogado && this.meuId && p.dono?.id === this.meuId) {
+            return false;
+          }
+
+          return true;
+        });
+
+      },
       error: (e: any) => console.error(e)
     });
   }
