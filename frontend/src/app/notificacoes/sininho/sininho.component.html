@@ -1,56 +1,69 @@
 <li class="nav-item dropdown">
 
-  <button 
-    class="btn position-relative p-0 border-0 bg-transparent nav-link" 
-    id="dropdownNotificacoes" 
-    data-bs-toggle="dropdown" 
-    aria-expanded="false" 
-    title="Notificações"
-  >
+  <!-- Botão do sino -->
+  <button class="btn position-relative p-0 border-0 bg-transparent nav-link" id="dropdownNotificacoes"
+    data-bs-toggle="dropdown" aria-expanded="false" title="Notificações">
+
     <span class="material-icons-outlined fs-4 text-white">
-      notifications_none
+      notifications
     </span>
 
-    <span 
-      *ngIf="notificacoesNaoLidas.length > 0"
-      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-    >
+    <!-- Badge -->
+    <span *ngIf="notificacoesNaoLidas.length > 0"
+      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger px-2">
       {{ notificacoesNaoLidas.length }}
     </span>
   </button>
 
-  <ul 
-    class="dropdown-menu dropdown-menu-end" 
-    aria-labelledby="dropdownNotificacoes"
-    style="min-width: 250px;"
-  >
+  <!-- Dropdown -->
+  <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 p-2" aria-labelledby="dropdownNotificacoes"
+    style="min-width: 300px;">
+
+    <!-- Cabeçalho do dropdown -->
+    <li class="dropdown-header text-center fw-semibold text-secondary">
+      Notificações
+    </li>
+
+    <li>
+      <hr class="dropdown-divider">
+    </li>
+
     <!-- Sem notificações -->
     <li *ngIf="notificacoesNaoLidas.length === 0">
-      <span class="dropdown-item-text text-muted text-center">
+      <span class="dropdown-item-text text-muted text-center py-3">
         Nenhuma notificação nova
       </span>
     </li>
 
-    <!-- Lista de notificações -->
+    <!-- Lista -->
     <li *ngFor="let n of notificacoesNaoLidas">
-      <a 
-        class="dropdown-item text-wrap" 
-        style="white-space: normal; cursor: pointer;"
-        (click)="clicarNotificacao(n, $event)"
-      >
-        {{ n.mensagem }}
+      <a class="dropdown-item d-flex align-items-start gap-2 py-2" style="white-space: normal; cursor: pointer;"
+        (click)="clicarNotificacao(n, $event)">
+
+        <!-- Indicador visual -->
+        <span class="mt-1 text-primary">
+          <i class="bi bi-dot fs-4"></i>
+        </span>
+
+        <!-- Texto -->
+        <span class="flex-grow-1">
+          {{ n.mensagem }}
+        </span>
       </a>
     </li>
 
     <li *ngIf="notificacoesNaoLidas.length > 0">
-      <hr class="dropdown-divider">
+      <hr class="dropdown-divider my-2">
     </li>
 
+    <!-- Ver todas -->
     <li>
-      <a class="dropdown-item text-center fw-bold" routerLink="/notificacoes">
-        Ver Todas
+      <a class="dropdown-item text-center fw-bold text-primary" style="cursor: pointer;" routerLink="/notificacoes">
+        <i class="bi bi-list-ul me-1"></i>
+        Ver todas
       </a>
     </li>
+
   </ul>
 
 </li>
