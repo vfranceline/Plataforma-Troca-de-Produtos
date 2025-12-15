@@ -97,6 +97,11 @@ export class SininhoComponent implements OnInit {
       case 'AVALIACAO_PENDENTE':
         this.router.navigate(['/avaliar', notificacao.referenciaId]);
         break;
+
+      case 'PRODUTO_FAVORITO_TROCADO':
+      case 'PRODUTO_FAVORITO_EXCLUIDO':
+        this.router.navigate(['/produtos/detalhes', notificacao.referenciaId]);
+        break;
       default:
         console.warn('Tipo de notificação não tratado:', notificacao.tipo);
     }

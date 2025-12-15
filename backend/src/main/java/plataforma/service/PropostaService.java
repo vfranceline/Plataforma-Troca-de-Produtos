@@ -122,6 +122,8 @@ public class PropostaService {
         System.out.println("Destinatário: " + p.getDestinatario().getId());
 
         propostaRepository.save(p);
+        notificacaoService.notificarProdutoFavoritoTrocado(oferecido);
+        notificacaoService.notificarProdutoFavoritoTrocado(desejado);
     }
 
     @Transactional
@@ -156,7 +158,8 @@ public class PropostaService {
 
         // Salva as alterações nos produtos e na proposta
         produtoRepository.save(desejado);
-        if (oferecido != null) produtoRepository.save(oferecido);
+        if (oferecido != null)
+            produtoRepository.save(oferecido);
 
         notificacaoService.criarNotificacao(
                 p.getRemetente().getId(),
@@ -191,7 +194,7 @@ public class PropostaService {
 
         notificacaoService.criarNotificacao(
                 p.getDestinatario().getId(),
-                "A proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi cancelada.",
+                "A proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi cancelada",
                 "PROPOSTA_CANCELADA",
                 p.getId());
 
