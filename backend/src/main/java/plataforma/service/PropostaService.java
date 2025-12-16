@@ -26,6 +26,7 @@ public class PropostaService {
 
     @Autowired
     private ProdutoRepository produtoRepository;
+
     @Autowired
     private HistoricoTrocaRepository historicoTrocaRepository;
 
