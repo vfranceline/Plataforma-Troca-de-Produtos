@@ -12,12 +12,17 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.validation.Valid; // Importante
+import jakarta.validation.Valid;
 import plataforma.dto.LoginDTO;
 import plataforma.model.Usuario;
 import plataforma.repository.UsuarioRepository;
 import plataforma.service.TokenService;
 
+/**
+ * Controller público responsável pela Autenticação.
+ * Permite que usuários entrem (Login) ou criem contas (Register).
+ * Não exige token para ser acessado (definido no SecurityConfig).
+ */
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
@@ -26,26 +31,40 @@ public class AuthController {
     private UsuarioRepository repository;
 
     @Autowired
-    private PasswordEncoder passwordEncoder;
+    private PasswordEncoder passwordEncoder; // Utilitário para lidar com hash de senhas
 
     @Autowired
-    private TokenService tokenService;
+    private TokenService tokenService; // Serviço que gera o JWT
 
+    /**
+     * Endpoint de Login.
+     * Recebe email e senha, valida no banco e devolve um Token JWT.
+     */
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody @Valid LoginDTO dados) { // @Valid adicionado
+    public ResponseEntity<?> login(@RequestBody @Valid LoginDTO dados) {
 
+        // 1. Busca o usuário pelo email
         Optional<Usuario> user = repository.findByEmail(dados.email());
 
+        // 2. Se não achar, erro 401
         if (user.isEmpty()) {
             return ResponseEntity.status(401).body(Map.of("erro", "Email ou senha inválidos"));
         }
+        
+        // 2.1 Verifica se o usuário foi "excluído" (Soft Delete)
+        if (Boolean.FALSE.equals(user.get().getAtivo())) {
+             return ResponseEntity.status(401).body(Map.of("erro", "Conta desativada ou excluída."));
+        }
 
+        // 3. Valida a senha (compara a senha bruta enviada com o hash do banco)
         if (!passwordEncoder.matches(dados.senha(), user.get().getSenha())) {
             return ResponseEntity.status(401).body(Map.of("erro", "Email ou senha inválidos"));
         }
 
+        // 4. Gera o Token JWT assinado
         String token = tokenService.gerarToken(user.get());
 
+        // 5. Retorna o token e dados básicos para o frontend
         Map<String, Object> response = new HashMap<>();
         response.put("token", token);
         response.put("nome", user.get().getNome());
@@ -55,15 +74,25 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
+    /**
+     * Endpoint de Registro.
+     * Cria um novo usuário no banco de dados.
+     */
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody @Valid Usuario usuario) { // @Valid adicionado
+    public ResponseEntity<?> register(@RequestBody @Valid Usuario usuario) {
 
+        // 1. Verifica duplicidade de email
         if (repository.findByEmail(usuario.getEmail()).isPresent()) {
             return ResponseEntity.badRequest()
                     .body(Map.of("erro", "Este e-mail já está cadastrado."));
         }
 
+        // 2. Criptografa a senha antes de salvar (Nunca salvar senha pura!)
         usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
+        
+        // 3. Garante que o usuário nasce ativo
+        usuario.setAtivo(true); 
+
         Usuario novo = repository.save(usuario);
 
         return ResponseEntity.ok(novo);

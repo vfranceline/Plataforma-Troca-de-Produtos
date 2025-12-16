@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import plataforma.dto.UsuarioUpdateDTO;
 import plataforma.model.Produto;
+import plataforma.model.StatusProduto;
 import plataforma.model.Usuario;
 import plataforma.repository.ProdutoRepository;
 import plataforma.repository.UsuarioRepository;
@@ -52,7 +53,6 @@ public class UsuarioController {
         Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
         // Busca o usuário completo no Banco de Dados para garantir que temos os dados mais recentes
-        // (Ex: caso o usuário tenha mudado o nome em outra sessão)
         Usuario usuarioBanco = repository.findById(usuarioLogado.getId()).orElse(usuarioLogado);
         usuarioBanco.setSenha(null); // segurança!!!! nunca devolver a senha hash no json
 
@@ -109,57 +109,92 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioBanco);
     }
 
+    /**
+     * Endpoint DELETE /usuarios/me
+     * Realiza a EXCLUSÃO LÓGICA (Soft Delete) da conta.
+     * O usuário não é apagado do banco, apenas marcado como inativo.
+     * Seus produtos também são desativados.
+     */
     @DeleteMapping("/me")
     public ResponseEntity<?> excluirConta() {
         Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         
-        // 1. Busca todos os produtos deste usuário
+        // 1. Busca o usuário atual no banco
+        Usuario usuarioParaExcluir = repository.findById(usuarioLogado.getId()).orElseThrow();
+
+        // 2. Busca todos os produtos deste usuário
         java.util.List<plataforma.model.Produto> produtos = produtoRepository.findByDono(usuarioLogado);
         
-        // 2. Deleta todos os produtos encontrados (o deleteAll padrão já cuida da transação)
-        if (!produtos.isEmpty()) {
-            produtoRepository.deleteAll(produtos);
+        // 3. Em vez de deletar (deleteAll), vamos fazer "Soft Delete" nos produtos também
+        // Isso mantém a consistência: se o usuário sumiu, os produtos somem da vitrine.
+        for (Produto p : produtos) {
+            p.setAtivo(false); // Flag lógica do produto
+            p.setStatus(StatusProduto.EXCLUIDO); // Status visual
+            produtoRepository.save(p);
         }
         
-        // 3. Agora é seguro deletar o usuário
-        repository.deleteById(usuarioLogado.getId());
+        // 4. Realiza o Soft Delete do Usuário
+        usuarioParaExcluir.setAtivo(false); // Marca o usuário como inativo
+        repository.save(usuarioParaExcluir); // Salva a alteração
         
+        // Retorna 204 No Content (sucesso sem corpo)
         return ResponseEntity.noContent().build();
     }
 
+    /**
+     * Endpoint GET /usuarios/me/favoritos
+     * Retorna a lista de produtos favoritados pelo usuário.
+     * Aplica filtros para não exibir produtos que foram excluídos ou já trocados por outros donos.
+     */
     @GetMapping("/me/favoritos")
     public ResponseEntity<Set<Produto>> listarFavoritos() {
+        // Recupera usuário do contexto de segurança
         Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        
+        // Recarrega do banco para garantir que a lista de favoritos (lazy loading) venha completa
         Usuario usuario = repository.findById(usuarioLogado.getId()).orElseThrow();
 
-        // filtra apenas produtos que ativos, nao foram trocados e nao foram excluidos
+        // Filtra a lista: remove produtos inativos, trocados ou excluídos
+        // Isso evita que o usuário veja favoritos "quebrados" na tela
         Set<Produto> favoritosAtivos = usuario.getFavoritos().stream()
-                .filter(produto -> Boolean.TRUE.equals(produto.getAtivo()) && produto.getStatus() != plataforma.model.StatusProduto.TROCADO && produto.getStatus() != plataforma.model.StatusProduto.EXCLUIDO)
+                .filter(produto -> Boolean.TRUE.equals(produto.getAtivo()) 
+                        && produto.getStatus() != plataforma.model.StatusProduto.TROCADO 
+                        && produto.getStatus() != plataforma.model.StatusProduto.EXCLUIDO)
                 .collect(Collectors.toSet());
 
         return ResponseEntity.ok(favoritosAtivos);
     }
 
+    /**
+     * Endpoint POST /usuarios/me/favoritos/{produtoId}
+     * Adiciona um produto específico à lista de favoritos do usuário logado.
+     */
     @PostMapping("/me/favoritos/{produtoId}")
     public ResponseEntity<?> adicionarFavorito(@PathVariable Long produtoId) {
         Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         Usuario usuario = repository.findById(usuarioLogado.getId()).orElseThrow();
         
+        // Busca o produto pelo ID. Se existir, adiciona aos favoritos.
         return produtoRepository.findById(produtoId).map(produto -> {
             usuario.adicionarFavorito(produto);
-            repository.save(usuario);
+            repository.save(usuario); // O JPA atualiza a tabela de junção automaticamente
             return ResponseEntity.ok().build();
         }).orElse(ResponseEntity.notFound().build());
     }
 
+    /**
+     * Endpoint DELETE /usuarios/me/favoritos/{produtoId}
+     * Remove um produto da lista de favoritos do usuário logado.
+     */
     @DeleteMapping("/me/favoritos/{produtoId}")
     public ResponseEntity<?> removerFavorito(@PathVariable Long produtoId) {
         Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         Usuario usuario = repository.findById(usuarioLogado.getId()).orElseThrow();
 
+        // Busca o produto e remove da coleção do usuário
         return produtoRepository.findById(produtoId).map(produto -> {
             usuario.removerFavorito(produto);
-            repository.save(usuario);
+            repository.save(usuario); // Persiste a remoção da relação no banco
             return ResponseEntity.noContent().build();
         }).orElse(ResponseEntity.notFound().build());
     }
