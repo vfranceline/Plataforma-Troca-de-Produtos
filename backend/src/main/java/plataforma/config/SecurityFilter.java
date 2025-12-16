@@ -1,4 +1,3 @@
-
 package plataforma.config;
 
 import java.util.Collections;

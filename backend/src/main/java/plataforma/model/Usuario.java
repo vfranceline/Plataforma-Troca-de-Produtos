@@ -1,6 +1,5 @@
 package plataforma.model;
 
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -40,9 +39,8 @@ public class Usuario {
 
     private Double avaliacaoMedia = 0.0;
 
-    //TODO
-    // @OneToMany(mappedBy = "usuario")
-    // private List<Proposta> historicoTrocas;
+    @Column(nullable = false)
+    private Boolean ativo = true;
 
     @ManyToMany
     @JoinTable(
@@ -53,6 +51,13 @@ public class Usuario {
 
     @JsonIgnore 
     private Set<Produto> favoritos = new HashSet<>();
+
+    public void setAtivo(Boolean ativo) {
+        this.ativo = ativo;
+    }
+    public Boolean getAtivo() {
+        return ativo;
+    }
 
     public Set<Produto> getFavoritos() { return favoritos; }
     public void setFavoritos(Set<Produto> favoritos) { this.favoritos = favoritos; }

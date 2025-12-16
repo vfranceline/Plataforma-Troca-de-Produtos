@@ -1,12 +1,12 @@
 -- ===================================
 -- INSERINDO USUÁRIOS (SENHA: 123456)
 -- ===================================
-INSERT INTO USUARIO (nome, email, senha, avaliacao_media) VALUES
-('Alice', 'alice@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 4.5),
-('Bruno', 'bruno@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 4.0),
-('Carla', 'carla@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 5.0),
-('Daniel', 'daniel@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 3.8),
-('Elisa', 'elisa@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 4.2);
+INSERT INTO USUARIO (nome, email, senha, avaliacao_media, ativo) VALUES
+('Alice', 'alice@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true),
+('Bruno', 'bruno@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true),
+('Carla', 'carla@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true),
+('Daniel', 'daniel@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true),
+('Elisa', 'elisa@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true);
 
 -- ===================================
 -- INSERINDO PRODUTOS
