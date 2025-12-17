@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-login',
@@ -12,8 +12,8 @@ import { Router, RouterModule } from '@angular/router';
 })
 export class LoginComponent {
   private fb = inject(FormBuilder);
-  private http = inject(HttpClient);
   private router = inject(Router);
+  private authService = inject(AuthService); // Injetando o AuthService
 
   loginForm: FormGroup = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -22,78 +22,82 @@ export class LoginComponent {
 
   mensagem: string = '';
   tipoMensagem: 'sucesso' | 'erro' = 'sucesso';
+  contaInativa: boolean = false; // Flag para mostrar o botão
 
   onSubmit() {
-    this.mensagem = ''; //limpando a mensagem anterior
+    this.mensagem = '';
+    this.contaInativa = false;
+    this.tipoMensagem = 'sucesso';
 
     if (this.loginForm.valid) {
       const dados = this.loginForm.value;
 
-      console.log('Tentando login com: ', dados);
-
-      this.http.post('http://localhost:8080/auth/login', dados)
-        .subscribe({
+      this.authService.login(dados).subscribe({
           next: (res: any) => {
-            console.log('Resposta completa do servidor:', res);
-
             if (res && res.token) {
               localStorage.clear();
-
               localStorage.setItem('token', res.token);
-              // Armazena o email para uso futuro, se necessário
-              localStorage.setItem('user_email', this.loginForm.get('email')?.value);
-
-              // O backend retorna 'nome' no corpo, conforme seu LoginDTO/Response
-              if (res.nome) {
-                localStorage.setItem('user_nome', res.nome);
-              }
+              localStorage.setItem('user_email', dados.email);
+              if (res.nome) localStorage.setItem('user_nome', res.nome);
 
               this.mensagem = `Bem-vindo(a), ${res.nome || 'Usuário'}!`;
               this.tipoMensagem = 'sucesso';
 
-              // Redireciona para o perfil após 1 segundo
               setTimeout(() => {
                   this.router.navigate(['/perfil']);
               }, 1000);
-            } else {
-              // Se chegou aqui, o login foi 200 OK, mas sem token no corpo
-              this.mensagem = 'Login realizado, mas o servidor não enviou o token.';
-              this.tipoMensagem = 'erro';
-              console.error('Erro: Resposta 200 OK mas corpo sem token:', res);
             }
           },
-          // Tratamento de Erros
-          error: (err: any) => { // Adicionado tipagem ': any' para corrigir o erro TS7006
+          error: (err: any) => {
             console.error('Erro no login: ', err);
             this.tipoMensagem = 'erro';
 
+            // Verifica a mensagem de erro do backend para saber se é conta desativada
+            const erroBackend = err.error ? (err.error.erro || err.error.message) : '';
+
+            // Se o backend disser "desativada" ou "excluída", ativamos a opção de restaurar
+            if (erroBackend && (erroBackend.includes('desativada') || erroBackend.includes('excluída'))) {
+                this.mensagem = 'Esta conta foi desativada/excluída.';
+                this.contaInativa = true;
+                return;
+            }
+
+            // Tratamento padrão de erros
             if (err.status === 401) {
               this.mensagem = 'Email ou senha incorretos.';
-            }
-            else if (err.status === 400 && err.error) {
-              // Trata erros de validação (ex: email inválido) ou regra de negócio
-              if (err.error.erro) {
-                this.mensagem = err.error.erro;
-              } else {
-                // Junta mensagens de erro de validação (Bean Validation)
-                // Verifica se err.error é um objeto antes de tentar extrair valores
-                const msgErro = typeof err.error === 'object'
-                  ? Object.values(err.error).join(' | ')
-                  : 'Dados inválidos.';
-                this.mensagem = msgErro || 'Verifique os dados informados.';
-              }
-            }
-            else if (err.status === 0) {
-              this.mensagem = 'Não foi possível conectar ao servidor (Backend desligado?).';
+            } else if (err.status === 0) {
+              this.mensagem = 'Não foi possível conectar ao servidor.';
             } else {
-              this.mensagem = 'Ocorreu um erro inesperado. Tente novamente.';
+              this.mensagem = erroBackend || 'Ocorreu um erro inesperado.';
             }
           }
         });
     } else {
-      // Caso o formulário esteja inválido antes de enviar
       this.mensagem = 'Preencha todos os campos corretamente.';
       this.tipoMensagem = 'erro';
     }
+  }
+
+  // Método chamado pelo botão de restaurar
+  onRestaurar() {
+      if (this.loginForm.valid) {
+          const dados = this.loginForm.value;
+          
+          this.authService.restaurar(dados).subscribe({
+              next: (res) => {
+                  this.mensagem = 'Conta restaurada com sucesso! Tentando entrar...';
+                  this.tipoMensagem = 'sucesso';
+                  this.contaInativa = false;
+                  
+                  // Tenta logar automaticamente após 1.5 segundos
+                  setTimeout(() => this.onSubmit(), 1500);
+              },
+              error: (err) => {
+                  console.error('Erro ao restaurar:', err);
+                  this.mensagem = err.error?.message || 'Erro ao restaurar conta.';
+                  this.tipoMensagem = 'erro';
+              }
+          });
+      }
   }
 }
