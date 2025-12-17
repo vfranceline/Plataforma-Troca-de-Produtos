@@ -1,61 +1,98 @@
-<div class="container mt-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Meus Produtos Anunciados</h2>
-    <a routerLink="/produtos/lixeira" class="btn btn-outline-danger me-2">
-        <i class="bi bi-trash"></i> Lixeira
+<div class="container my-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 border-bottom pb-3">
+    <h2 class="fw-bolder text-primary mb-3 mb-md-0">
+      <i class="bi bi-box-seam-fill me-2"></i> Seus Anúncios Publicados
+    </h2>
+
+    <div class="d-flex gap-3">
+      <a routerLink="/produtos/lixeira" class="btn btn-outline-danger btn-lg-sm transition-fast"
+        aria-label="Ver produtos excluídos na lixeira">
+        <i class="bi bi-trash me-1"></i> Lixeira
       </a>
-    <a routerLink="/produtos/cadastrar" class="btn btn-success">
-      + Anunciar Novo
-    </a>
+      <a routerLink="/produtos/cadastrar" class="btn btn-warning btn-lg-sm btn-anunciar-custom transition-fast"
+        aria-label="Anunciar um novo produto">
+        <i class="bi bi-plus-circle-fill me-1"></i> Anunciar Novo
+      </a>
+    </div>
   </div>
 
-
   <div class="row">
-    <div class="col-md-4 mb-4" *ngFor="let p of produtos">
-      <div class="card h-100 shadow-sm border-primary">
+    <div class="col-sm-6 col-lg-4 mb-5" *ngFor="let p of produtos;">
+      <div class="card h-100 shadow-sm product-card-hover rounded-3">
 
         <div class="position-absolute top-0 end-0 m-2 z-1">
-            <span class="badge bg-success">Seu Anúncio</span>
+          <span class="badge rounded-pill bg-dark fw-bold me-1">Seu Anúncio</span>
+          <span class="badge rounded-pill fw-bold" [ngClass]="{
+                        'bg-primary': p.status === 'DISPONIVEL', 
+                        'bg-warning text-dark': p.status === 'EM_NEGOCIACAO',
+                        'bg-danger': p.status === 'TROCADO' 
+                      }">
+            {{ p.status }}
+          </span>
         </div>
 
-        <div class="card-img-top bg-light d-flex align-items-center justify-content-center overflow-hidden" style="height: 200px;">
-           <span *ngIf="!p.foto" class="text-muted">Sem Foto</span>
-           <img *ngIf="p.foto" [src]="'http://localhost:8080/' + p.foto" class="w-100 h-100 object-fit-cover">
+        <div
+          class="card-img-top bg-light d-flex align-items-center justify-content-center overflow-hidden rounded-top-3"
+          style="height: 220px;">
+          <span *ngIf="!p.foto" class="text-muted small fw-bold">Nenhuma Imagem Enviada</span>
+          <img *ngIf="p.foto" [src]="'http://localhost:8080/' + p.foto" class="w-100 h-100 object-fit-cover">
         </div>
 
-        <div class="card-body">
-          <h5 class="card-title text-truncate">{{ p.nome }}</h5>
-          <span class="badge bg-primary me-1">{{ p.categoria }}</span>
-          <span class="badge bg-secondary">{{ p.condicao }}</span>
-          <p class="card-text text-muted small mt-2">
-            {{ p.descricao.length > 80 ? (p.descricao | slice:0:80) + '...' : p.descricao }}
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-truncate fw-bolder" [ngClass]="{
+                        'text-primary': p.status === 'DISPONIVEL', 
+                        'text-warning': p.status === 'EM_NEGOCIACAO',
+                        'text-danger': p.status === 'TROCADO' 
+                      }">
+            {{ p.nome }}
+          </h5>
+
+          <div class="mb-2">
+            <span class="badge bg-primary-custom me-2">{{ p.categoria }}</span>
+            <span class="badge bg-secondary-custom">{{ p.condicao }}</span>
+          </div>
+
+          <p class="card-text text-muted small flex-grow-1">
+            {{ p.descricao | slice:0:100 }}{{ p.descricao.length > 100 ? '...' : '' }}
           </p>
+
+          <hr class="my-2">
+
+          <div class="card-actions mt-2">
+            <ng-container *ngIf="p.status !== 'TROCADO'">
+              <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a [routerLink]="['/produtos/editar', p.id]"
+                  class="btn btn-warning btn-sm fw-bold transition-fast w-100 w-md-auto">
+                  <i class="bi bi-pencil-square"></i> Editar
+                </a>
+                <button (click)="excluirProduto(p.id)"
+                  class="btn btn-outline-danger btn-sm fw-bold transition-fast w-100 w-md-auto">
+                  <i class="bi bi-trash"></i> Excluir
+                </button>
+              </div>
+            </ng-container>
+
+            <div *ngIf="p.status === 'TROCADO'" class="text-center bg-light p-2 rounded">
+              <h6 class="text-success fw-bolder mb-0 small">
+                <i class="bi bi-arrow-repeat me-1"></i> Transação Concluída
+              </h6>
+              <p class="text-muted small mb-0">Parabéns pela troca!</p>
+            </div>
+          </div>
         </div>
-
-      <div *ngIf="p.status !== 'TROCADO'" class="d-flex gap-2">
-          <a [routerLink]="['/produtos/editar', p.id]"class="btn btn-warning flex-grow-1 btn-sm">
-            Editar
-          </a>
-          <button (click)="excluirProduto(p.id)"class="btn btn-danger flex-grow-1 btn-sm">
-            Excluir
-          </button>
-      </div>
-
-      <div *ngIf="p.status === 'TROCADO'" class="text-center">
-        <h6 class="text-success fw-bold mb-0">
-          🔄 Este seu produto já foi trocado
-        </h6>
-      </div>
-
       </div>
     </div>
 
-    <div *ngIf="produtos.length === 0" class="col-12 text-center mt-5">
-       <div class="alert alert-info">
-         Você ainda não anunciou nenhum produto para troca.
-         <br>
-         <a routerLink="/produtos/cadastrar" class="alert-link">Comece anunciando agora!</a>
-       </div>
+    <div *ngIf="produtos.length === 0" class="col-12 text-center my-5">
+      <div class="alert alert-info py-4 border-info rounded-3 shadow-sm">
+        <i class="bi bi-info-circle-fill me-2 fs-4"></i>
+        <h4 class="alert-heading fw-bold">Nenhum Anúncio Encontrado</h4>
+        Você ainda não publicou nenhum produto para troca.
+        <hr>
+        <a routerLink="/produtos/cadastrar" class="btn btn-primary-custom fw-bold mt-2">
+          <i class="bi bi-plus-circle-fill me-1"></i> Comece anunciando agora mesmo!
+        </a>
+      </div>
     </div>
   </div>
 </div>

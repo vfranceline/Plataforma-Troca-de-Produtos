@@ -1,49 +1,72 @@
-<div class="container d-flex justify-content-center align-items-center vh-100">
-  <div class="card shadow p-4" style="width:100%; max-width:400px; border-radius:15px;">
+<main class="container d-flex justify-content-center align-items-center">
 
-    <h2 class="text-center mb-4">Login</h2>
+  <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5" style="width:100%; max-width:420px;">
 
+    <!-- HEADER -->
+    <div class="text-center mb-4">
+      <i class="bi bi-rocket-takeoff-fill fs-1 text-primary mb-2 d-block"></i>
+      <h2 class="fw-bolder mb-1">Bem-vindo de volta</h2>
+      <p class="text-muted small mb-0">
+        Entre para continuar suas trocas
+      </p>
+    </div>
+
+    <!-- FORM -->
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <!-- EMAIL -->
       <div class="mb-3">
         <label class="form-label fw-semibold">Email</label>
-        <input type="email" 
-               class="form-control" 
-               formControlName="email"
-               [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
-        <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="invalid-feedback">
-          <span *ngIf="loginForm.get('email')?.errors?.['required']">O email é obrigatório.</span>
-          <span *ngIf="loginForm.get('email')?.errors?.['email']">Digite um email válido.</span>
+        <input type="email" class="form-control form-control" formControlName="email" placeholder="seu@email.com"
+          [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+
+        <div class="invalid-feedback">
+          <span *ngIf="loginForm.get('email')?.errors?.['required']">
+            O email é obrigatório.
+          </span>
+          <span *ngIf="loginForm.get('email')?.errors?.['email']">
+            Informe um email válido.
+          </span>
         </div>
       </div>
 
-      <div class="mb-3">
+      <!-- PASSWORD -->
+      <div class="mb-4">
         <label class="form-label fw-semibold">Senha</label>
-        <input type="password" 
-               class="form-control" 
-               formControlName="senha"
-               [class.is-invalid]="loginForm.get('senha')?.invalid && loginForm.get('senha')?.touched">
-         <div *ngIf="loginForm.get('senha')?.invalid && loginForm.get('senha')?.touched" class="invalid-feedback">
-          <span *ngIf="loginForm.get('senha')?.errors?.['required']">A senha é obrigatória.</span>
+        <input type="password" class="form-control form-control" formControlName="senha"
+          placeholder="Digite sua senha"
+          [class.is-invalid]="loginForm.get('senha')?.invalid && loginForm.get('senha')?.touched">
+
+        <div class="invalid-feedback">
+          <span *ngIf="loginForm.get('senha')?.errors?.['required']">
+            A senha é obrigatória.
+          </span>
         </div>
       </div>
 
-      <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="!loginForm.valid">
+      <!-- CTA -->
+      <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm" [disabled]="loginForm.invalid">
         Entrar
       </button>
     </form>
 
-    <p class="text-center mt-3">
-      Não tem conta?
-      <a routerLink="/register" class="fw-semibold">Crie uma agora</a>
+    <!-- REGISTER -->
+    <p class="text-center mt-4 mb-0">
+      Ainda não tem conta?
+      <a routerLink="/register" class="fw-bold text-primary">
+        Criar conta
+      </a>
     </p>
 
-    <div *ngIf="mensagem" class="mt-3">
-      <div class="alert" 
-          [ngClass]="{'alert-success': tipoMensagem === 'sucesso', 'alert-danger': tipoMensagem === 'erro'}" 
-          role="alert">
+    <!-- ALERT -->
+    <div *ngIf="mensagem" class="mt-4">
+      <div class="alert text-center" [ngClass]="{
+          'alert-success': tipoMensagem === 'sucesso',
+          'alert-danger': tipoMensagem === 'erro'
+        }">
         {{ mensagem }}
       </div>
     </div>
 
   </div>
-</div>
+</main>

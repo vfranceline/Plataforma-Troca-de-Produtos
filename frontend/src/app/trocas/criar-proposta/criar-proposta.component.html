@@ -1,41 +1,73 @@
-<div class="container mt-4">
-  <h2 class="mb-3">Enviar Proposta de Troca</h2>
+<div class="container py-5">
 
-  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="card shadow-sm border-0 rounded-4 mx-auto" style="max-width: 600px;">
 
-    <input type="hidden" formControlName="produtoDesejadoId">
-
-    <div class="mb-3">
-      <label class="form-label">Produto desejado:</label>
-
-      <input
-        class="form-control"
-        [value]="produto?.nome"
-        readonly
-      >
+    <!-- HEADER -->
+    <div class="card-header bg-light border-0 text-center py-4">
+      <h3 class="fw-bolder mb-1">
+        <i class="bi bi-arrow-left-right me-2 text-primary"></i>
+        Proposta de Troca
+      </h3>
+      <p class="text-muted mb-0">
+        Escolha um item seu para oferecer em troca
+      </p>
     </div>
 
-    <div class="mb-3">
-      <label class="form-label" for="produtoOferecido">
-        Escolha qual produto você quer oferecer:
-      </label>
+    <!-- FORM -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="card-body p-4">
 
-      <select id="produtoOferecido" class="form-select" formControlName="produtoOferecidoId">
-        <option [ngValue]="null">Selecione...</option>
+      <input type="hidden" formControlName="produtoDesejadoId">
 
-        <option *ngFor="let p of meusProdutos" [ngValue]="p.id">
-          {{ p.nome }} ({{ p.categoria }})
-        </option>
-      </select>
-    </div>
+      <!-- PRODUTO DESEJADO -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold text-muted">
+          Você quer receber
+        </label>
 
-    <button class="btn btn-primary w-100"
-            type="submit"
-            [disabled]="form.invalid || carregando">
-      Enviar Proposta
-    </button>
+        <div class="form-control bg-light fw-bold">
+          <i class="bi bi-box-seam me-2"></i>
+          {{ produto?.nome }}
+        </div>
+      </div>
 
+      <!-- PRODUTO OFERECIDO -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">
+          Você oferece <span class="text-danger">*</span>
+        </label>
 
-  </form>
+        <select class="form-select form-select-lg" formControlName="produtoOferecidoId">
+
+          <option [ngValue]="null" disabled>
+            Selecione um dos seus produtos
+          </option>
+
+          <option *ngFor="let p of meusProdutos" [ngValue]="p.id">
+            {{ p.nome }} · {{ p.categoria }}
+          </option>
+        </select>
+
+        <small class="text-muted mt-1 d-block">
+          Apenas produtos disponíveis aparecem aqui
+        </small>
+      </div>
+
+      <!-- CTA -->
+      <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm"
+        [disabled]="form.invalid || carregando">
+
+        <span *ngIf="!carregando">
+          <i class="bi bi-send-fill me-2"></i>
+          Enviar Proposta
+        </span>
+
+        <span *ngIf="carregando">
+          <span class="spinner-border spinner-border-sm me-2"></span>
+          Enviando...
+        </span>
+
+      </button>
+
+    </form>
+  </div>
 </div>
-

@@ -1,60 +1,67 @@
-<!-- Bootstrap 5 CDN -->
-<link 
-  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
-  rel="stylesheet"
-/>
+<main class="container d-flex justify-content-center align-items-center vh-100">
 
-<div class="container d-flex justify-content-center align-items-center vh-100">
-  <div class="card shadow p-4" style="width: 100%; max-width: 450px; border-radius: 15px;">
-    
-    <h2 class="text-center mb-4">Criar Conta</h2>
+  <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5" style="width:100%; max-width:460px;">
 
+    <!-- HEADER -->
+    <div class="text-center mb-4">
+      <i class="bi bi-person-plus-fill fs-1 text-primary mb-2 d-block"></i>
+      <h2 class="fw-bolder mb-1">Crie sua conta</h2>
+      <p class="text-muted small mb-0">
+        É rápido e você já pode começar a trocar
+      </p>
+    </div>
+
+    <!-- FORM -->
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
 
+      <!-- NOME -->
       <div class="mb-3">
-        <label class="form-label fw-semibold">Nome</label>
-        <input 
-          type="text" 
-          class="form-control"
-          formControlName="nome"
-          placeholder="Seu nome completo"
-        >
+        <label class="form-label fw-semibold">Nome completo</label>
+        <input type="text" class="form-control form-control" formControlName="nome" placeholder="Ex: Isabel Costa"
+          [class.is-invalid]="registerForm.get('nome')?.invalid && registerForm.get('nome')?.touched">
+
+        <div class="invalid-feedback">
+          Informe seu nome completo.
+        </div>
       </div>
 
+      <!-- EMAIL -->
       <div class="mb-3">
         <label class="form-label fw-semibold">Email</label>
-        <input 
-          type="email" 
-          class="form-control"
-          formControlName="email"
-          placeholder="seu@email.com"
-        >
+        <input type="email" class="form-control form-control" formControlName="email" placeholder="seu@email.com"
+          [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+
+        <div class="invalid-feedback">
+          Informe um email válido.
+        </div>
       </div>
 
-      <div class="mb-3">
+      <!-- SENHA -->
+      <div class="mb-4">
         <label class="form-label fw-semibold">Senha</label>
-        <input 
-          type="password" 
-          class="form-control"
-          formControlName="senha"
-          placeholder="Sua senha"
-        >
+        <input type="password" class="form-control form-control" formControlName="senha"
+          placeholder="Mínimo de 6 caracteres"
+          [class.is-invalid]="registerForm.get('senha')?.invalid && registerForm.get('senha')?.touched">
+
+        <div class="invalid-feedback">
+          A senha deve ter pelo menos 6 caracteres.
+        </div>
       </div>
 
-      <button 
-        type="submit" 
-        class="btn btn-success w-100 py-2"
-        [disabled]="!registerForm.valid"
-      >
-        Cadastrar
+      <!-- CTA -->
+      <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm" [disabled]="registerForm.invalid">
+        Criar conta
       </button>
 
     </form>
 
-    <p class="text-center mt-3">
+    <!-- LOGIN -->
+    <p class="text-center mt-4 mb-0">
       Já tem conta?
-      <a routerLink="/login" class="fw-semibold">Faça Login</a>
+      <a routerLink="/login" class="fw-bold text-primary">
+        Entrar
+      </a>
     </p>
 
   </div>
-</div>
+</main>
