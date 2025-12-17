@@ -1,5 +1,7 @@
 package plataforma.model;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,6 +31,9 @@ public class HistoricoTroca {
     @ManyToOne
     private Produto produtoRecebido;
 
+    private LocalDate dataTroca = LocalDate.now();
+
+    
     //gets e sets dos atributos
     public Long getId() {
         return id;
@@ -69,7 +74,13 @@ public class HistoricoTroca {
     public void setProdutoRecebido(Produto produtoRecebido) {
         this.produtoRecebido = produtoRecebido;
     }
-    
+    public LocalDate getDataTroca() {
+        return dataTroca;
+    }
+
+    public void setDataTroca(LocalDate dataTroca) {
+        this.dataTroca = dataTroca;
+    }
 
 }
 

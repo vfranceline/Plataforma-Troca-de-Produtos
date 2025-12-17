@@ -1,5 +1,9 @@
 package plataforma.model;
 
+import java.time.LocalDate;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -31,6 +35,9 @@ public class Proposta {
 
     private StatusProposta status; //status da proposta: aceita, recusada, etc... 
 
+    @JsonFormat(pattern = "yyyy-MM-dd")
+private LocalDate dataProposta = LocalDate.now();
+
     // Getters e Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -52,6 +59,14 @@ public class Proposta {
     }
     public void setStatus(StatusProposta status) {
         this.status = status;
+    }
+
+    public LocalDate getDataProposta() {
+        return dataProposta;
+    }
+
+    public void setDataProposta(LocalDate dataProposta) {
+        this.dataProposta = dataProposta;
     }
 
 
