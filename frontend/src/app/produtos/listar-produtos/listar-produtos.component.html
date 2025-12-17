@@ -1,29 +1,45 @@
-<div class="container mt-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Produtos Disponíveis</h2>
-    <a routerLink="/produtos/cadastrar" class="btn btn-success">
-      + Anunciar Produto
-    </a>
-    <div class="dropdown">
-  <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-    Pedidos de Troca
-  </button>
-  <ul class="dropdown-menu">
-    <li><a class="dropdown-item" routerLink="/trocas/recebidas">Propostas Recebidas</a></li>
-    <li><a class="dropdown-item" routerLink="/trocas/enviadas">Propostas Enviadas</a></li>
-  </ul>
-</div>
+<div class="container py-4">
 
+  <div
+    class="row align-items-center justify-content-center g-5 mb-5 py-5 text-center text-lg-start bg-light rounded-3 shadow-lg">
+    <div class="col-lg-6 order-lg-1 order-2">
+      <h1 class="display-5 fw-bold text-primary mb-3">Troque o que não usa pelo que você precisa.</h1>
+      <p class="lead mb-4 text-muted">
+        O <strong>Foguetinho Trocas</strong> é a plataforma inteligente que conecta você a outros usuários para realizar
+        trocas
+        justas, rápidas e seguras. Livre-se do desapego e ganhe o que há de novo!
+      </p>
+      <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-lg-start">
+        <a routerLink="/produtos/cadastrar" class="btn btn-warning btn-lg px-4 me-sm-3 fw-bold shadow-sm">
+          <i class="bi bi-plus-circle-fill me-2"></i> Anunciar Agora!
+        </a>
+        <a routerLink="/produtos" class="btn btn-outline-primary btn-lg px-4 shadow-sm">
+          <i class="bi bi-search me-2"></i> Explorar Produtos
+        </a>
+      </div>
+    </div>
+    <div class="col-lg-4 order-lg-2 order-1 text-center">
+      <i class="bi bi-arrow-left-right display-1 text-primary-emphasis opacity-75 d-none d-lg-block"></i>
+      <i class="bi bi-hand-thumbs-up display-1 text-primary-emphasis opacity-75 d-block d-lg-none"></i>
+    </div>
   </div>
 
-  <div class="card p-3 mb-4 bg-light">
-    <div class="row g-3">
-      <div class="col-md-6">
-        <input type="text" class="form-control" placeholder="Buscar por nome..."
-               [(ngModel)]="filtroNome" (keyup.enter)="aplicarFiltros()">
+
+  <header class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+    <h2 class="h3 fw-bold text-primary"> Produtos em Destaque</h2>
+  </header>
+
+  <form class="card p-3 mb-4 bg-light shadow-sm">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-5 col-lg-6">
+        <label for="inputBusca" class="form-label visually-hidden">Buscar por nome</label>
+        <input type="text" id="inputBusca" class="form-control" placeholder="Buscar por nome..."
+          [(ngModel)]="filtroNome" (keyup.enter)="aplicarFiltros()" name="filtroNome">
       </div>
-      <div class="col-md-4">
-        <select class="form-select" [(ngModel)]="filtroCategoria" (change)="aplicarFiltros()">
+      <div class="col-md-5 col-lg-4">
+        <label for="selectCategoria" class="form-label visually-hidden">Categoria</label>
+        <select id="selectCategoria" class="form-select" [(ngModel)]="filtroCategoria" (change)="aplicarFiltros()"
+          name="filtroCategoria">
           <option value="">Todas as Categorias</option>
           <option value="ELETRONICOS">Eletrônicos</option>
           <option value="ELETRODOMESTICOS">Eletrodomésticos</option>
@@ -36,71 +52,113 @@
         </select>
       </div>
       <div class="col-md-2 d-grid">
-        <button class="btn btn-primary" (click)="aplicarFiltros()">Filtrar</button>
+        <button type="button" class="btn btn-primary fw-bold" (click)="aplicarFiltros()">
+          <i class="bi bi-funnel-fill me-1"></i> Filtrar
+        </button>
       </div>
     </div>
-  </div>
+  </form>
 
-  <div class="row">
-    <div class="col-md-4 mb-4" *ngFor="let p of produtos">
-      <div class="card h-100 shadow-sm position-relative">
+  <div class="row mt-4">
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4" *ngFor="let p of produtos">
+      <div class="card product-card h-100 shadow-sm position-relative">
 
-        <button class="btn btn-sm position-absolute top-0 end-0 m-2 z-1 bg-white border-0 shadow-sm"
-                (click)="toggleFavorito(p.id)" style="border-radius: 50%; width: 35px; height: 35px;">
-          <span *ngIf="favorito(p.id)" style="color: red; font-size: 1.2rem;">♥</span>
-          <span *ngIf="!favorito(p.id)" style="color: gray; font-size: 1.2rem;">♡</span>
+        <button class="btn-favorite position-absolute top-0 end-0 m-2 z-1" (click)="toggleFavorito(p.id)"
+          title="Adicionar aos favoritos">
+          <i class="bi" [class.bi-heart-fill]="favorito(p.id)" [class.bi-heart]="!favorito(p.id)">
+          </i>
         </button>
 
-        <div class="card-img-top bg-light d-flex align-items-center justify-content-center overflow-hidden" style="height: 200px;">
-           <span *ngIf="!p.foto" class="text-muted">Sem Foto</span>
-           <img *ngIf="p.foto" [src]="'http://localhost:8080/' + p.foto" class="w-100 h-100 object-fit-cover" alt="Foto do produto">
+        <div class="card-img-top bg-light d-flex align-items-center justify-content-center overflow-hidden"
+          style="height: 180px;">
+          <i *ngIf="!p.foto" class="bi bi-image text-muted fs-3"></i>
+          <img *ngIf="p.foto" [src]="'http://localhost:8080/' + p.foto" class="w-100 h-100 object-fit-cover"
+            [alt]="'Foto de ' + p.nome">
         </div>
 
-        <div class="card-body">
-          <h5 class="card-title text-truncate">{{ p.nome }}</h5>
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-truncate fw-bold">{{ p.nome }}</h5>
+
           <div class="mb-2">
-            <span class="badge bg-primary me-1">{{ p.categoria }}</span>
-            <span class="badge bg-secondary">{{ p.condicao }}</span>
+            <span class="badge text-bg-primary me-1 fw-medium">
+              {{ p.categoria === 'ELETRODOMESTICOS' ? 'Eletrodomésticos' :
+              (p.categoria === 'ELETRONICOS' ? 'Eletrônicos' :
+              (p.categoria === 'MOVEIS' ? 'Móveis' :
+              (p.categoria === 'MODA' ? 'Moda' :
+              (p.categoria === 'ACESSORIOS' ? 'Acessórios' :
+              (p.categoria === 'INFANTIL' ? 'Infantil' :
+              (p.categoria === 'LIVROS' ? 'Livros' :
+              (p.categoria === 'JOGOS' ? 'Jogos' :
+              (p.categoria === 'ESPORTE_E_LAZER' ? 'Esporte e Lazer' :
+              (p.categoria === 'AUTOMOTIVO' ? 'Automotivo' :
+              (p.categoria === 'PETS' ? 'Pets' :
+              (p.categoria === 'ARTESANATO' ? 'Artesanato' :
+              (p.categoria === 'MATERIAL_ESCOLAR' ? 'Material Escolar' :
+              (p.categoria === 'ESCRITORIO' ? 'Escritório' :
+              (p.categoria === 'FERRAMENTAS' ? 'Ferramentas' : p.categoria))))))))))))))
+              }}
+            </span>
+
+            <span class="badge text-bg-secondary fw-medium">
+              {{ p.condicao === 'NOVO' ? 'Novo' :
+              (p.condicao === 'SEMINOVO' ? 'Seminovo' :
+              (p.condicao === 'USADO' ? 'Usado' : p.condicao))
+              }}
+            </span>
           </div>
-          <p class="card-text text-muted small" style="min-height: 40px;">
+
+          <p class="card-text text-muted small flex-grow-1 mb-3 product-description">
             {{ p.descricao.length > 80 ? (p.descricao | slice:0:80) + '...' : p.descricao }}
           </p>
-          <small class="text-muted d-block mt-2" *ngIf="p.dono">
-             Vendedor: {{ p.dono.nome }}
+
+          <small class="text-muted d-block mt-auto" *ngIf="p.dono">
+            Vendedor: <span class="fw-medium">{{ p.dono.nome }}</span>
           </small>
         </div>
-          <span
-          class="badge"
-          [ngClass]="{
-            'bg-success': p.status === 'DISPONIVEL',
-            'bg-warning': p.status === 'EM_NEGOCIACAO',
-            'bg-danger': p.status === 'TROCADO'
-          }">
-          {{ p.status }}
-        </span>
 
-        <div class="card-footer bg-white border-top-0">
-            <a [routerLink]="['/produtos/detalhes', p.id]"
-               class="btn btn-outline-primary w-100 btn-sm">
-               Ver Detalhes
-            </a>
-
-          <a *ngIf="!isDono(p)"
-            [routerLink]="['/trocas/criar', p.id]"
-            [queryParams]="{ desejado: p.id }"
-            class="btn btn-success w-100 btn-sm mt-2">
-            Trocar
+        <div class="card-footer bg-white border-top-0 d-grid gap-2">
+          <a [routerLink]="['/produtos/detalhes', p.id]" class="btn btn-outline-primary btn-sm fw-bold">
+            <i class="bi bi-eye-fill me-1"></i> Ver Detalhes
           </a>
 
-
-
+          <a *ngIf="!isDono(p)" [routerLink]="['/trocas/criar', p.id]" [queryParams]="{ desejado: p.id }"
+            class="btn btn-success btn-sm fw-bold">
+            <i class="bi bi-arrow-left-right me-1"></i> Trocar
+          </a>
         </div>
       </div>
     </div>
 
-    <div *ngIf="produtos.length === 0" class="col-12 text-center mt-5 p-5 bg-light rounded">
-      <h3>Nenhum produto encontrado</h3>
-      <p class="text-muted">Tente mudar os filtros.</p>
+    <div *ngIf="produtos.length === 0" class="col-12 text-center mt-5 p-5 bg-light rounded shadow-sm">
+      <h3 class="text-primary">Nenhum produto encontrado</h3>
+      <p class="text-muted">Tente mudar os filtros ou <a routerLink="/produtos/cadastrar"
+          class="text-decoration-none fw-bold">anuncie um produto</a>.</p>
     </div>
   </div>
+
+  <div class="row g-4 py-5 border-top mt-5">
+    <div class="col-md-4">
+      <div class="text-center p-3">
+        <i class="bi bi-shield-lock-fill display-4 text-primary mb-3"></i>
+        <h4 class="fw-bold">Trocas Seguras</h4>
+        <p class="text-muted">Nosso sistema garante a integridade da proposta e a notificação de transações atômicas.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="text-center p-3">
+        <i class="bi bi-lightning-charge-fill display-4 text-warning mb-3"></i>
+        <h4 class="fw-bold">Processo Rápido</h4>
+        <p class="text-muted">Encontre o item desejado e envie sua proposta de troca em poucos cliques.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="text-center p-3">
+        <i class="bi bi-currency-exchange display-4 text-success mb-3"></i>
+        <h4 class="fw-bold">Valorize seu Item</h4>
+        <p class="text-muted">Troque sem precisar de dinheiro vivo. Valor justo para o seu desapego.</p>
+      </div>
+    </div>
+  </div>
+
 </div>
