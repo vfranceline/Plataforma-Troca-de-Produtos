@@ -23,7 +23,7 @@ export class CriarPropostaComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
-    private router: Router, 
+    private router: Router,
     private auth: AuthService,
     private produtosService: ProdutoService,
     private propostasService: PropostasService,
@@ -71,15 +71,15 @@ export class CriarPropostaComponent implements OnInit {
         if(this.form.invalid) alert("Selecione um produto para oferecer na troca.");
         return;
     }
-  
+
     this.carregando = true;
-  
+
     this.propostasService.criarProposta(this.form.value).subscribe({
       next: () => {
         this.snack.open('Proposta enviada com sucesso!', 'OK', {
           duration: 3000
         });
-    
+
         this.notificationService.carregarNaoLidas();
         this.router.navigate(['/trocas/enviadas']);
       },
@@ -91,4 +91,12 @@ export class CriarPropostaComponent implements OnInit {
       }
     });
   }
+
+  scrollParaTopo() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
 }
