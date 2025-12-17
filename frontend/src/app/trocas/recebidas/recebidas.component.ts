@@ -14,8 +14,7 @@ import { NotificationService } from '../../notificacoes/notification.service';
 })
 export class RecebidasComponent implements OnInit {
 
-  propostas: Proposta[] = [];
-  produtosUsuario: any[] = [];
+  propostas: Proposta[] = []; //todas as propostas recebidas
 
   constructor(
     private readonly propostasService: PropostasService,
@@ -26,9 +25,9 @@ export class RecebidasComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.carregarPropostas();
+    this.carregarPropostas(); //busca as propostas ao abrir a pagina
   }
-
+  //carrega todas as propostas que chegaram para o usuario
   carregarPropostas() {
     this.propostasService.getRecebidas().subscribe({
       next: (data) => this.propostas = data,
@@ -37,6 +36,7 @@ export class RecebidasComponent implements OnInit {
   }
 
   aceitar(id: number) {
+    //pergunta ao usuario (confirmação)
     if(!confirm("Deseja realmente aceitar esta troca? Os produtos serão marcados como TROCADOS.")) return;
 
     this.propostasService.aceitar(id).subscribe({
@@ -45,8 +45,8 @@ export class RecebidasComponent implements OnInit {
           duration: 3000
         });
 
-        this.notificationService.carregarNaoLidas();
-        this.carregarPropostas();
+        this.notificationService.carregarNaoLidas(); // atualiza notificações
+        this.carregarPropostas(); // atualiza a pag
       },
       error: () => {
         this.snack.open('Erro ao aceitar proposta', 'OK', {
@@ -57,8 +57,9 @@ export class RecebidasComponent implements OnInit {
   }
 
   recusar(id: number) {
+    // pergunta ao usuario (confirmação)
     if(!confirm("Deseja recusar esta proposta?")) return;
-
+    //chama o serviço para recusar a proposta
     this.propostasService.recusar(id).subscribe({
       next: () => {
         this.snack.open('Proposta recusada!', 'OK', {

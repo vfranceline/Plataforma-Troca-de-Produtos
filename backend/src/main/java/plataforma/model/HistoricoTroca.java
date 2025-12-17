@@ -9,22 +9,27 @@ import jakarta.persistence.ManyToOne;
 @Entity
 public class HistoricoTroca {
 
+    //id do usuario
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    
+    //relacionamento "um para muitos"
+    //Atributos de usuarios: os que enviam e recebem propostas
     @ManyToOne
     private Usuario usuarioProponente;
 
     @ManyToOne
     private Usuario usuarioReceptor;
 
+    //Atributos de produtos: ofertados e recebidos 
     @ManyToOne
     private Produto produtoOfertado;
 
     @ManyToOne
     private Produto produtoRecebido;
 
+    //gets e sets dos atributos
     public Long getId() {
         return id;
     }
