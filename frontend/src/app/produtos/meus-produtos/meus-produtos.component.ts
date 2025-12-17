@@ -18,7 +18,7 @@ export class MeusProdutosComponent implements OnInit {
   produtosPaginados: Produto[] = [];
 
   paginaAtual: number = 1;
-  itensPorPagina: number = 4;
+  itensPorPagina: number = 6;
   totalPaginas: number = 0;
 
   ngOnInit() {
