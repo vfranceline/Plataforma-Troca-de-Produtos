@@ -24,23 +24,23 @@ export class EnviadasComponent implements OnInit {
     private readonly snack: MatSnackBar
   ) { }
 
-  usuarioLogado!: any;
 
   ngOnInit() {
-    this.carregarPropostas();
+    this.carregarPropostas(); //quando a pagina carrega, busca as propostas
   }
 
+  //chama o service que busca só as propostas que o usuario enviou
   carregarPropostas() {
     this.propostasService.getEnviadas().subscribe({
-      next: data => this.propostas = data,
+      next: data => this.propostas = data, //se der certo guarda na lista
       error: err => console.error("Erro ao carregar propostas enviadas:", err)
     });
   }
 
   carregarProdutosUsuario() {
-    this.auth.getUserId().subscribe({
+    this.auth.getUserId().subscribe({ //coleta o id do usuario
       next: (userId: number) => {
-        this.produtosService.getByUsuario(userId).subscribe({
+        this.produtosService.getByUsuario(userId).subscribe({ //busca todos os produtos do usuario
           next: (data: any[]) => this.produtosDoUsuario = data,
           error: (err: any) => console.error("Erro ao carregar produtos:", err)
         });
@@ -48,7 +48,7 @@ export class EnviadasComponent implements OnInit {
       error: (err) => console.error("Erro ao obter ID do usuário:", err)
     });
   }
-
+  //manda pro service cancelar a proposta com esse ID
   cancelar(id: number) {
     this.propostasService.cancelar(id).subscribe({
       next: () => {
@@ -56,8 +56,8 @@ export class EnviadasComponent implements OnInit {
           duration: 3000
         });
 
-        this.notificationService.carregarNaoLidas();
-        this.carregarPropostas();
+        this.notificationService.carregarNaoLidas(); //atualiza notificações
+        this.carregarPropostas(); // recarrega a pagina (atualizada)
       },
       error: () => {
         this.snack.open('Erro ao cancelar proposta', 'OK', {

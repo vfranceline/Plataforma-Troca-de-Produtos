@@ -8,12 +8,12 @@ import { Observable } from 'rxjs';
 export class PropostasService {
 
   private apiUrl = 'http://localhost:8080/propostas';
-  auth: any;
+  //auth: any;
 
   constructor(private http: HttpClient) {}
 
   private getHeaders() {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('token'); //pega o token salvo no navegador
     return {
       headers: {
         Authorization: `Bearer ${token}`
@@ -21,22 +21,22 @@ export class PropostasService {
     };
   }
 
-  /** Lista propostas enviadas pelo usuário */
+  // Lista propostas enviadas pelo usuário
   getEnviadas(): Observable<any> {
     return this.http.get(`${this.apiUrl}/enviadas`, this.getHeaders());
   }
 
-  /** Lista propostas recebidas pelo usuário */
+  // Lista propostas recebidas pelo usuário
   getRecebidas(): Observable<any> {
     return this.http.get(`${this.apiUrl}/recebidas`, this.getHeaders());
   }
 
-  /** Criar nova proposta */
+  //Criar nova proposta
   criarProposta(body: any): Observable<any> {
     return this.http.post(this.apiUrl, body, this.getHeaders());
   }
 
-  /** Aceitar proposta */
+  //Aceitar proposta
   aceitar(id: number) {
       const token = localStorage.getItem('token');
 
@@ -55,7 +55,7 @@ export class PropostasService {
 
 
 
-  /** Recusar proposta */
+  //Recusar proposta
     recusar(id: number) {
     const token = localStorage.getItem('token');
 
@@ -70,14 +70,12 @@ export class PropostasService {
       }
     );
   }
-
+  //confirmar proposta
   confirmar(id: number): Observable<any> {
     return this.http.put(`${this.apiUrl}/${id}/confirmar`, {}, this.getHeaders());
   }
 
-
-
-
+  //cancelar proposta
  cancelar(id: number) {
     const token = localStorage.getItem('token');
 
