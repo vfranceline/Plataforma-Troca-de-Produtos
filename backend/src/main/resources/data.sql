@@ -31,10 +31,10 @@ INSERT INTO TB_PRODUTOS (nome, descricao, categoria, condicao, status, foto, usu
 
 -- Carla
 ('Livro: Java para Iniciantes', 'Guia completo para quem quer começar a programar. Aborda desde lógica básica até orientação a objetos. Sem rasuras ou grifos.', 'LIVROS', 'NOVO', 'DISPONIVEL', 'uploads/livro_java.jpg', 3, CURRENT_TIMESTAMP, true),
-('Chaveiro da Cabeça do Bill', 'Chaveiro exclusivo artesanal no formato da cabeça do robô Bill Estranho. Impresso em impressora 3d. Item de colecionador.', 'ACESSORIOS', 'NOVO', 'DISPONIVEL', 'uploads/bill.jpeg', 3, CURRENT_TIMESTAMP, true),
+('Chaveiro da Cabeça do Bill', 'Chaveiro exclusivo artesanal no formato da cabeça do robô Bill Estranho. Impresso em impressora 3d. Item de colecionador.', 'COLECIONAVEIS', 'NOVO', 'DISPONIVEL', 'uploads/bill.jpeg', 3, CURRENT_TIMESTAMP, true),
 ('Jogo Twister', 'O clássico jogo Twister que desafia o equilíbrio. A caixa está um pouco desgastada nos cantos, mas o tapete e a roleta estão perfeitos.', 'JOGOS', 'USADO', 'DISPONIVEL', 'uploads/twister.jpeg', 3, CURRENT_TIMESTAMP, true),
 ('Cafeteira Expresso', 'Cafeteira de cápsulas automática, prepara cafés expressos e bebidas cremosas. Compacta e moderna, 110v.', 'ELETRODOMESTICOS', 'SEMINOVO', 'DISPONIVEL', 'uploads/cafeteira.png', 3, CURRENT_TIMESTAMP, true),
-('Violão Acústico Yamaha', 'Violão com cordas de nylon, som macio e encorpado. Possui algumas marcas de uso no corpo, mas a sonoridade está excelente.', 'ESPORTE_E_LAZER', 'USADO', 'DISPONIVEL', 'uploads/violao.jpeg', 3, CURRENT_TIMESTAMP, true),
+('Violão Acústico Yamaha', 'Violão com cordas de nylon, som macio e encorpado. Possui algumas marcas de uso no corpo, mas a sonoridade está excelente.', 'INSTRUMENTOS_MUSICAIS', 'USADO', 'DISPONIVEL', 'uploads/violao.jpeg', 3, CURRENT_TIMESTAMP, true),
 
 -- Daniel
 ('Tablet Z', 'Tablet de 10 polegadas, 64GB, cor prata. Tela retina impecável, ótimo para leitura de PDFs e vídeos. Bateria de longa duração.', 'ELETRONICOS', 'USADO', 'DISPONIVEL', 'uploads/tablet.jpg', 4, CURRENT_TIMESTAMP, true),
@@ -47,7 +47,7 @@ INSERT INTO TB_PRODUTOS (nome, descricao, categoria, condicao, status, foto, usu
 -- USUÁRIO 5 (Elisa)
 ('Cadeira Gamer', 'Cadeira ergonômica preta com detalhes em vermelho. Ajuste de altura e inclinação. Muito confortável para longas horas de uso.', 'MOVEIS', 'SEMINOVO', 'DISPONIVEL', 'uploads/cadeira.jpg', 5, CURRENT_TIMESTAMP, true),
 ('Patins Inline', 'Patins tamanho 38, rodas de silicone ideais para asfalto. Travas de segurança firmes. Pouco usado, apenas marcas superficiais.', 'ESPORTE_E_LAZER', 'USADO', 'DISPONIVEL', 'uploads/patins.jpg', 5, CURRENT_TIMESTAMP, true),
-('Secador de Cabelo', 'Secador profissional com motor potente de 2000W e emissão de íons. Cabo longo de 3 metros. Voltagem 220v.', 'ELETRODOMESTICOS', 'NOVO', 'DISPONIVEL', 'uploads/secador.jpeg', 5, CURRENT_TIMESTAMP, true),
+('Secador de Cabelo', 'Secador profissional com motor potente de 2000W e emissão de íons. Cabo longo de 3 metros. Voltagem 220v.', 'BELEZA_E_SAUDE', 'NOVO', 'DISPONIVEL', 'uploads/secador.jpeg', 5, CURRENT_TIMESTAMP, true),
 ('Ring Light de Mesa', 'Anel de luz LED com tripé de mesa e suporte para celular. 3 temperaturas de cor (frio, morno, quente). Alimentação USB.', 'MOVEIS', 'SEMINOVO', 'DISPONIVEL', 'uploads/ringlight.jpg', 5, CURRENT_TIMESTAMP, true),
 ('Tapete de Yoga', 'Tapete em TPE ecológico, antiderrapante e com 6mm de espessura. Cor roxa. Acompanha alça para transporte.', 'ESPORTE_E_LAZER', 'NOVO', 'DISPONIVEL', 'uploads/yoga_mat.png', 5, CURRENT_TIMESTAMP, true);
 -- ===================================

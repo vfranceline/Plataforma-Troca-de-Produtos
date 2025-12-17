@@ -16,6 +16,14 @@ export class MeusProdutosComponent implements OnInit {
   private authService = inject(AuthService);
   produtos: Produto[] = [];
 
+  get produtosDisponiveis() {
+    return this.produtos.filter(p => p.status !== 'TROCADO');
+  }
+
+  get produtosTrocados() {
+    return this.produtos.filter(p => p.status === 'TROCADO');
+  }
+
   ngOnInit() {
     this.authService.getPerfil().subscribe(usuario => {
        if (usuario && usuario.id) {
