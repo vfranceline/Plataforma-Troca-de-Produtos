@@ -1,5 +1,7 @@
 package plataforma.model;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -29,7 +31,16 @@ public class Proposta {
 
     private StatusProposta status;
 
-    // Getters e Setters
+    private LocalDate dataProposta = LocalDate.now();
+
+    // getters e setters
+    public LocalDate getDataProposta() {
+        return dataProposta;
+    }
+
+    public void setDataProposta(LocalDate dataProposta) {
+        this.dataProposta = dataProposta;
+    }
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

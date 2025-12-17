@@ -4,6 +4,7 @@
 
   <p><strong>Produto desejado:</strong> {{ p.produtoDesejado.nome }}</p>
   <p><strong>Produto oferecido:</strong> {{ p.produtoOferecido.nome }}</p>
+  <p><strong>Data da Proposta:</strong> {{ p.dataProposta | date:'dd/MM/yyyy' }}</p>
   <p><strong>Status:</strong> {{ p.status }}</p>
 
   <button (click)="aceitar(p.id)" *ngIf="p.status === 'PENDENTE'">Aceitar</button>

@@ -9,6 +9,6 @@ export interface Proposta {
   produtoDesejado: Produto;
   usuarioInteressadoId: number;
   status: 'PENDENTE' | 'ACEITA' | 'RECUSADA' | 'CANCELADA';
-  dataProposta: string;
   remetente: number;
+  dataProposta: string
 }

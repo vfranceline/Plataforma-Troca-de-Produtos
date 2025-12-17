@@ -10,9 +10,24 @@ public class PropostaDTO {
     @NotNull(message = "O ID do produto oferecido é obrigatório")
     private Long produtoOferecidoId;
 
-    public Long getProdutoDesejadoId() { return produtoDesejadoId; }
-    public void setProdutoDesejadoId(Long produtoDesejadoId) { this.produtoDesejadoId = produtoDesejadoId; }
+   
+    // getters e setters
+    public Long getProdutoDesejadoId() {
+        return produtoDesejadoId;
+    }
 
-    public Long getProdutoOferecidoId() { return produtoOferecidoId; }
-    public void setProdutoOferecidoId(Long produtoOferecidoId) { this.produtoOferecidoId = produtoOferecidoId; }
+    public void setProdutoDesejadoId(Long produtoDesejadoId) {
+        this.produtoDesejadoId = produtoDesejadoId;
+    }
+
+    public Long getProdutoOferecidoId() {
+        return produtoOferecidoId;
+    }
+
+    public void setProdutoOferecidoId(Long produtoOferecidoId) {
+        this.produtoOferecidoId = produtoOferecidoId;
+    }
+
+
 }
+
