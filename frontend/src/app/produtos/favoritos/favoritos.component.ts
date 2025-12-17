@@ -12,7 +12,13 @@ import { Produto } from '../produto.model';
 })
 export class FavoritosComponent implements OnInit {
   private service = inject(ProdutoService);
+
   produtos: Produto[] = [];
+  produtosPaginados: Produto[] = [];
+
+  paginaAtual: number = 1;
+  itensPorPagina: number = 8;
+  totalPaginas: number = 0;
 
   ngOnInit() {
     this.carregarFavoritos();
@@ -20,7 +26,12 @@ export class FavoritosComponent implements OnInit {
 
   carregarFavoritos() {
     this.service.listarFavoritos().subscribe({
-      next: (dados) => this.produtos = dados,
+      next: (dados) => {
+        this.produtos = dados
+
+        this.paginaAtual = 1;
+        this.atualizarPagina();
+      },
       error: (e) => console.error('Erro ao buscar favoritos', e)
     });
   }
@@ -39,5 +50,25 @@ export class FavoritosComponent implements OnInit {
     });
   }
 
-  
+  atualizarPagina() {
+    const inicio = (this.paginaAtual - 1) * this.itensPorPagina;
+    const fim = inicio + this.itensPorPagina;
+
+    this.produtosPaginados = this.produtos.slice(inicio, fim);
+    this.totalPaginas = Math.ceil(this.produtos.length / this.itensPorPagina);
+  }
+
+  proximaPagina() {
+    if (this.paginaAtual < this.totalPaginas) {
+      this.paginaAtual++;
+      this.atualizarPagina();
+    }
+  }
+
+  paginaAnterior() {
+    if (this.paginaAtual > 1) {
+      this.paginaAtual--;
+      this.atualizarPagina();
+    }
+  }
 }

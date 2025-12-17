@@ -15,6 +15,11 @@ export class MeusProdutosComponent implements OnInit {
   private service = inject(ProdutoService);
   private authService = inject(AuthService);
   produtos: Produto[] = [];
+  produtosPaginados: Produto[] = [];
+
+  paginaAtual: number = 1;
+  itensPorPagina: number = 4;
+  totalPaginas: number = 0;
 
   ngOnInit() {
     this.authService.getPerfil().subscribe(usuario => {
@@ -26,9 +31,36 @@ export class MeusProdutosComponent implements OnInit {
 
   carregarProdutos(donoId: number) {
     this.service.listar(undefined, undefined, donoId).subscribe({
-      next: (dados) => this.produtos = dados,
+      next: (dados) => {
+        this.produtos = dados
+
+        this.paginaAtual = 1;
+        this.atualizarPagina();
+      },
       error: (e) => console.error('Erro ao carregar produtos:', e)
     });
+  }
+
+    atualizarPagina() {
+    const inicio = (this.paginaAtual - 1) * this.itensPorPagina;
+    const fim = inicio + this.itensPorPagina;
+
+    this.produtosPaginados = this.produtos.slice(inicio, fim);
+    this.totalPaginas = Math.ceil(this.produtos.length / this.itensPorPagina);
+  }
+
+  proximaPagina() {
+    if (this.paginaAtual < this.totalPaginas) {
+      this.paginaAtual++;
+      this.atualizarPagina();
+    }
+  }
+
+  paginaAnterior() {
+    if (this.paginaAtual > 1) {
+      this.paginaAtual--;
+      this.atualizarPagina();
+    }
   }
 
   excluirProduto(id: number) {

@@ -31,7 +31,7 @@ export class ListarProdutosComponent implements OnInit {
   filtroCategoria: string = '';
 
   paginaAtual: number = 1;
-  itensPorPagina: number = 8;
+  itensPorPagina: number = 16;
   totalPaginas: number = 0;
 
   ngOnInit() {

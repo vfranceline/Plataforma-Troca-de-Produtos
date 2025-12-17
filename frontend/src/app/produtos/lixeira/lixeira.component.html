@@ -11,7 +11,7 @@
   </div>
 
   <div class="row">
-    <div class="col-md-4 mb-4" *ngFor="let p of produtos">
+    <div class="col-md-4 mb-4" *ngFor="let p of produtosPaginados">
       <div class="card h-100 border-danger opacity-75">
 
         <div class="card-img-top bg-light d-flex align-items-center justify-content-center overflow-hidden" style="height: 200px;">
@@ -34,6 +34,31 @@
 
     <div *ngIf="produtos.length === 0" class="col-12 text-center mt-5">
        <p class="text-muted">Sua lixeira está vazia.</p>
+    </div>
+
+    <div
+      *ngIf="totalPaginas > 1"
+      class="d-flex justify-content-center align-items-center gap-3 mt-4"
+    >
+      <button
+        class="btn btn-outline-primary"
+        (click)="paginaAnterior()"
+        [disabled]="paginaAtual === 1"
+      >
+        ← Anterior
+      </button>
+
+      <span class="fw-bold">
+        Página {{ paginaAtual }} de {{ totalPaginas }}
+      </span>
+
+      <button
+        class="btn btn-outline-primary"
+        (click)="proximaPagina()"
+        [disabled]="paginaAtual === totalPaginas"
+      >
+        Próxima →
+      </button>
     </div>
   </div>
 </div>
