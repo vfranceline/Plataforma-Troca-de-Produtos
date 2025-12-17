@@ -12,10 +12,10 @@ import plataforma.repository.HistoricoTrocaRepository;
 
 @Service
 public class HistoricoTrocaService {
-
+    //Injeta repositorio do historico
     @Autowired
     private HistoricoTrocaRepository historicoTrocaRepository;
-
+    //listar histórico
     @Transactional(readOnly = true)
     public List<HistoricoTroca> listarMeuHistorico(Usuario usuario) {
         return historicoTrocaRepository
