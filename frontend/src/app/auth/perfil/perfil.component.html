@@ -1,3 +1,20 @@
+<!-- src/index.html -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+<style>
+  .estrela {
+      color: #ccc; /* cinza */
+      font-size: 24px;
+    }
+
+    .material-icons.estrela {
+      color: gold;
+    }
+
+</style>
+
+
 <div class="container py-5">
   <div *ngIf="!usuario" class="d-flex justify-content-center align-items-center" style="height: 50vh;">
     <div class="spinner-border text-primary" role="status">
@@ -55,13 +72,15 @@
               <span class="display-6 fw-bold text-warning">{{ usuario.avaliacaoMedia || 0 }}</span>
             </div>
             <div>
-              <div class="text-warning mb-1">
-                <i class="bi bi-star-fill"></i>
-                <i class="bi bi-star-fill"></i>
-                <i class="bi bi-star-fill"></i>
-                <i class="bi bi-star-fill"></i>
-                <i class="bi bi-star-half"></i>
+              <div class="avaliacao">
+                <span
+                  *ngFor="let star of stars; let i = index"
+                  class="material-icons estrela"
+                >
+                  {{ getStarIcon(i) }}
+                </span>
               </div>
+
               <small class="text-muted">Média baseada em avaliações de trocas</small>
             </div>
           </div>
