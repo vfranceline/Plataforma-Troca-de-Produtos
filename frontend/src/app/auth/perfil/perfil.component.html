@@ -71,12 +71,13 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="modalEditarLabel">Editar Perfil</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title text-white" id="modalEditarLabel">Editar Perfil</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
 
-        <form [formGroup]="perfilForm" (ngSubmit)="salvarEdicao()">
+      <div class="modal-body">
+        
+        <form [formGroup]="perfilForm" (ngSubmit)="salvarEdicao()" id="formEditar">
 
           <div class="mb-3">
             <label for="nome" class="form-label">Nome Completo</label>
@@ -88,44 +89,33 @@
 
           <div class="mb-3">
             <label for="senhaAntiga" class="form-label">Senha Atual</label>
-            <input
-              type="password"
-              class="form-control"
-              id="senhaAntiga"
-              formControlName="senhaAntiga"
-              placeholder="Necessário para mudar a senha"
-            >
+            <input type="password" class="form-control" id="senhaAntiga" formControlName="senhaAntiga" placeholder="Necessário para mudar a senha">
           </div>
 
           <div class="mb-3">
             <label for="novaSenha" class="form-label">Nova Senha</label>
-            <input
-              type="password"
-              class="form-control"
-              id="novaSenha"
-              formControlName="novaSenha"
-              placeholder="Deixe em branco se não quiser mudar"
-            >
+            <input type="password" class="form-control" id="novaSenha" formControlName="novaSenha" placeholder="Deixe em branco se não quiser mudar">
              <div *ngIf="perfilForm.get('novaSenha')?.hasError('minlength')" class="text-danger small">
                 Mínimo de 6 caracteres.
             </div>
           </div>
+          
+          </form>
+      </div>
 
-          <div class="d-grid gap-2">
-            <button type="submit" class="btn btn-success" [disabled]="perfilForm.invalid" data-bs-dismiss="modal">
+      <div class="p-3 pb-4"> <div class="d-grid gap-2">
+            <button type="submit" form="formEditar" class="btn btn-success fw-bold text-white shadow-sm" [disabled]="perfilForm.invalid" data-bs-dismiss="modal">
               Salvar Alterações
             </button>
           </div>
-        </form>
 
-        <hr class="my-4">
+          <hr class="my-3">
 
-        <div class="d-grid">
-            <button type="button" class="btn btn-danger" (click)="excluirConta()">
-                <i class="bi bi-trash me-2"></i>Excluir Minha Conta Permanentemente
+          <div class="d-grid">
+            <button type="button" class="btn btn-danger fw-bold text-white shadow-sm" (click)="excluirConta()">
+                <i class="bi bi-trash me-2"></i>Excluir Minha Conta
             </button>
         </div>
-
       </div>
     </div>
   </div>
