@@ -2,7 +2,6 @@ package plataforma.service;
 
 import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import plataforma.model.Notificacao;
 import plataforma.model.Produto;
