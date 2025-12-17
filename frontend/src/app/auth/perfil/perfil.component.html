@@ -120,12 +120,19 @@
 
         <hr class="my-4">
 
-        <div class="d-grid">
-            <button type="button" class="btn btn-danger" (click)="excluirConta()">
-                <i class="bi bi-trash me-2"></i>Excluir Minha Conta Permanentemente
-            </button>
+        <div class="alert alert-warning">
+            <small>
+                <strong>Atenção:</strong> Ao excluir sua conta, seus produtos deixarão de aparecer na vitrine.
+                <br>
+                Você poderá <strong>restaurar sua conta</strong> futuramente fazendo login novamente com suas credenciais.
+            </small>
         </div>
 
+        <div class="d-grid">
+            <button type="button" class="btn btn-danger" (click)="excluirConta()">
+                <i class="bi bi-trash me-2"></i>Excluir Minha Conta
+            </button>
+        </div>
       </div>
     </div>
   </div>
