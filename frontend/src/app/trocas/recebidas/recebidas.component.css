@@ -1,0 +1,57 @@
+h2 {
+  color: #5D0079;
+}
+
+.card {
+  background-color: #FFFBFC;
+  border: 1px solid #8E48AD30;
+}
+
+.card-title {
+  color: #5D0079;
+  font-weight: 600;
+}
+
+.card p {
+  color: #010400;
+}
+
+.badge.bg-warning {
+  background-color: #FFFC31 !important;
+  color: #010400;
+}
+
+.badge.bg-success {
+  background-color: #5D0079 !important;
+}
+
+.badge.bg-secondary {
+  background-color: #8E48AD !important;
+}
+
+.btn-success {
+  background-color: #FFFC31;
+  border-color: #FFFC31;
+  color: #010400;
+  font-weight: 600;
+}
+
+.btn-success:hover {
+  background-color: #e6e22b;
+  border-color: #e6e22b;
+}
+
+.btn-danger {
+  background-color: #010400;
+  border-color: #010400;
+}
+
+.btn-danger:hover {
+  background-color: #5D0079;
+  border-color: #5D0079;
+}
+
+/* Mensagens */
+.text-muted {
+  color: #5f5f5f !important;
+}

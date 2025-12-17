@@ -19,9 +19,18 @@
           <p class="text-muted mb-4">{{ usuario.email }}</p>
 
           <div class="d-grid gap-2 col-8 mx-auto">
+
             <button class="btn btn-primary" [routerLink]="['/meus-produtos']" [queryParams]="{ donoId: usuario.id }">
               <i class="bi bi-box-seam me-2"></i>Meus Produtos
             </button>
+
+            <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              Pedidos de Troca
+            </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" routerLink="/trocas/recebidas">Propostas Recebidas</a></li>
+                <li><a class="dropdown-item" routerLink="/trocas/enviadas">Propostas Enviadas</a></li>
+              </ul>
 
             <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditar">
               <i class="bi bi-pencil me-2"></i>Editar Dados

@@ -1,0 +1,52 @@
+:root {
+    --roxo: #6f2dbd;
+    --roxo-escuro: #4b1c82;
+    --amarelo: #ffc107;
+    --amarelo-hover: #ffca2c;
+    --preto: #121212;
+    --branco: #ffffff;
+    --cinza-claro: #f5f5f7;
+    --cinza-borda: #e0e0e0;
+    --gradiente-principal: linear-gradient(135deg, var(--roxo), var(--roxo-escuro));
+    --gradiente-fundo-leve: linear-gradient(135deg, rgba(111, 45, 189, 0.08), rgba(255, 193, 7, 0.12));
+    --transicao-padrao: all 0.25s ease;
+    --borda-raio-padrao: 1rem;
+    --borda-raio-full: 999px;
+    --sombra-padrao: 0 6px 15px rgba(0, 0, 0, 0.25);
+    --sombra-card-hover: 0 18px 35px rgba(0, 0, 0, 0.18);
+}
+
+.bg-danger {
+  background-color:  var(--roxo) !important;
+  color: var(--branco) !important;
+  font-weight: 600;
+}
+
+
+div[ng-reflect-ng-if="true"] {
+  color: #5f5f5f;
+}
+
+.text-muted {
+  color: #5f5f5f !important;
+}
+
+.card {
+  background-color: #FFFBFC;
+  border: 1px solid #8E48AD30;
+  color: #010400;
+}
+
+.card p {
+  margin: 0;
+  color: #010400;
+}
+
+.card strong {
+  color: #5D0079;
+  font-weight: 600;
+}
+
+.card + .card {
+  margin-top: 0.5rem;
+}
