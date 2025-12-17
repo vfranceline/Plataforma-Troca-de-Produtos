@@ -38,4 +38,6 @@ export class FavoritosComponent implements OnInit {
       }
     });
   }
+
+  
 }
