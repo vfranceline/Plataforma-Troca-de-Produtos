@@ -63,7 +63,7 @@
             <small class="text-muted">Anunciado por:</small>
             <div *ngIf="produto.dono; else semDono">
               
-              <a [routerLink]="['/usuarios', produto.dono.id]" class="text-decoration-none text-dark">
+              <a [routerLink]="['/usuarios', produto.dono.id]" class="text-decoration-none text-primary">
                   <h6 class="fw-bold mb-0 hover-underline">
                       {{ produto.dono.nome }} 
                       <i class="bi bi-box-arrow-up-right small text-primary ms-1" style="font-size: 0.8rem;"></i>

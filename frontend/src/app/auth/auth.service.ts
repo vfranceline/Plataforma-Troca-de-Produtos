@@ -13,7 +13,7 @@ import { Router } from "@angular/router";
     providedIn: 'root'
 })
 
-export class AuthService{
+export class AuthService {
     private http = inject(HttpClient);
     private router = inject(Router)
     private apiUrl = 'http://localhost:8080';
@@ -57,7 +57,7 @@ export class AuthService{
     }
 
     login(credenciais: any): Observable<any> {
-      return this.http.post(`${this.apiUrl}/auth/login`, credenciais);
+        return this.http.post(`${this.apiUrl}/auth/login`, credenciais);
     }
 
     /**
@@ -85,29 +85,40 @@ export class AuthService{
 
 
     getUserId(): Observable<number> {
-    return new Observable<number>(observer => {
-      this.getPerfil().subscribe({
-        next: (user) => {
-          observer.next(user.id!);
-          observer.complete();
-        },
-        error: (err) => observer.error(err)
-      });
-    });
-  }
+        return new Observable<number>(observer => {
+            this.getPerfil().subscribe({
+                next: (user) => {
+                    observer.next(user.id!);
+                    observer.complete();
+                },
+                error: (err) => observer.error(err)
+            });
+        });
+    }
 
-  /**
-   * Tenta restaurar uma conta inativa usando as mesmas credenciais de login.
-   */
-  restaurar(credenciais: any): Observable<any> {
-      return this.http.post(`${this.apiUrl}/auth/restaurar`, credenciais);
-  }
+    /**
+     * Tenta restaurar uma conta inativa usando as mesmas credenciais de login.
+     */
+    restaurar(credenciais: any): Observable<any> {
+        return this.http.post(`${this.apiUrl}/auth/restaurar`, credenciais);
+    }
 
-  /**
-   * Busca os dados públicos de um usuário pelo ID.
-   */
-  getUsuarioById(id: number): Observable<Usuario> {
-      return this.http.get<Usuario>(`${this.apiUrl}/usuarios/${id}`);
-  }
+    /**
+     * Busca os dados públicos de um usuário pelo ID.
+     */
+    getUsuarioById(id: number): Observable<Usuario> {
+        return this.http.get<Usuario>(`${this.apiUrl}/usuarios/${id}`);
+    }
 
+    uploadFoto(arquivo: File): Observable<Usuario> {
+        const formData = new FormData();
+        formData.append('file', arquivo);
+
+        const token = localStorage.getItem('token');
+        const headers = new HttpHeaders({
+            'Authorization': `Bearer ${token}`
+        });
+
+        return this.http.post<Usuario>(`${this.apiUrl}/usuarios/me/foto`, formData, { headers });
+    }
 }

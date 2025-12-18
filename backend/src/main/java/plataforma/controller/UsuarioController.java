@@ -1,5 +1,11 @@
 package plataforma.controller;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.UUID;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -16,6 +22,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import plataforma.dto.UsuarioUpdateDTO;
 import plataforma.model.Produto;
@@ -215,5 +222,49 @@ public class UsuarioController {
             return ResponseEntity.ok(usuario);
         }).orElse(ResponseEntity.notFound().build());
     }
-    
+
+    /**
+     * Endpoint POST /usuarios/me/foto
+     * Recebe um arquivo de imagem e atualiza a foto de perfil do usuário logado.
+     */
+    @PostMapping("/me/foto")
+    public ResponseEntity<?> uploadFotoPerfil(@RequestParam("file") MultipartFile file) {
+        Usuario usuarioLogado = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        Usuario usuarioBanco = repository.findById(usuarioLogado.getId()).orElseThrow();
+
+        if (file.isEmpty()) {
+            return ResponseEntity.badRequest().body(java.util.Collections.singletonMap("message", "Arquivo vazio."));
+        }
+
+        try {
+            // 1. Define o diretório de uploads (mesmo local dos produtos)
+            String uploadDir = System.getProperty("user.dir") + "/uploads";
+            Path caminhoUpload = Paths.get(uploadDir);
+
+            if (!Files.exists(caminhoUpload)) {
+                Files.createDirectories(caminhoUpload);
+            }
+
+            // 2. Gera um nome único para o arquivo
+            String nomeArquivo = System.currentTimeMillis() + "_" + UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
+            Path caminhoArquivo = caminhoUpload.resolve(nomeArquivo);
+
+            // 3. Salva o arquivo
+            Files.copy(file.getInputStream(), caminhoArquivo, StandardCopyOption.REPLACE_EXISTING);
+
+            // 4. Atualiza o usuário com o caminho relativo (ex: "uploads/nome.jpg")
+            usuarioBanco.setFoto("uploads/" + nomeArquivo);
+            
+            repository.save(usuarioBanco);
+            
+            // Remove a senha antes de devolver
+            usuarioBanco.setSenha(null);
+
+            return ResponseEntity.ok(usuarioBanco);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(java.util.Collections.singletonMap("message", "Erro ao salvar imagem: " + e.getMessage()));
+        }
+    }
 }

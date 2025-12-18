@@ -55,13 +55,23 @@
         <div class="col-md-5">
           <div class="d-flex align-items-center mb-2">
             <span class="badge bg-primary-custom p-1 me-2" style="font-size: 0.5rem;"> </span>
+            
             <small class="text-primary fw-bolder text-uppercase ls-1" style="font-size: 0.85rem;">
-              Ele quer seu:
+              Proposta de: 
+              <a *ngIf="p.remetente" [routerLink]="['/usuarios', p.remetente.id]" 
+                 class="text-decoration-none fw-bold text-primary" 
+                 style="cursor: pointer;">
+                 {{ p.remetente.nome }}
+                 <i class="bi bi-box-arrow-up-right ms-1" style="font-size: 0.75rem;"></i>
+              </a>
+              <span *ngIf="!p.remetente">Usuário Desconhecido</span>
             </small>
           </div>
+
           <span class="fw-bold fs-4 d-block" style="color: var(--text-main);">
             {{ p.produtoDesejado.nome }}
           </span>
+          <small class="text-muted" style="font-size: 0.75rem;">(Seu produto)</small>
         </div>
 
         <div class="col-md-2 text-center d-none d-md-block">

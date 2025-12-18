@@ -80,6 +80,36 @@ export class PerfilComponent implements OnInit {
     }
 
     /**
+     * Processa o arquivo selecionado no input de upload e envia para o backend.
+     */
+    onFileSelected(event: any) {
+        const arquivo: File = event.target.files[0];
+    
+        if (arquivo) {
+          // Validação simples de tipo
+          if (!arquivo.type.startsWith('image/')) {
+            alert('Por favor, selecione um arquivo de imagem válido.');
+            return;
+          }
+    
+          // Chama o serviço para fazer o upload
+          this.authService.uploadFoto(arquivo).subscribe({
+            next: (usuarioAtualizado) => {
+              // Atualiza o objeto usuario local com a nova URL da foto retornada pelo backend
+              if (this.usuario) {
+                  this.usuario.foto = usuarioAtualizado.foto;
+              }
+              alert('Foto de perfil atualizada com sucesso!');
+            },
+            error: (err) => {
+              console.error('Erro no upload', err);
+              alert('Erro ao enviar a imagem. Tente novamente.');
+            }
+          });
+        }
+    }
+
+    /**
      * Envia os dados editados para o serviço de atualização.
      */
     salvarEdicao(){

@@ -27,9 +27,32 @@
     <div class="col-lg-4">
       <div class="card border-0 shadow-sm text-center h-100">
         <div class="card-body py-5">
-          <div class="mb-4 mx-auto d-flex align-items-center justify-content-center bg-primary text-white rounded-circle shadow"
-               style="width: 120px; height: 120px; font-size: 3rem; font-weight: bold;">
-            {{ usuario.nome.charAt(0).toUpperCase() }}
+          
+          <div class="position-relative d-inline-block mb-3">
+              
+              <img *ngIf="usuario.foto" 
+                   [src]="'http://localhost:8080/' + usuario.foto" 
+                   class="rounded-circle object-fit-cover border border-3 border-white shadow-sm"
+                   style="width: 120px; height: 120px;"
+                   alt="Foto de perfil">
+
+              <div *ngIf="!usuario.foto" 
+                   class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center border border-3 border-white shadow-sm"
+                   style="width: 120px; height: 120px;">
+                  <span class="fs-1 fw-bold">
+                      {{ usuario.nome.charAt(0).toUpperCase() }}
+                  </span>
+              </div>
+
+              <label for="uploadFoto" 
+                     class="position-absolute bottom-0 end-0 bg-secondary text-white rounded-circle p-2 shadow-sm"
+                     style="cursor: pointer; transform: translate(10%, 10%);"
+                     title="Alterar foto">
+                  <i class="bi bi-camera-fill"></i>
+              </label>
+
+              <input type="file" id="uploadFoto" (change)="onFileSelected($event)" accept="image/*" hidden>
+              
           </div>
 
           <h3 class="card-title fw-bold mb-1">{{ usuario.nome }}</h3>

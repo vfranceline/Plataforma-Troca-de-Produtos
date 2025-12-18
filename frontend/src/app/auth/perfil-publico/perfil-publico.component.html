@@ -8,8 +8,15 @@
         <div class="card shadow-sm mb-4">
             <div class="card-body text-center p-5">
                 <div class="mb-3">
-                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" 
-                         style="width: 80px; height: 80px; font-size: 2rem;">
+                    <img *ngIf="usuario.foto" 
+                         [src]="'http://localhost:8080/' + usuario.foto" 
+                         class="rounded-circle object-fit-cover border border-3 border-white shadow"
+                         style="width: 120px; height: 120px;"
+                         alt="Foto de {{ usuario.nome }}">
+
+                    <div *ngIf="!usuario.foto" 
+                         class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center border border-3 border-white shadow" 
+                         style="width: 120px; height: 120px; font-size: 3rem;">
                         {{ usuario.nome.charAt(0).toUpperCase() }}
                     </div>
                 </div>
@@ -41,7 +48,7 @@
                         <p class="card-text text-truncate">{{ p.descricao }}</p>
                         <div class="mt-auto">
                             <span class="badge bg-primary me-2">{{ p.categoria }}</span>
-                            <span class="badge bg-light text-dark border">{{ p.condicao }}</span>
+                            <span class="badge bg-light text-primary border">{{ p.condicao }}</span>
                         </div>
                         <a [routerLink]="['/produtos/detalhes', p.id]" class="btn btn-outline-primary w-100 mt-3">Ver Detalhes</a>
                     </div>

@@ -4,5 +4,5 @@ export interface Usuario {
   email: string;
   senha?: string;
   avaliacaoMedia?: number; 
-  foto?: string; // vem aí?
+  foto?: string;
 }
