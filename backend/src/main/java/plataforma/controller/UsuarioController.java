@@ -125,11 +125,11 @@ public class UsuarioController {
         // 2. Busca todos os produtos deste usuário
         java.util.List<plataforma.model.Produto> produtos = produtoRepository.findByDono(usuarioLogado);
         
-        // 3. Em vez de deletar (deleteAll), vamos fazer "Soft Delete" nos produtos também
-        // Isso mantém a consistência: se o usuário sumiu, os produtos somem da vitrine.
+        // 3. soft delete nos produtos disponiveis e manter os trocados
+        // se o usuário sumiu, os produtos diponiveis ou em negociação somem da vitrine
         for (Produto p : produtos) {
+            // if(p.getStatus() == StatusProduto.DISPONIVEL || p.getStatus() == StatusProduto.EM_NEGOCIACAO){
             p.setAtivo(false); // Flag lógica do produto
-            p.setStatus(StatusProduto.EXCLUIDO); // Status visual
             produtoRepository.save(p);
         }
         

@@ -17,9 +17,11 @@
   </div>
 
   <div class="row">
-    <div class="col-sm-6 col-lg-4 mb-5" *ngFor="let p of produtos;">
+
+    <div class="col-sm-6 col-lg-4 mb-5" *ngFor="let p of produtosPaginados;">
       <div class="card h-100 shadow-sm product-card-hover rounded-3" 
            [ngClass]="{'opacity-75': p.status === 'TROCADO'}">
+
 
         <div class="position-absolute top-0 end-0 m-2 z-1">
           <span class="badge rounded-pill bg-dark fw-bold me-1">Seu Anúncio</span>
@@ -85,6 +87,31 @@
         </div>
       </div>
     </div>
+
+      <div
+        *ngIf="totalPaginas > 1"
+        class="d-flex justify-content-center align-items-center gap-3 mt-4"
+      >
+        <button
+          class="btn btn-outline-primary"
+          (click)="paginaAnterior()"
+          [disabled]="paginaAtual === 1"
+        >
+          ← Anterior
+        </button>
+
+        <span class="fw-bold">
+          Página {{ paginaAtual }} de {{ totalPaginas }}
+        </span>
+
+        <button
+          class="btn btn-outline-primary"
+          (click)="proximaPagina()"
+          [disabled]="paginaAtual === totalPaginas"
+        >
+          Próxima →
+        </button>
+      </div>
 
     <div *ngIf="produtos.length === 0" class="col-12 text-center my-5">
       <div class="alert alert-info py-4 border-info rounded-3 shadow-sm">

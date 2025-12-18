@@ -59,13 +59,19 @@
     </p>
 
     <!-- ALERT -->
-    <div *ngIf="mensagem" class="mt-4">
-      <div class="alert text-center" [ngClass]="{
-          'alert-success': tipoMensagem === 'sucesso',
-          'alert-danger': tipoMensagem === 'erro'
-        }">
+    <div *ngIf="mensagem" class="mt-3">
+      <div class="alert" 
+          [ngClass]="{'alert-success': tipoMensagem === 'sucesso', 'alert-danger': tipoMensagem === 'erro'}" 
+          role="alert">
         {{ mensagem }}
       </div>
+    </div>
+
+    <div *ngIf="contaInativa" class="mt-3 border-top pt-3 text-center">
+        <p class="text-muted small mb-2">Deseja reativar sua conta antiga?</p>
+        <button type="button" class="btn btn-warning w-100" (click)="onRestaurar()">
+            <i class="bi bi-arrow-counterclockwise me-2"></i>Restaurar Conta
+        </button>
     </div>
 
   </div>
