@@ -3,10 +3,12 @@ import { HistoricoTrocasService } from '../historico-trocas.service';
 import { HistoricoTroca } from '../historico-trocas/models/historico-trocas.model';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-historico-trocas',
-  imports: [CommonModule],
+  standalone: true,
+  imports: [CommonModule, RouterModule],
   templateUrl: './historico-trocas.component.html'
 })
 export class HistoricoTrocasComponent implements OnInit {
