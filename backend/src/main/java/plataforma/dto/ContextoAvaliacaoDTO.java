@@ -8,7 +8,8 @@ package plataforma.dto;
 public record ContextoAvaliacaoDTO(
         Long idProposta,        // ID da proposta relacionada à avaliação
         String produto,         // Nome do produto envolvido na proposta
-        String usuarioAvaliado  // Nome do usuário que será avaliado
+        String usuarioAvaliado,  // Nome do usuário que será avaliado
+        boolean jaAvaliada
 ) {
     // Como é um record, o Java já gera automaticamente:
     // - construtor público

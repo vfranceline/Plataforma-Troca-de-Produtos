@@ -5,6 +5,7 @@ import { AuthService } from '../../auth/auth.service';
 import { ProdutoService } from '../../produtos/produto.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { NotificationService } from '../../notificacoes/notification.service';
+import { AvaliacaoStateService } from '../../avaliacao-state.service';
 
 @Component({
   selector: 'app-recebidas',
@@ -21,7 +22,8 @@ export class RecebidasComponent implements OnInit {
     private readonly produtosService: ProdutoService,
     private readonly auth: AuthService,
     private readonly notificationService: NotificationService,
-    private readonly snack: MatSnackBar
+    private readonly snack: MatSnackBar,
+    public avaliacaoState: AvaliacaoStateService
   ) { }
 
   ngOnInit(): void {

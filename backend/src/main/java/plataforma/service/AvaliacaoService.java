@@ -135,9 +135,13 @@ public class AvaliacaoService {
                 ? proposta.getDestinatario().getNome()
                 : proposta.getRemetente().getNome();
 
+        boolean jaAvaliada = repository.existsByPropostaAndUsuario(proposta, usuario);
+
         return new ContextoAvaliacaoDTO(
                 idProposta,
                 produto,
-                usuarioAvaliado);
+                usuarioAvaliado,
+                jaAvaliada
+            );
     }
 }
