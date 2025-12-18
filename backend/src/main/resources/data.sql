@@ -1,13 +1,12 @@
 -- ===================================
 -- INSERINDO USUÁRIOS (SENHA: 123456)
 -- ===================================
-INSERT INTO USUARIO (nome, email, senha, avaliacao_media, ativo) VALUES
-('Alice', 'alice@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true),
-('Bruno', 'bruno@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true),
-('Carla', 'carla@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true),
-('Daniel', 'daniel@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true),
-('Elisa', 'elisa@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true);
-
+INSERT INTO USUARIO (nome, email, senha, avaliacao_media, ativo, foto) VALUES
+('Alice', 'alice@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true, '../uploads/gabrielle.jpeg'),
+('Bruno', 'bruno@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true, '../uploads/kauan.JPG'),
+('Carla', 'carla@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true, '../uploads/isabel.jpeg'),
+('Daniel', 'daniel@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true, '../uploads/vitoria.jpeg'),
+('Elisa', 'elisa@email.com', '$2a$10$e2Wmysh3EnNNTREGwlJ/IuPvx3TcKg4llZnM4LcQ5Rk6sZd3GSEjm', 0.0, true, '../uploads/cibele.jpeg');
 -- ===================================
 -- INSERINDO PRODUTOS
 -- ===================================
@@ -44,7 +43,7 @@ INSERT INTO TB_PRODUTOS (nome, descricao, categoria, condicao, status, foto, usu
 ('Webcam Full HD', 'Webcam com microfone integrado e foco automático. Perfeita para reuniões online ou streaming. Conexão USB plug and play.', 'ELETRONICOS', 'NOVO', 'DISPONIVEL', 'uploads/webcam.jpg', 4, CURRENT_TIMESTAMP, true),
 ('Coleção Mangá Naruto', 'Volumes 1 ao 10 do mangá Naruto. Lido apenas uma vez e mantido em prateleira. Papel em bom estado de conservação.', 'LIVROS', 'SEMINOVO', 'DISPONIVEL', 'uploads/mangas.jpeg', 4, CURRENT_TIMESTAMP, true),
 
--- USUÁRIO 5 (Elisa)
+-- Elisa
 ('Cadeira Gamer', 'Cadeira ergonômica preta com detalhes em vermelho. Ajuste de altura e inclinação. Muito confortável para longas horas de uso.', 'MOVEIS', 'SEMINOVO', 'DISPONIVEL', 'uploads/cadeira.jpg', 5, CURRENT_TIMESTAMP, true),
 ('Patins Inline', 'Patins tamanho 38, rodas de silicone ideais para asfalto. Travas de segurança firmes. Pouco usado, apenas marcas superficiais.', 'ESPORTE_E_LAZER', 'USADO', 'DISPONIVEL', 'uploads/patins.jpg', 5, CURRENT_TIMESTAMP, true),
 ('Secador de Cabelo', 'Secador profissional com motor potente de 2000W e emissão de íons. Cabo longo de 3 metros. Voltagem 220v.', 'BELEZA_E_SAUDE', 'NOVO', 'DISPONIVEL', 'uploads/secador.jpeg', 5, CURRENT_TIMESTAMP, true),

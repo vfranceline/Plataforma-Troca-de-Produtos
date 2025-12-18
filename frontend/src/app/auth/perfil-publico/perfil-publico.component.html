@@ -48,7 +48,7 @@
                         <p class="card-text text-truncate">{{ p.descricao }}</p>
                         <div class="mt-auto">
                             <span class="badge bg-primary me-2">{{ p.categoria }}</span>
-                            <span class="badge bg-light text-dark border">{{ p.condicao }}</span>
+                            <span class="badge bg-light text-primary border">{{ p.condicao }}</span>
                         </div>
                         <a [routerLink]="['/produtos/detalhes', p.id]" class="btn btn-outline-primary w-100 mt-3">Ver Detalhes</a>
                     </div>
