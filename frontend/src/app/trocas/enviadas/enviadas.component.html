@@ -82,6 +82,15 @@
           </button>
         </div>
 
+        <div *ngIf="p.status === 'ACEITA' && !avaliacaoState.isJaAvaliada(p.id)">
+          <button
+            class="btn btn-warning flex-grow-1 btn-sm"
+            [routerLink]="['/avaliar', p.id]"
+            style="margin: 8px;">
+            Avaliar troca
+          </button>
+        </div>
+
       </div>
     </div>
 
