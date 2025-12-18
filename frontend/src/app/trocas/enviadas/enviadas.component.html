@@ -24,8 +24,20 @@
           <p class="mb-1">
             <strong>Produto desejado:</strong><br>
             {{ p.produtoDesejado.nome }}
-          </p>
 
+            <br>
+            <small class="text-muted" *ngIf="p.produtoDesejado.dono">
+                Proprietário: 
+                <a [routerLink]="['/usuarios', p.produtoDesejado.dono.id]" class="text-decoration-none fw-bold">
+                    {{ p.produtoDesejado.dono.nome }}
+                </a>
+            </small>
+            
+            <small class="text-muted" *ngIf="!p.produtoDesejado.dono">
+                Proprietário: Desconhecido
+            </small>
+          </p>
+          
           <p class="mb-2">
             <strong>Data da Proposta:</strong>
             {{p.dataProposta}}
