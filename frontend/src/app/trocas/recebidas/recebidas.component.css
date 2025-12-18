@@ -17,7 +17,7 @@ h2 {
 }
 
 .badge.bg-warning {
-  background-color: #FFFC31 !important;
+  background-color: #ffca2c !important;
   color: #010400;
 }
 
@@ -30,15 +30,15 @@ h2 {
 }
 
 .btn-success {
-  background-color: #FFFC31;
-  border-color: #FFFC31;
+  background-color: #ffc107;
+  border-color: #ffc107;
   color: #010400;
   font-weight: 600;
 }
 
 .btn-success:hover {
-  background-color: #e6e22b;
-  border-color: #e6e22b;
+  background-color: #ffca2c;
+  border-color: #ffca2c;
 }
 
 .btn-danger {

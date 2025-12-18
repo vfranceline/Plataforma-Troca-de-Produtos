@@ -39,7 +39,11 @@ a {
 }
 
 .badge.bg-secondary {
-  background-color: red !important;
+  background-color: var(--roxo-escuro) !important;
+}
+
+.bg-trocado{
+    background-color: #121212;
 }
 
 
@@ -95,7 +99,7 @@ h2 {
 }
 
 .bg-primary {
-    background: var(--gradiente-principal) !important;
+    background: var(--roxo) !important;
 }
 
 .badge.text-bg-primary,
