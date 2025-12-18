@@ -27,6 +27,9 @@ export class AvaliacaoComponent implements OnInit {
   // Comentário do usuário
   comentario = '';
 
+  jaAvaliada = false;
+
+
   // URL base da API de avaliações
   private apiUrl = 'http://localhost:8080/avaliacoes';
 
@@ -54,6 +57,7 @@ export class AvaliacaoComponent implements OnInit {
         console.log('Contexto recebido:', res);
         this.produto = res.produto;
         this.usuario = res.usuarioAvaliado;
+        this.jaAvaliada = res.jaAvaliada;
       },
       error: err => {
         console.error('Erro ao carregar contexto da avaliação', err);
