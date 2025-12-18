@@ -103,4 +103,11 @@ export class AuthService{
       return this.http.post(`${this.apiUrl}/auth/restaurar`, credenciais);
   }
 
+  /**
+   * Busca os dados públicos de um usuário pelo ID.
+   */
+  getUsuarioById(id: number): Observable<Usuario> {
+      return this.http.get<Usuario>(`${this.apiUrl}/usuarios/${id}`);
+  }
+
 }

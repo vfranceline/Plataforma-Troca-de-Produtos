@@ -57,7 +57,7 @@ public class SecurityConfig {
                 req.requestMatchers(HttpMethod.POST, "/auth/**").permitAll();
                 req.requestMatchers(HttpMethod.GET, "/produtos/**").permitAll();
                 req.requestMatchers(HttpMethod.GET, "/uploads/**").permitAll();
-                req.requestMatchers(HttpMethod.POST, "/auth/restaurar").permitAll();
+                req.requestMatchers(HttpMethod.GET, "/usuarios/{id}").permitAll();
                 req.requestMatchers("/h2-console/**").permitAll();
                 
                 // Rotas PRIVADAS (Propostas, Histórico, etc) exigem autenticação

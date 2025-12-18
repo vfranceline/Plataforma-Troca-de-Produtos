@@ -19,10 +19,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import plataforma.dto.UsuarioUpdateDTO;
 import plataforma.model.Produto;
-import plataforma.model.StatusProduto;
 import plataforma.model.Usuario;
 import plataforma.repository.ProdutoRepository;
 import plataforma.repository.UsuarioRepository;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 /**
  * Controller responsável pelas operações relacionadas ao Usuário.
@@ -198,4 +199,21 @@ public class UsuarioController {
             return ResponseEntity.noContent().build();
         }).orElse(ResponseEntity.notFound().build());
     }
+
+    /**
+     * Endpoint GET /usuarios/{id}
+     * Retorna o perfil público de um usuário específico.
+     * Útil para ver quem é o dono de um produto.
+     */
+    @GetMapping("/{id}")
+    public ResponseEntity<Usuario> buscarPerfilPublicResponseEntity(@PathVariable Long id) {
+        return repository.findById(id).map(usuario -> {
+            usuario.setSenha(null); //segurança
+            usuario.setEmail(null);
+            usuario.setFavoritos(null);
+
+            return ResponseEntity.ok(usuario);
+        }).orElse(ResponseEntity.notFound().build());
+    }
+    
 }
