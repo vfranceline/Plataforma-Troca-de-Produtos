@@ -1,0 +1,83 @@
+<div class="rounded-4 overflow-hidden"
+  style="border: 1px solid var(--bs-border-color); background-color: var(--bs-body-bg); box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+
+  <div class="p-3 border-0" style="background: linear-gradient(135deg, var(--roxo), #6a11cb); color: white;">
+    <h5 class="fw-bolder mb-0"><i class="bi bi-clock-history me-2"></i> Histórico de Trocas</h5>
+  </div>
+
+  <div *ngIf="!carregando && historico?.length === 0" class="p-4 text-center">
+    <div class="d-flex align-items-center justify-content-center gap-2">
+      <i class="bi bi-info-circle text-primary"></i>
+      <span class="text-body-secondary fw-medium">Nenhuma troca realizada até o momento.</span>
+    </div>
+  </div>
+
+  <div *ngFor="let h of historico; let last = last" [class.border-bottom]="!last" class="bg-transparent"
+    style="border-color: var(--bs-border-color) !important;">
+
+    <div class="card-body py-4 px-4">
+      <div class="row align-items-center g-4">
+
+        <div class="col-md-2 text-center text-md-start">
+          <small class="fw-bold d-block mb-1 text-uppercase"
+            style="font-size: 0.65rem; color: var(--roxo); letter-spacing: 1px;">Negociado com</small>
+          
+          <a [routerLink]="['/usuarios', (usuarioLogadoId === h.usuarioProponente.id ? h.usuarioReceptor.id : h.usuarioProponente.id)]"
+             class="fw-bold text-decoration-none"
+             style="color: var(--text-main); font-size: 1.05rem; cursor: pointer;">
+            {{ usuarioLogadoId === h.usuarioProponente.id ? h.usuarioReceptor.nome : h.usuarioProponente.nome }}
+            <i class="bi bi-box-arrow-up-right ms-1 text-primary" style="font-size: 0.75rem;"></i>
+          </a>
+        </div>
+
+        <div class="col-md-7">
+          <div class="d-flex align-items-center p-3 rounded-4"
+            style="background-color: var(--bs-tertiary-bg); border: 1px solid var(--roxo); border-opacity: 0.2;">
+
+            <div class="flex-grow-1">
+              <small class="fw-bold d-block mb-1 text-body-secondary text-uppercase"
+                style="font-size: 0.65rem; letter-spacing: 0.5px;">Item entregue</small>
+              <div class="fw-semibold" style="color: var(--text-main); line-height: 1.3;">
+                {{ usuarioLogadoId === h.usuarioProponente.id ? h.produtoOfertado.nome : h.produtoRecebido.nome }}
+              </div>
+            </div>
+
+            <div class="px-4 text-primary">
+              <i class="bi bi-arrow-left-right fs-5"></i>
+            </div>
+
+            <div class="flex-grow-1 text-end">
+              <small class="fw-bold d-block mb-1 text-uppercase"
+                style="font-size: 0.65rem; color: var(--roxo); letter-spacing: 0.5px;">Item recebido</small>
+              <div class="fw-semibold" style="color: var(--text-main); line-height: 1.3;">
+                {{ usuarioLogadoId === h.usuarioProponente.id ? h.produtoRecebido.nome : h.produtoOfertado.nome }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 text-md-end">
+          <div class="d-flex flex-column align-items-md-end">
+            <small class="fw-bold mb-1 text-body-secondary text-uppercase"
+              style="font-size: 0.65rem; letter-spacing: 0.5px;">Data da troca</small>
+            <div class="d-flex align-items-center fw-bold" style="color: var(--text-main); font-size: 1rem;">
+              <i class="bi bi-calendar3 me-2 text-primary"></i>
+              {{ h.dataTroca | date:'dd/MM/yyyy' }}
+            </div>
+          </div>
+        </div>
+
+      <div *ngIf="h.id">>
+          <button
+            class="btn btn-warning flex-grow-1 btn-sm"
+            [routerLink]="['/avaliar', h.id]"
+            style="margin: 8px;">
+            Avaliar troca
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+<div class="container py-5">
+
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+    <h2 class="fw-bolder text-primary mb-0">
+      <i class="bi bi-send-fill me-2"></i> Propostas Enviadas
+    </h2>
+
+    <button class="btn btn-outline-primary fw-bold px-4" [routerLink]="['/trocas/recebidas']">
+      <i class="bi bi-inboxes me-2"></i> Ver Propostas Recebidas
+    </button>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 col-lg-4 mb-4" *ngFor="let p of propostas">
+      <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+        <div class="p-2 text-center" [ngStyle]="{
+                'background-color': p.status === 'ACEITA' ? 'rgba(138, 79, 255, 0.2)' : '',
+                'color': p.status === 'ACEITA' ? 'var(--roxo)' : ''
+             }" [ngClass]="{
+                'bg-warning-subtle text-warning-emphasis': p.status === 'PENDENTE',
+                'bg-light text-muted': p.status === 'RECUSADA' || p.status === 'CANCELADA'
+             }" style="font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;">
+          {{ p.status }}
+        </div>
+
+        <div class="card-body p-4">
+
+          <div class="bg-light rounded-4 p-4 mb-3 border position-relative">
+
+            <div class="mb-3 text-center text-md-start">
+              <small class="text-primary fw-bolder text-uppercase ls-1 d-block mb-1" style="font-size: 0.8rem;">
+                Você ofereceu:
+              </small>
+              <span class="fw-bold d-block fs-5" style="color: var(--text-main);">
+                {{ p.produtoOferecido.nome }}
+              </span>
+            </div>
+
+            <div class="d-flex align-items-center my-4">
+              <hr class="flex-grow-1 m-0 opacity-50">
+              <div class="mx-3 px-3 py-1 rounded-pill border shadow-sm text-uppercase" style="font-size: 0.65rem; font-weight: 800; letter-spacing: 1px; 
+                          background-color: var(--bg-card); color: var(--roxo); border-color: var(--roxo) !important;">
+                Pelo Item
+              </div>
+              <hr class="flex-grow-1 m-0 opacity-50">
+            </div>
+
+            <div class="text-center text-md-end">
+              <div class="mb-1">
+                <span class="fw-bold d-block fs-5" style="color: var(--text-main);">
+                  {{ p.produtoDesejado.nome }}
+                </span>
+                
+                <small class="text-muted" style="font-size: 0.75rem;">(Produto que você quer)</small>
+              </div>
+              <small class="text-primary fw-bolder text-uppercase ls-1" style="font-size: 0.8rem;">
+                Proposta para:
+              </small>
+              <a *ngIf="p.produtoDesejado.dono" [routerLink]="['/usuarios', p.produtoDesejado.dono.id]"
+                  class="text-decoration-none fw-bold text-primary" 
+                  style="cursor: pointer;">
+                  {{ p.produtoDesejado.dono.nome }}
+                  <i class="bi bi-box-arrow-up-right ms-1" style="font-size: 0.75rem;"></i>
+              </a>
+              <span *ngIf="!p.produtoDesejado.dono" class="text-muted small">Usuário Desconhecido</span>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center px-1 mt-2">
+            <div class="d-flex align-items-center" style="color: var(--text-main);">
+              <i class="bi bi-calendar3 me-3 text-primary" style="font-size: 1.1rem;"></i>
+
+              <div class="d-flex flex-column flex-md-row align-items-md-center gap-md-2">
+                <span class="fw-semibold" style="font-size: 1.1rem;">
+                  Enviada em:
+                </span>
+                <span class="fw-semibold text-secondary-custom" style="font-size: 1rem; opacity: 0.9;">
+                  {{ p.dataProposta | date:'dd/MM/yyyy' }}
+                </span>
+              </div>
+            </div>
+
+            <span *ngIf="p.status === 'ACEITA'" class="fw-bold" style="color: var(--roxo);">
+              <i class="bi bi-check-all" style="font-size: 1.5rem;"></i>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-footer bg-transparent border-0 p-3 pt-0" *ngIf="p.status === 'PENDENTE'">
+          <button class="btn w-100 fw-bold py-2 rounded-3"
+            style="border: 1px solid #dc3545; color: #dc3545; background-color: transparent;"
+            onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white'"
+            onmouseout="this.style.backgroundColor='transparent'; this.style.color='#dc3545'" (click)="cancelar(p.id)">
+            <i class="bi bi-trash3 me-1"></i> Cancelar Proposta
+          </button>
+        </div>
+
+        <div *ngIf="p.status === 'ACEITA' && !avaliacaoState.isJaAvaliada(p.id)">
+          <button
+            class="btn btn-warning flex-grow-1 btn-sm"
+            [routerLink]="['/avaliar', p.id]"
+            style="margin: 8px;">
+            Avaliar troca
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div *ngIf="propostas.length === 0" class="col-12 text-center py-5">
+      <div class="bg-light d-inline-flex p-4 rounded-circle mb-3">
+        <i class="bi bi-send-x fs-1 text-muted"></i>
+      </div>
+      <h4 class="text-muted fw-bold">Você ainda não enviou nada.</h4>
+      <p class="text-muted">Explore os produtos e comece uma troca!</p>
+      <a routerLink="/produtos" class="btn btn-primary mt-3 fw-bold">Ver Produtos</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+h2 {
+  color: #5D0079;
+}
+
+.card {
+  background-color: #FFFBFC;
+  border: 1px solid #8E48AD30;
+}
+
+.card-title {
+  color: #5D0079;
+  font-weight: 600;
+}
+
+.card p {
+  color: #010400;
+}
+
+.badge {
+  padding: 0.4em 0.6em;
+  font-size: 0.75rem;
+}
+
+.badge-pendente {
+  background-color: #FFFC31;
+  color: #010400;
+}
+
+.badge-cancelada {
+  background-color: #8E48AD;
+  color: #FFFBFC;
+}
+
+.badge-aceita {
+  background-color: #5D0079;
+  color: #FFFBFC;
+}
+
+.btn-outline-danger {
+  color: #010400;
+  border-color: #010400;
+}
+
+.btn-outline-danger:hover {
+  background-color: #010400;
+  color: #FFFBFC;
+}
+
+.text-muted {
+  color: #5f5f5f !important;
+}

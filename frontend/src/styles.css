@@ -1,0 +1,598 @@
+/* ==============================
+   VARIÁVEIS DE CORES E VALORES
+================================ */
+:root {
+    --bg-body: #f5f5f7;
+    --bg-card: #ffffff;
+    --text-main: #121212;
+    --text-muted: #6c757d;
+    --border-color: #e0e0e0;
+    --bg-input: #ffffff;
+
+    --roxo: #6f2dbd;
+    --roxo-escuro: #4b1c82;
+    --amarelo: #ffc107;
+    --amarelo-hover: #ffca2c;
+    --preto: #121212;
+    --branco: #ffffff;
+    --cinza-claro: #f5f5f7;
+    --cinza-borda: #e0e0e0;
+    --gradiente-principal: linear-gradient(135deg, var(--roxo), var(--roxo-escuro));
+    --gradiente-fundo-leve: linear-gradient(135deg, rgba(111, 45, 189, 0.08), rgba(255, 193, 7, 0.12));
+    --transicao-padrao: all 0.25s ease;
+    --borda-raio-padrao: 1rem;
+    --borda-raio-full: 999px;
+    --sombra-padrao: 0 6px 15px rgba(0, 0, 0, 0.25);
+    --sombra-card-hover: 0 18px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* Definições para o MODO ESCURO */
+/* O seletor abaixo detecta quando o atributo do Bootstrap muda */
+[data-bs-theme="dark"] {
+    /* Um cinza bem escuro, mas não preto total */
+    --bg-body: #1a1a1c;
+
+    /* O card precisa ser levemente mais claro que o fundo para dar relevo */
+    --bg-card: #242426;
+
+    /* Texto branco "quebrado" para não brilhar tanto */
+    --text-main: #e1e1e3;
+    --text-muted: #9da0a5;
+
+    --border-color: #38383a;
+    --bg-input: #2d2d30;
+
+    /* ROXO SUAVIZADO PARA MODO ESCURO */
+    /* Um roxo mais lavanda/claro para os elementos principais */
+    --roxo: #8a4fff;
+    --roxo-escuro: #703cdb;
+    --amarelo: #ffc107;
+    --amarelo-hover: #ffca2c;
+
+    /* Suaviza o gradiente roxo para ele não "gritar" no escuro */
+    --gradiente-principal: linear-gradient(135deg, #5a249a, #3a1666);
+}
+
+[data-bs-theme="dark"] .navbar {
+    background: #121212 !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* ==============================
+   BASE, TIPOGRAFIA E TRANSIÇÕES
+================================ */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-size: 16px;
+}
+
+main {
+    min-height: 70vh;
+}
+
+a {
+    text-decoration: none;
+    transition: var(--transicao-padrao);
+}
+
+.badge.bg-secondary {
+    background-color: red !important;
+}
+
+
+.btn,
+.card,
+.form-control,
+.form-select,
+.product-card-hover,
+.btn-favorite {
+    transition: var(--transicao-padrao);
+}
+
+.card {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--bg-input) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-color);
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.transition-fast {
+    transition: all 0.2s ease;
+}
+
+h2 {
+    font-size: 1.6rem;
+}
+
+.login-subtitle {
+    font-size: 1rem;
+}
+
+.form-label {
+    font-size: 0.95rem;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--roxo);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--cinza-claro);
+}
+
+/* ==============================
+   UTILIDADES BOOTSTRAP CUSTOMIZADAS
+================================ */
+/* Cores e Badges */
+.text-primary {
+    color: var(--roxo) !important;
+}
+
+.text-primary-emphasis {
+    color: var(--roxo-escuro) !important;
+}
+
+.bg-primary {
+    background: var(--roxo) !important;
+}
+
+.badge.text-bg-primary,
+.bg-primary-custom {
+    background-color: var(--roxo) !important;
+}
+
+.badge.bg-dark {
+    letter-spacing: 0.3px;
+}
+
+/* Botões Primários Customizados (Geral) */
+.btn-primary,
+.btn-primary-custom {
+    background-color: var(--roxo) !important;
+    border: none !important;
+    color: var(--branco);
+    border-radius: var(--borda-raio-full);
+}
+
+.btn-primary:hover,
+.btn-primary-custom:hover {
+    background-color: var(--roxo-escuro) !important;
+}
+
+/* No seu bloco de utilidades secondary */
+.badge.bg-secondary-custom {
+    background-color: var(--cinza-secondary) !important;
+    /* Isso garante que o texto seja legível */
+    color: var(--branco) !important;
+}
+
+/* Caso queira um visual mais "clean" no modo claro */
+[data-bs-theme="light"] .badge.bg-secondary-custom {
+    background-color: #e9ecef !important;
+    /* Cinza bem clarinho */
+    color: #2d2d30 !important;
+    /* Texto grafite */
+    border: 1px solid #dee2e6;
+}
+
+/* Botão Warning/Anunciar (Geral) */
+.btn-warning,
+.btn-anunciar.btn-warning,
+.btn-anunciar-custom.btn-warning {
+    background-color: var(--amarelo);
+    color: var(--preto);
+    border-radius: var(--borda-raio-full);
+}
+
+.btn-warning:hover,
+.btn-anunciar.btn-warning:hover,
+.btn-anunciar-custom.btn-warning:hover {
+    background-color: var(--amarelo-hover);
+    transform: translateY(-1px);
+}
+
+.btn-anunciar {
+    box-shadow: var(--sombra-padrao);
+    padding: 0.45rem 1.2rem;
+}
+
+/* Botões Outline e Card Footer */
+.btn-outline-primary,
+.card-footer .btn-outline-primary {
+    border-color: var(--roxo);
+    color: var(--roxo);
+    border-radius: var(--borda-raio-full);
+}
+
+.btn-outline-primary:hover,
+.card-footer .btn-outline-primary:hover {
+    background-color: var(--roxo);
+    color: var(--branco);
+}
+
+/* ==============================
+     NAVBAR & FOOTER
+  ================================ */
+.navbar,
+.modal-header {
+    background: var(--gradiente-principal);
+}
+
+footer {
+    background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo));
+}
+
+footer h5,
+footer h4,
+.navbar-brand .brand-text {
+    color: var(--branco);
+}
+
+.navbar-brand .brand-text {
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand i {
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.navbar-nav .nav-link {
+    color: var(--branco);
+    font-weight: 500;
+    position: relative;
+    padding: 0.4rem 0.6rem;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--amarelo);
+}
+
+.navbar-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    width: 100%;
+    height: 3px;
+    background-color: var(--amarelo);
+    border-radius: 3px;
+}
+
+/* Dropdown */
+.dropdown-item {
+    font-weight: 500;
+}
+
+.dropdown-item:hover {
+    background-color: var(--cinza-claro);
+}
+
+.dropdown-item.text-danger:hover {
+    background-color: #ffe5e5;
+}
+
+/* Footer Links e Botões */
+.footer-link {
+    color: var(--branco);
+    opacity: 0.85;
+}
+
+.footer-link:hover {
+    color: var(--amarelo);
+    opacity: 1;
+}
+
+.footer-user-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--branco);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--borda-raio-full);
+}
+
+.footer-user-btn:hover {
+    background-color: var(--amarelo);
+    color: var(--preto);
+    border-color: var(--amarelo);
+}
+
+/* ==============================
+     MODAIS
+  ================================ */
+.modal-content {
+    border-radius: var(--borda-raio-padrao);
+    overflow: hidden;
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+.modal-body h6,
+.modal-body a {
+    color: var(--roxo);
+    font-weight: 500;
+}
+
+.modal-body a:hover {
+    color: var(--roxo-escuro);
+}
+
+.modal-body .btn,
+.card-actions .btn {
+    border-radius: var(--borda-raio-full);
+}
+
+.modal-body .btn {
+    border: 1px solid var(--roxo);
+    color: var(--roxo);
+}
+
+.modal-body .btn:hover {
+    background-color: var(--roxo);
+    color: var(--branco);
+}
+
+.modal-body img {
+    box-shadow: var(--sombra-padrao);
+}
+
+/* ==============================
+     LAYOUTS / CARDS
+  ================================ */
+/* Fundo Leve (Hero, Alertas, Sem Produtos) */
+.row.bg-light.rounded-3,
+.col-12.bg-light,
+.alert-info {
+    background: var(--gradiente-fundo-leve) !important;
+    border: none;
+}
+
+.row.bg-light h1,
+.alert-info h4 {
+    color: var(--roxo);
+}
+
+.row.border-top {
+    border-color: var(--cinza-borda) !important;
+}
+
+.row.border-top i {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.row.border-top h4 {
+    margin-top: 0.5rem;
+}
+
+/* Formulários */
+form.card {
+    border-radius: var(--borda-raio-padrao);
+    border: none;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid var(--cinza-borda);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--roxo);
+    box-shadow: 0 0 0 0.15rem rgba(111, 45, 189, 0.25);
+}
+
+/* Cards de Produto */
+.product-card,
+.card-img-top {
+    border-radius: var(--borda-raio-padrao);
+}
+
+.product-card {
+    border: none;
+}
+
+.product-card .card-img-top {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: #fafafa;
+}
+
+.product-card:hover,
+.product-card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.product-card-hover:hover {
+    box-shadow: var(--sombra-card-hover);
+    transform: translateY(-5px);
+}
+
+.product-description {
+    line-height: 1.4;
+}
+
+.card-footer {
+    border-top: none;
+}
+
+.card-footer .btn-success {
+    background-color: #198754;
+    border-radius: var(--borda-raio-full);
+}
+
+.card-footer .btn-success:hover {
+    background-color: #157347;
+}
+
+/* Botão Favorito */
+.btn-favorite {
+    background-color: var(--branco);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    color: var(--roxo);
+}
+
+.btn-favorite:hover {
+    transform: scale(1.1);
+    color: #dc3545;
+}
+
+.btn-favorite .bi-heart-fill {
+    color: #dc3545;
+}
+
+/* ==============================
+     MEUS ANÚNCIOS / HEADER
+  ================================ */
+/* Header Produtos */
+header h2 {
+    position: relative;
+}
+
+header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    width: 60px;
+    height: 4px;
+    background-color: var(--amarelo);
+    border-radius: 3px;
+}
+
+/* Meus Anúncios */
+.container h2.fw-bolder {
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-lg-sm {
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--borda-raio-full);
+    font-weight: 600;
+}
+
+.border-start.border-4 {
+    border-left-width: 5px !important;
+}
+
+.card-actions .bg-light {
+    background: linear-gradient(135deg, rgba(25, 135, 84, 0.1), rgba(25, 135, 84, 0.05)) !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: #2d2d2d !important;
+    /* Cinza escuro em vez de branco */
+}
+
+[data-bs-theme="dark"] img {
+    filter: brightness(0.8) contrast(1.1);
+    /* Suaviza fotos muito brancas */
+}
+
+[data-bs-theme="dark"] .border {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Garante que o texto-primary seja legível no escuro */
+[data-bs-theme="dark"] .text-primary {
+    color: #a885ff !important;
+    /* Um roxo levemente mais claro para contraste */
+}
+
+[data-bs-theme="dark"] .bg-white.rounded-circle {
+    background-color: var(--roxo-escuro) !important;
+    border-color: var(--roxo) !important;
+}
+
+[data-bs-theme="dark"] .bg-white.rounded-circle i {
+    color: white !important;
+}
+
+[data-bs-theme="dark"] .bg-primary-subtle {
+    background-color: rgba(138, 79, 255, 0.15) !important;
+    color: #a885ff !important;
+}
+
+[data-bs-theme="dark"] .bg-warning-subtle {
+    background-color: rgba(255, 193, 7, 0.1) !important;
+    color: #ffc107 !important;
+}
+
+/* Garante que o outline-danger seja visível no escuro */
+[data-bs-theme="dark"] .btn-outline-danger {
+    color: #ff6b6b !important;
+    /* Um vermelho um pouco mais vibrante para o escuro */
+    border-color: #ff6b6b !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-danger:hover {
+    background-color: #ff6b6b !important;
+    color: #fff !important;
+}
+
+/* Força o botão primário a não ficar preto se houver conflito */
+.btn-primary {
+    color: var(--branco) !important;
+}
+
+/* ==============================
+   SNACKBAR (POPUP MENSAGENS)
+================================ */
+
+/* Fundo da SnackBar (Angular Material Moderno - MDC) */
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+    background-color: var(--roxo-escuro) !important; /* Cor de fundo Roxo */
+    border-radius: 8px !important;            /* Cantos arredondados */
+    box-shadow: var(--sombra-padrao) !important;
+}
+
+/* Cor do Texto da Mensagem */
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+    color: var(--branco) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* Cor do Botão de Ação (ex: "OK", "FECHAR") */
+.mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action {
+    color: var(--amarelo) !important; /* Amarelo para destaque */
+    font-weight: 800;
+}
+
+/* --- Fallback para versões antigas do Angular Material (caso esteja usando Legacy) --- */
+.mat-snack-bar-container {
+    background-color: var(--roxo) !important;
+    color: var(--branco) !important;
+}
+
+.mat-simple-snackbar-action {
+    color: var(--amarelo) !important;
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliação de Troca</title>
+
+  <style>
+    .rating-star-container {
+      display: flex;
+      justify-content: center;
+      flex-direction: row-reverse;
+      /* essencial para hover pintar à esquerda */
+      line-height: 1;
+      user-select: none;
+    }
+
+    .rating-star {
+      font-size: 3rem;
+      cursor: pointer;
+      color: #ccc;
+      margin: 0 0.25rem;
+      transition: color 0.2s, transform 0.1s;
+    }
+
+    /* Estrelas selecionadas (clique) */
+    .active-star {
+      color: #ffc107 !important;
+    }
+
+    /* Hover pinta estrela e todas as anteriores */
+    .rating-star-container:hover .rating-star:hover,
+    .rating-star-container:hover .rating-star:hover~.rating-star {
+      color: #ffc107;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container py-5">
+    <div class="card shadow-lg p-4 mx-auto border-0 rounded-4 bg-white" style="max-width: 400px;">
+
+      <h5 class="text-center fw-bold mb-4">
+        Avalie a troca do produto <span class="text-primary">{{ produto }}</span>
+        com <span class="text-primary">{{ usuario }}</span>
+      </h5>
+
+      <!-- Estrelas -->
+      <div class="rating-star-container mb-4">
+        <span *ngFor="let n of [5,4,3,2,1]"
+          (click)="selecionarEstrela(n)"
+          class="rating-star"
+          [ngClass]="{'active-star': n <= estrelasSelecionadas}" title="Avaliar com {{ n }} estrelas">
+            ★
+        </span>
+      </div>
+
+      <!-- Comentário -->
+      <div class="mb-4">
+        <textarea class="form-control rounded-3" [(ngModel)]="comentario"
+          placeholder="Escreva um comentário (opcional)..." rows="4"></textarea>
+      </div>
+
+      <!-- Botão -->
+      <button class="btn btn-primary w-100 py-2 fw-bold" (click)="enviarAvaliacao()" [disabled]="!estrelasSelecionadas">
+        Enviar Avaliação
+      </button>
+
+    </div>
+  </div>
+
+</body>
+
+</html>

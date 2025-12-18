@@ -1,0 +1,64 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-danger">Lixeira <i class="bi bi-trash"></i></h2>
+    <a routerLink="/meus-produtos" class="btn btn-outline-secondary">
+      Voltar para Meus Produtos
+    </a>
+  </div>
+
+  <div class="alert alert-warning">
+    Estes itens estão ocultos da loja. Restaure-os para que voltem a aparecer.
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let p of produtosPaginados">
+      <div class="card h-100 border-danger opacity-75">
+
+        <div class="card-img-top bg-light d-flex align-items-center justify-content-center overflow-hidden" style="height: 200px;">
+           <img *ngIf="p.foto" [src]="'http://localhost:8080/' + p.foto" class="w-100 h-100 object-fit-cover" style="filter: grayscale(100%);">
+           <span *ngIf="!p.foto">Sem Foto</span>
+        </div>
+
+        <div class="card-body">
+          <h5 class="card-title">{{ p.nome }}</h5>
+          <p class="card-text text-muted">Item excluído</p>
+        </div>
+
+        <div class="card-footer bg-white">
+            <button (click)="restaurarProduto(p.id)" class="btn btn-success w-100">
+              <i class="bi bi-arrow-counterclockwise"></i> Restaurar
+            </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="produtos.length === 0" class="col-12 text-center mt-5">
+       <p class="text-muted">Sua lixeira está vazia.</p>
+    </div>
+
+    <div
+      *ngIf="totalPaginas > 1"
+      class="d-flex justify-content-center align-items-center gap-3 mt-4"
+    >
+      <button
+        class="btn btn-outline-primary"
+        (click)="paginaAnterior()"
+        [disabled]="paginaAtual === 1"
+      >
+        ← Anterior
+      </button>
+
+      <span class="fw-bold">
+        Página {{ paginaAtual }} de {{ totalPaginas }}
+      </span>
+
+      <button
+        class="btn btn-outline-primary"
+        (click)="proximaPagina()"
+        [disabled]="paginaAtual === totalPaginas"
+      >
+        Próxima →
+      </button>
+    </div>
+  </div>
+</div>

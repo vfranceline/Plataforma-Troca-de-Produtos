@@ -1,0 +1,122 @@
+<div class="container mt-5 mb-5">
+
+  <div *ngIf="!produto && !erro" class="text-center p-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Carregando detalhes do produto...</p>
+  </div>
+
+  <div *ngIf="erro" class="alert alert-danger text-center m-5 shadow-sm" role="alert">
+    <h4 class="alert-heading">Ocorreu um problema!</h4>
+    <p>{{ erro }}</p>
+    <hr>
+    <div class="d-flex justify-content-center gap-2">
+        <a routerLink="/produtos" class="btn btn-outline-danger">Voltar para Lista</a>
+        <a routerLink="/login" class="btn btn-danger" *ngIf="erro.includes('login') || erro.includes('Acesso')">
+          Ir para Login
+        </a>
+    </div>
+  </div>
+
+  <div class="card shadow" *ngIf="produto">
+    <div class="row g-0">
+
+      <div class="col-md-6 bg-light d-flex align-items-center justify-content-center" style="min-height: 400px;">
+        <img
+          *ngIf="produto.foto"
+          [src]="'http://localhost:8080/' + produto.foto"
+          class="img-fluid object-fit-contain"
+          style="max-height: 500px; width: 100%;"
+          alt="{{ produto.nome }}"
+        >
+        <div *ngIf="!produto.foto" class="p-5 text-muted text-center">
+           <h3>Sem Foto</h3>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-body p-4 d-flex flex-column h-100">
+
+          <div class="mb-3">
+            <span class="badge bg-primary me-2">{{ produto.categoria }}</span>
+            <span class="badge bg-warning">{{ produto.condicao }}</span>
+            <span
+              class="badge ms-1"
+              [ngClass]="{
+                'bg-secondary': produto.status === 'DISPONIVEL',
+                'bg-danger': produto.status === 'EM_NEGOCIACAO',
+                'bg-trocado': produto.status === 'TROCADO',
+              }"
+
+            >
+              {{ produto.status }}
+            </span>
+          </div>
+
+          <h2 class="card-title fw-bold mb-3">{{ produto.nome }}</h2>
+
+          <div class="p-3 bg-light rounded mb-4 flex-grow-1">
+             <h5 class="fw-bold mb-2">Descrição:</h5>
+             <p class="card-text" style="white-space: pre-wrap;">{{ produto.descricao }}</p>
+          </div>
+
+          <div class="mb-4">
+            <small class="text-muted">Anunciado por:</small>
+            <div *ngIf="produto.dono; else semDono">
+              
+              <a [routerLink]="['/usuarios', produto.dono.id]" class="text-decoration-none text-primary">
+                  <h6 class="fw-bold mb-0 hover-underline">
+                      {{ produto.dono.nome }} 
+                      <i class="bi bi-box-arrow-up-right small text-primary ms-1" style="font-size: 0.8rem;"></i>
+                  </h6>
+              </a>
+
+              <div class="mt-1">
+                <div *ngIf="(produto.dono?.avaliacaoMedia ?? 0) > 0; else semAvaliacao">
+                  <span class="text-warning me-1">★</span>
+                  <span class="fw-bold">{{ produto.dono.avaliacaoMedia | number:'1.1-1' }}</span>
+                  <small class="text-muted"> / 5.0</small>
+                </div>
+
+                <ng-template #semAvaliacao>
+                  <small class="text-muted flex-row d-flex align-items-center">
+                    <i class="bi bi-star me-1"></i>Sem avaliações
+                  </small>
+                </ng-template>
+              </div>
+
+              <small class="text-muted">{{ produto.dono.email }}</small>
+            </div>
+
+            <ng-template #semDono>
+              <h6 class="fw-bold text-muted">Vendedor Desconhecido</h6>
+            </ng-template>
+          </div>
+
+          <div class="d-grid gap-2">
+
+             <div class="d-flex gap-2" *ngIf="isDono()">
+                <a [routerLink]="['/produtos/editar', produto.id]" class="btn btn-warning flex-grow-1">
+                  Editar
+                </a>
+                <button (click)="excluirProduto()" class="btn btn-danger flex-grow-1">
+                  Excluir
+                </button>
+             </div>
+
+             <div *ngIf="!isDono()">
+                <a [routerLink]="['/trocas/criar', produto.id]" class="btn btn-outline-primary mt-2" >
+                  Enviar Proposta
+                </a>
+              </div>
+
+
+             <a routerLink="/produtos" class="btn btn-outline-secondary mt-2">
+               ← Voltar para a lista
+             </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

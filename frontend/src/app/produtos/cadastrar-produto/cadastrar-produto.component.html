@@ -1,0 +1,194 @@
+<div class="container py-5">
+
+  <div class="card shadow-lg border-0 rounded-4 mx-auto overflow-hidden"
+       style="max-width: 720px;">
+
+    <!-- HEADER -->
+    <div class="bg-light px-4 px-md-5 py-4 border-bottom text-center">
+      <h2 class="fw-bolder text-primary mb-1">
+        <i class="bi bi-megaphone-fill me-2"></i>
+        Anunciar Produto
+      </h2>
+      <p class="text-muted mb-0">
+        Quanto mais completo, maiores as chances de uma troca perfeita ✨
+      </p>
+    </div>
+
+    <!-- FORM -->
+    <form [formGroup]="produtoForm" (ngSubmit)="onSubmit()" class="p-4 p-md-5">
+
+      <div class="accordion accordion-flush" id="accordionAnuncio">
+
+        <!-- STEP 1 -->
+        <div class="accordion-item mb-4 border rounded-4 shadow-sm">
+          <h2 class="accordion-header">
+            <button class="accordion-button fw-bold rounded-top-4"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#step1"
+                    aria-expanded="true">
+              <span class="badge bg-warning text-dark me-3">1</span>
+              Detalhes do Produto
+            </button>
+          </h2>
+
+          <div id="step1" class="accordion-collapse collapse show">
+            <div class="accordion-body pt-4">
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold">
+                  Nome do Produto <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  formControlName="nome"
+                  placeholder="Ex: iPhone 11, Bicicleta Caloi, Violão Yamaha"
+                  [ngClass]="{'is-invalid': produtoForm.get('nome')?.invalid && produtoForm.get('nome')?.touched}">
+                <div class="invalid-feedback">
+                  Informe um nome claro e objetivo.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">
+                  Descrição <span class="text-danger">*</span>
+                </label>
+                <textarea
+                  rows="5"
+                  class="form-control"
+                  formControlName="descricao"
+                  placeholder="Estado de conservação, tempo de uso, detalhes importantes..."
+                  [ngClass]="{'is-invalid': produtoForm.get('descricao')?.invalid && produtoForm.get('descricao')?.touched}">
+                </textarea>
+                <div class="invalid-feedback">
+                  A descrição ajuda muito na decisão da troca.
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="accordion-item mb-4 border rounded-4 shadow-sm">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#step2">
+              <span class="badge bg-primary me-3">2</span>
+              Categoria e Condição
+            </button>
+          </h2>
+
+          <div id="step2" class="accordion-collapse collapse">
+            <div class="accordion-body pt-4">
+
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">
+                    Categoria <span class="text-danger">*</span>
+                  </label>
+                  <select class="form-select"
+                          formControlName="categoria"
+                          [ngClass]="{'is-invalid': produtoForm.get('categoria')?.invalid && produtoForm.get('categoria')?.touched}">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="ELETRODOMESTICOS">Eletrodomésticos</option>
+                    <option value="ELETRONICOS">Eletrônicos</option>
+                    <option value="MODA">Moda</option>
+                    <option value="MOVEIS">Móveis</option>
+                    <option value="ACESSORIOS">Acessórios</option>
+                    <option value="INFANTIL">Infantil</option>
+                    <option value="LIVROS">Livros</option>
+                    <option value="JOGOS">Jogos</option>
+                    <option value="ESPORTE_E_LAZER">Esporte e Lazer</option>
+                    <option value="AUTOMOTIVO">Automotivo</option>
+                    <option value="PETS">Pets</option>
+                    <option value="ARTESANATO">Artesanato</option>
+                    <option value="MATERIAL_ESCOLAR">Material Escolar</option>
+                    <option value="ESCRITORIO">Escritório</option>
+                    <option value="FERRAMENTAS">Ferramentas</option>
+                    <option value="BELEZA_E_SAUDE">Beleza e Saúde</option>
+                    <option value="COLECIONAVEIS">Colecionáveis</option>
+                    <option value="INSTRUMENTOS_MUSICAIS">Instrumentos musicais</option>
+                    <option value="ALIMENTOS_E_BEBIDAS">Alimentos e Bebidas</option>
+                    <option value="OUTROS">Outros</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">
+                    Condição <span class="text-danger">*</span>
+                  </label>
+                  <select class="form-select"
+                          formControlName="condicao"
+                          [ngClass]="{'is-invalid': produtoForm.get('condicao')?.invalid && produtoForm.get('condicao')?.touched}">
+                    <option value="" disabled selected>Escolha...</option>
+                    <option value="NOVO">Novo</option>
+                    <option value="SEMINOVO">Seminovo</option>
+                    <option value="USADO">Usado</option>
+                  </select>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="accordion-item mb-4 border rounded-4 shadow-sm">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#step3">
+              <span class="badge bg-secondary me-3">3</span>
+              Fotos do Produto
+            </button>
+          </h2>
+
+          <div id="step3" class="accordion-collapse collapse">
+            <div class="accordion-body pt-4">
+
+              <div class="border border-dashed rounded-4 p-4 text-center bg-light">
+                <i class="bi bi-camera-fill fs-1 text-muted mb-3 d-block"></i>
+
+                <label class="form-label fw-semibold">
+                  Foto do Produto
+                </label>
+
+                <input type="file"
+                       class="form-control"
+                       accept="image/*"
+                       (change)="onFileSelected($event)">
+
+                <small class="text-muted d-block mt-2">
+                  Use uma foto clara e bem iluminada (até 2MB).
+                </small>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="d-grid gap-3 mt-4">
+        <button type="submit"
+                class="btn btn-primary btn-lg fw-bold shadow-sm"
+                [disabled]="produtoForm.invalid">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          Publicar Anúncio
+        </button>
+
+        <a routerLink="/produtos"
+           class="btn btn-outline-secondary fw-semibold">
+          Cancelar
+        </a>
+      </div>
+
+    </form>
+  </div>
+</div>
