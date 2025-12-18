@@ -67,39 +67,7 @@
           </div>
         </div>
 
-      </div>
-
-      <div class="flex-grow-1">
-        
-        <ng-container *ngIf="usuarioLogadoId === h.usuarioProponente.id; else souReceptor">
-          <p class="mb-0 fs-5">
-            Você trocou seu <strong>{{ h.produtoOfertado.id }}</strong>
-            <br>
-            pelo <strong>{{ h.produtoRecebido.nome }}</strong> de 
-            
-            <a [routerLink]="['/usuarios', h.usuarioReceptor.id]" class="text-decoration-none fw-bold" style="color: #5D0079;">
-              {{ h.usuarioReceptor.nome }}
-            </a>
-          </p>
-        </ng-container>
-
-        <ng-template #souReceptor>
-          <p class="mb-0 fs-5">
-            Você trocou seu <strong>{{ h.produtoRecebido.nome }}</strong>
-            <br>
-            pelo <strong>{{ h.produtoOfertado.nome }}</strong> de 
-            
-            <a [routerLink]="['/usuarios', h.usuarioProponente.id]" class="text-decoration-none fw-bold" style="color: #5D0079;">
-              {{ h.usuarioProponente.nome }}
-            </a>
-          </p>
-        </ng-template>
-
-        <small class="text-muted">
-          Troca realizada em {{ h.dataTroca | date:'dd/MM/yyyy' }}
-        </small>
-
-        <div *ngIf="h.produtoRecebido.id">>
+      <div *ngIf="h.produtoRecebido.id">>
           <button
             class="btn btn-warning flex-grow-1 btn-sm"
             [routerLink]="['/avaliar', h.produtoRecebido.id]"
@@ -107,6 +75,7 @@
             Avaliar troca
           </button>
         </div>
+
       </div>
 
     </div>

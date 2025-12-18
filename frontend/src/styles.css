@@ -569,7 +569,7 @@ header h2::after {
 
 /* Fundo da SnackBar (Angular Material Moderno - MDC) */
 .mat-mdc-snack-bar-container .mdc-snackbar__surface {
-    background-color: var(--roxo) !important; /* Cor de fundo Roxo */
+    background-color: var(--roxo-escuro) !important; /* Cor de fundo Roxo */
     border-radius: 8px !important;            /* Cantos arredondados */
     box-shadow: var(--sombra-padrao) !important;
 }
