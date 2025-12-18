@@ -94,4 +94,12 @@ export class CriarPropostaComponent implements OnInit {
       }
     });
   }
+
+  scrollParaTopo() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
 }
