@@ -36,9 +36,11 @@ public class Proposta {
     private StatusProposta status; //status da proposta: aceita, recusada, etc... 
 
     @JsonFormat(pattern = "yyyy-MM-dd")
-private LocalDate dataProposta = LocalDate.now();
+    private LocalDate dataProposta = LocalDate.now();
 
-    // Getters e Setters
+
+    // getters e setters
+   
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
