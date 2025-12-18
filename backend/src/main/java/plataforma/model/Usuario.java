@@ -42,6 +42,9 @@ public class Usuario {
     @Column(nullable = false)
     private Boolean ativo = true;
 
+    @Column(name = "foto")
+    private String foto;
+
     @ManyToMany
     @JoinTable(
         name = "tb_favoritos",
@@ -58,6 +61,9 @@ public class Usuario {
     public Boolean getAtivo() {
         return ativo;
     }
+
+    public String getFoto() { return foto; }
+    public void setFoto(String foto) { this.foto = foto; }
 
     public Set<Produto> getFavoritos() { return favoritos; }
     public void setFavoritos(Set<Produto> favoritos) { this.favoritos = favoritos; }
