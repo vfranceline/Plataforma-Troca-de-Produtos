@@ -9,7 +9,7 @@ public enum Categoria {
     INFANTIL,
     LIVROS,
     JOGOS,
-    ESPORTE_E_LAZER,
+    ESPORTE_E_LAZER,  
     AUTOMOTIVO,
     PETS,
     ARTESANATO,

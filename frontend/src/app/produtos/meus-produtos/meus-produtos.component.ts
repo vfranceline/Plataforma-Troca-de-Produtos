@@ -14,6 +14,7 @@ import { Produto } from '../produto.model';
 export class MeusProdutosComponent implements OnInit {
   private service = inject(ProdutoService);
   private authService = inject(AuthService);
+
   produtos: Produto[] = [];
   produtosPaginados: Produto[] = [];
 
@@ -21,10 +22,12 @@ export class MeusProdutosComponent implements OnInit {
   itensPorPagina: number = 6;
   totalPaginas: number = 0;
 
+  // Filtra apenas o que não foi trocado para a área principal
   get produtosDisponiveis() {
     return this.produtos.filter(p => p.status !== 'TROCADO');
   }
 
+  // Filtra o que já foi trocado para a área inferior
   get produtosTrocados() {
     return this.produtos.filter(p => p.status === 'TROCADO');
   }
@@ -40,8 +43,7 @@ export class MeusProdutosComponent implements OnInit {
   carregarProdutos(donoId: number) {
     this.service.listar(undefined, undefined, donoId).subscribe({
       next: (dados) => {
-        this.produtos = dados
-
+        this.produtos = dados;
         this.paginaAtual = 1;
         this.atualizarPagina();
       },
@@ -49,12 +51,13 @@ export class MeusProdutosComponent implements OnInit {
     });
   }
 
-    atualizarPagina() {
+  atualizarPagina() {
+    const ativos = this.produtosDisponiveis;
     const inicio = (this.paginaAtual - 1) * this.itensPorPagina;
     const fim = inicio + this.itensPorPagina;
 
-    this.produtosPaginados = this.produtos.slice(inicio, fim);
-    this.totalPaginas = Math.ceil(this.produtos.length / this.itensPorPagina);
+    this.produtosPaginados = ativos.slice(inicio, fim);
+    this.totalPaginas = Math.ceil(ativos.length / this.itensPorPagina);
   }
 
   proximaPagina() {
@@ -76,8 +79,7 @@ export class MeusProdutosComponent implements OnInit {
       this.service.excluir(id).subscribe({
         next: () => {
             alert('Produto excluído com sucesso!');
-            // Recarrega a página para atualizar a lista
-            window.location.reload();
+            this.ngOnInit(); // Recarrega os dados sem dar reload na página inteira
         },
         error: (err) => {
             console.error(err);
@@ -91,3 +93,4 @@ export class MeusProdutosComponent implements OnInit {
     }
   }
 }
+
