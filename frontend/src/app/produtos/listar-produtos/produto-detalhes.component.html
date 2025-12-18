@@ -38,8 +38,18 @@
 
           <div class="mb-3">
             <span class="badge bg-primary me-2">{{ produto.categoria }}</span>
-            <span class="badge bg-secondary">{{ produto.condicao }}</span>
-            <span class="badge bg-info text-dark ms-1">{{ produto.status }}</span>
+            <span class="badge bg-warning">{{ produto.condicao }}</span>
+            <span
+              class="badge ms-1"
+              [ngClass]="{
+                'bg-secondary': produto.status === 'DISPONIVEL',
+                'bg-danger': produto.status === 'EM_NEGOCIACAO',
+                'bg-trocado': produto.status === 'TROCADO',
+              }"
+
+            >
+              {{ produto.status }}
+            </span>
           </div>
 
           <h2 class="card-title fw-bold mb-3">{{ produto.nome }}</h2>
@@ -50,19 +60,30 @@
           </div>
 
           <div class="mb-4">
-             <small class="text-muted">Anunciado por:</small>
-             <div *ngIf="produto.dono; else semDono">
-               <a [routerLink]="['/usuarios', produto.dono.id]" class="text-decoration-none text-dark">
-                   <h6 class="fw-bold hover-underline">
-                       {{ produto.dono.nome }} 
-                       <i class="bi bi-box-arrow-up-right small text-primary ms-1" style="font-size: 0.8rem;"></i>
-                   </h6>
-               </a>
-               <small class="text-muted">{{ produto.dono.email }}</small>
-             </div>
-             <ng-template #semDono>
-               <h6 class="fw-bold text-muted">Vendedor Desconhecido</h6>
-             </ng-template>
+            <small class="text-muted">Anunciado por:</small>
+            <div *ngIf="produto.dono; else semDono">
+              <h6 class="fw-bold mb-0">{{ produto.dono.nome }}</h6>
+
+              <div class="mt-1">
+                <div *ngIf="(produto.dono?.avaliacaoMedia ?? 0) > 0; else semAvaliacao">
+                  <span class="text-warning me-1">★</span>
+                  <span class="fw-bold">{{ produto.dono.avaliacaoMedia | number:'1.1-1' }}</span>
+                  <small class="text-muted"> / 5.0</small>
+                </div>
+
+                <ng-template #semAvaliacao>
+                  <small class="text-muted flex-row d-flex align-items-center">
+                    <i class="bi bi-star me-1"></i>Sem avaliações
+                  </small>
+                </ng-template>
+              </div>
+
+              <small class="text-muted">{{ produto.dono.email }}</small>
+            </div>
+
+            <ng-template #semDono>
+              <h6 class="fw-bold text-muted">Vendedor Desconhecido</h6>
+            </ng-template>
           </div>
 
           <div class="d-grid gap-2">
