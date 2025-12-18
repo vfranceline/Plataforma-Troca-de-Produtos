@@ -8,8 +8,15 @@
         <div class="card shadow-sm mb-4">
             <div class="card-body text-center p-5">
                 <div class="mb-3">
-                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" 
-                         style="width: 80px; height: 80px; font-size: 2rem;">
+                    <img *ngIf="usuario.foto" 
+                         [src]="'http://localhost:8080/' + usuario.foto" 
+                         class="rounded-circle object-fit-cover border border-3 border-white shadow"
+                         style="width: 120px; height: 120px;"
+                         alt="Foto de {{ usuario.nome }}">
+
+                    <div *ngIf="!usuario.foto" 
+                         class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center border border-3 border-white shadow" 
+                         style="width: 120px; height: 120px; font-size: 3rem;">
                         {{ usuario.nome.charAt(0).toUpperCase() }}
                     </div>
                 </div>

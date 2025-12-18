@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SininhoComponent } from './notificacoes/sininho/sininho.component';
+import { AuthService } from './auth/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -14,6 +15,9 @@ export class AppComponent {
   title = 'frontend';
   theme: string = 'light';
   private router = inject(Router);
+  private authService = inject(AuthService); 
+  
+  fotoPerfil: string | null = null;
 
   ngOnInit() {
     // Ao carregar o app, recupera o tema salvo ou usa 'light'
@@ -24,6 +28,17 @@ export class AppComponent {
   toggleTheme() {
     const novoTema = this.theme === 'light' ? 'dark' : 'light';
     this.aplicarTema(novoTema);
+  }
+
+  carregarDadosUsuario() {
+    this.authService.getPerfil().subscribe({
+      next: (usuario) => {
+        this.fotoPerfil = usuario.foto || null;
+      },
+      error: () => {
+        this.fotoPerfil = null;
+      }
+    });
   }
 
   private aplicarTema(tema: string) {
