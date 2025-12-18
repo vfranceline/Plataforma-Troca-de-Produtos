@@ -13,9 +13,9 @@
         <a routerLink="/produtos/cadastrar" class="btn btn-warning btn-lg px-4 me-sm-3 fw-bold shadow-sm">
           <i class="bi bi-plus-circle-fill me-2"></i> Anunciar Agora!
         </a>
-        <a routerLink="/produtos" class="btn btn-outline-primary btn-lg px-4 shadow-sm">
-          <i class="bi bi-search me-2"></i> Explorar Produtos
-        </a>
+        <a class="btn btn-outline-primary btn-lg px-4 shadow-sm" (click)="scrollParaProdutos()">
+            <i class="bi bi-search me-2"></i> Explorar Produtos
+          </a>
       </div>
     </div>
     <div class="col-lg-4 order-lg-2 order-1 text-center">
@@ -24,9 +24,8 @@
     </div>
   </div>
 
-
-  <header class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
-    <h2 class="h3 fw-bold text-primary"> Produtos em Destaque</h2>
+  <header id="produtosSection" class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+    <h2 class="h3 fw-bold text-primary">Produtos em Destaque</h2>
   </header>
 
   <form class="card p-3 mb-4 bg-light shadow-sm">

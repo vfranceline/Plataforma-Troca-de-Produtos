@@ -68,38 +68,38 @@ export class ListarProdutosComponent implements OnInit {
   }
 
  carregarProdutos() {
-  this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
-    next: (dados: Produto[]) => {
+    this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
+      next: (dados: Produto[]) => {
 
-      // Filtros de negócio + filtros simultâneos de nome e categoria
-      this.produtos = dados.filter((p: Produto) => {
+        // Filtros de negócio + filtros simultâneos de nome e categoria
+        this.produtos = dados.filter((p: Produto) => {
 
-        // remove produtos já trocados
-        if (p.status === 'TROCADO') return false;
+          // remove produtos já trocados
+          if (p.status === 'TROCADO') return false;
 
-        // se estiver logado, remove os próprios produtos
-        if (this.estaLogado && this.meuId && p.dono?.id === this.meuId) return false;
+          // se estiver logado, remove os próprios produtos
+          if (this.estaLogado && this.meuId && p.dono?.id === this.meuId) return false;
 
-        // filtro pelo nome (ignora maiúsculas/minúsculas)
-        if (this.filtroNome && !p.nome.toLowerCase().includes(this.filtroNome.toLowerCase())) {
-          return false;
-        }
+          // filtro pelo nome (ignora maiúsculas/minúsculas)
+          if (this.filtroNome && !p.nome.toLowerCase().includes(this.filtroNome.toLowerCase())) {
+            return false;
+          }
 
-        // filtro pela categoria (assumindo que p.categoria seja uma string)
-        if (this.filtroCategoria && p.categoria !== this.filtroCategoria) {
-          return false;
-        }
+          // filtro pela categoria (assumindo que p.categoria seja uma string)
+          if (this.filtroCategoria && p.categoria !== this.filtroCategoria) {
+            return false;
+          }
 
-        return true;
-      });
+          return true;
+        });
 
-      // Reset da paginação
-      this.paginaAtual = 1;
-      this.atualizarPagina();
-    },
-    error: err => console.error(err)
-  });
-}
+        // Reset da paginação
+        this.paginaAtual = 1;
+        this.atualizarPagina();
+      },
+      error: err => console.error(err)
+    });
+  }
 
   aplicarFiltros() {
     this.carregarProdutos();
@@ -156,4 +156,15 @@ export class ListarProdutosComponent implements OnInit {
   favorito(id: number): boolean {
     return this.idsFavoritos.has(id);
   }
+
+  scrollParaProdutos() {
+    const el = document.getElementById('produtosSection');
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+
+
+
 }

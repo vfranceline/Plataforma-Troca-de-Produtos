@@ -15,48 +15,52 @@ import plataforma.repository.HistoricoTrocaRepository;
 import plataforma.repository.ProdutoRepository;
 import plataforma.repository.PropostaRepository;
 
-@Service
+@Service 
 public class PropostaService {
 
-    @Autowired
+    @Autowired // injeção de dependência do repositório de propostas
     private PropostaRepository propostaRepository;
 
-    @Autowired
+    @Autowired // injeção do serviço de notificações para enviar alertas aos usuários
     private NotificacaoService notificacaoService;
 
-    @Autowired
+    @Autowired // injeção do repositório de produtos para buscar e atualizar itens
     private ProdutoRepository produtoRepository;
 
-    @Autowired
+    @Autowired // injeção do repositório para salvar o histórico de trocas realizadas
     private HistoricoTrocaRepository historicoTrocaRepository;
 
-    @Transactional
-    public Proposta criar(PropostaDTO dto, Usuario remetente) {
+    @Transactional 
+     public Proposta criar(PropostaDTO dto, Usuario remetente) {
 
+        // busca o produto que o usuário quer receber
         Produto desejado = produtoRepository.findById(dto.getProdutoDesejadoId())
                 .orElseThrow(() -> new RuntimeException("Produto desejado não encontrado"));
 
+        // busca o produto que o usuário está oferecendo em troca
         Produto oferecido = produtoRepository.findById(dto.getProdutoOferecidoId())
                 .orElseThrow(() -> new RuntimeException("Produto oferecido não encontrado"));
 
-        // BLOQUEAR produtos já trocados
+        // bloqueia a criação se algum dos produtos já tiver sido trocado anteriormente
         if (desejado.getStatus() == StatusProduto.TROCADO ||
                 oferecido.getStatus() == StatusProduto.TROCADO) {
             throw new RuntimeException("Um dos produtos já foi trocado.");
         }
 
-        // BLOQUEAR nova proposta duplicada
+        // evita que o usuário envie várias propostas iguais para os mesmos produtos
         if (propostaRepository.existsByProdutoDesejadoAndProdutoOferecido(desejado, oferecido)) {
             throw new RuntimeException("Proposta já enviada para este produto.");
         }
 
-        // colocar em negociação
+        // muda o status dos produtos para indicar que estão em processo de negociação
         desejado.setStatus(StatusProduto.EM_NEGOCIACAO);
         oferecido.setStatus(StatusProduto.EM_NEGOCIACAO);
 
+        // salva o novo estado dos produtos no banco de dados
         produtoRepository.save(desejado);
         produtoRepository.save(oferecido);
 
+        // cria e preenche o objeto da proposta
         Proposta p = new Proposta();
         p.setProdutoDesejado(desejado);
         p.setProdutoOferecido(oferecido);
@@ -65,6 +69,7 @@ public class PropostaService {
         p.setStatus(StatusProposta.PENDENTE);
         propostaRepository.save(p);
 
+        // envia uma notificação para o dono do produto desejado
         notificacaoService.criarNotificacao(p.getDestinatario().getId(),
                 "Você recebeu uma nova proposta de troca pelo seu produto: " + p.getProdutoDesejado().getNome(),
                 "PROPOSTA_RECEBIDA", p.getId());
@@ -72,26 +77,31 @@ public class PropostaService {
         return p;
     }
 
+    // lista as propostas que chegaram para o usuário logado
     public java.util.List<Proposta> recebidas(Usuario user) {
         return propostaRepository.findByDestinatario(user);
     }
 
+    // lista as propostas que o usuário logado enviou para outras pessoas
     public java.util.List<Proposta> enviadas(Usuario user) {
         return propostaRepository.findByRemetente(user);
     }
 
-    // ACEITAR PROPOSTA
+    // método para aceitar uma proposta de troca
     @Transactional
     public void aceitar(Long id, Usuario usuarioLogado) {
 
+        // busca a proposta pelo id ou retorna erro se não existir
         Proposta p = propostaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
 
+        // verifica se quem está aceitando é uma das partes envolvidas na troca
         if (!p.getDestinatario().getId().equals(usuarioLogado.getId()) &&
                 !p.getRemetente().getId().equals(usuarioLogado.getId())) {
             throw new RuntimeException("Você não pode aceitar esta proposta.");
         }
 
+        // garante que a proposta ainda esteja pendente antes de aceitar
         if (p.getStatus() != StatusProposta.PENDENTE) {
             throw new RuntimeException("Esta proposta já foi processada.");
         }
@@ -99,7 +109,7 @@ public class PropostaService {
         Produto desejado = p.getProdutoDesejado();
         Produto oferecido = p.getProdutoOferecido();
 
-        // impedir troca de produtos excluídos/trocados
+        // verifica se os produtos ainda são válidos (não excluídos ou já trocados por fora)
         if (desejado.getStatus() == StatusProduto.EXCLUIDO || desejado.getStatus() == StatusProduto.TROCADO || oferecido.getStatus() == StatusProduto.EXCLUIDO || oferecido.getStatus() == StatusProduto.TROCADO) {
             p.setStatus(StatusProposta.CANCELADA);
             propostaRepository.save(p);
@@ -107,14 +117,13 @@ public class PropostaService {
             throw new RuntimeException("Não é possível aceitar a proposta: um dos produtos foi excluído ou já trocado.");
         }
 
-        // bloquear novos usos
+        // marca os produtos como trocados para que fiquem indisponíveis na plataforma
         desejado.setStatus(StatusProduto.TROCADO);
         oferecido.setStatus(StatusProduto.TROCADO);
 
         p.setStatus(StatusProposta.ACEITA);
 
-
-        // criar historico troca
+        // registra a transação concluída no histórico de trocas
         HistoricoTroca historico = new HistoricoTroca();
         historico.setUsuarioProponente(p.getRemetente());
         historico.setUsuarioReceptor(p.getDestinatario());
@@ -122,10 +131,12 @@ public class PropostaService {
         historico.setProdutoRecebido(desejado);
 
         historicoTrocaRepository.save(historico);
-        //salvar 
+        
+        // persiste as mudanças de status dos produtos
         produtoRepository.save(desejado);
         produtoRepository.save(oferecido);
 
+        // gera notificações de avaliação para ambos os usuários avaliarem a experiência
         notificacaoService.criarNotificacao(
                 p.getRemetente().getId(),
                 "Avalie a troca do produto '" + p.getProdutoOferecido().getNome() + "' com "
@@ -140,22 +151,26 @@ public class PropostaService {
                 "AVALIACAO_PENDENTE",
                 p.getId());
 
+        // logs simples para conferência no console do servidor
         System.out.println("Remetente: " + p.getRemetente().getId());
         System.out.println("Destinatário: " + p.getDestinatario().getId());
 
+        // salva o status final da proposta
         propostaRepository.save(p);
+        
+        // notifica quem tinha esses produtos como favoritos que eles não estão mais disponíveis
         notificacaoService.notificarProdutoFavoritoTrocado(oferecido);
         notificacaoService.notificarProdutoFavoritoTrocado(desejado);
     }
 
-        
+    // método para recusar uma proposta recebida
     @Transactional
     public void recusar(Long idProposta, Usuario usuarioLogado) {
 
         Proposta p = propostaRepository.findById(idProposta)
                 .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
 
-        // Só o destinatário pode recusar
+        // valida se quem está recusando é realmente o dono do produto desejado
         if (!p.getDestinatario().getId().equals(usuarioLogado.getId())) {
             throw new RuntimeException("Apenas o destinatário pode recusar a proposta.");
         }
@@ -168,43 +183,44 @@ public class PropostaService {
         Produto oferecido = p.getProdutoOferecido();
         p.setStatus(StatusProposta.RECUSADA);
 
-
-        // Volta o produto desejado para DISPONIVEL se não tiver sido excluído
+        // devolve o produto do destinatário para o status disponível
         if (desejado.getStatus() == StatusProduto.EM_NEGOCIACAO) {
             desejado.setStatus(StatusProduto.DISPONIVEL);
         }
 
-        // Volta o produto oferecido para DISPONIVEL se não tiver excluído
+        // devolve o produto do remetente para o status disponível
         if (oferecido != null && oferecido.getStatus() == StatusProduto.EM_NEGOCIACAO) {
             oferecido.setStatus(StatusProduto.DISPONIVEL);
         }
 
-        // Salva as alterações nos produtos e na proposta
+        // salva as alterações de volta no banco
         produtoRepository.save(desejado);
         if (oferecido != null)
             produtoRepository.save(oferecido);
 
+        // avisa o remetente que a proposta dele não foi aceita
         notificacaoService.criarNotificacao(
                 p.getRemetente().getId(),
                 "Sua proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi recusada.",
                 "PROPOSTA_RECUSADA",
                 p.getId());
 
-
         propostaRepository.save(p);
     }
 
-    // CANCELAR PROPOSTA
+    // método para o remetente cancelar uma proposta que ele mesmo enviou
     @Transactional
     public void cancelar(Long id, Usuario usuarioLogado) {
 
         Proposta p = propostaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Proposta não encontrada"));
 
+        // verifica se o usuário logado é quem enviou a proposta original
         if (!p.getRemetente().getId().equals(usuarioLogado.getId())) {
             throw new RuntimeException("Você não pode cancelar esta proposta.");
         }
 
+        // só permite cancelar se a proposta ainda não foi aceita ou recusada
         if (p.getStatus() != StatusProposta.PENDENTE) {
             throw new RuntimeException("Só é possível cancelar propostas pendentes.");
         }
@@ -214,13 +230,15 @@ public class PropostaService {
 
         p.setStatus(StatusProposta.CANCELADA);
 
-        //se o produto já foi trocado, não altera o status dele
+        // se os produtos não tiverem sido trocados em outra negociação, voltam a ficar disponíveis
         if (p.getProdutoDesejado().getStatus() != StatusProduto.TROCADO){
             desejado.setStatus(StatusProduto.DISPONIVEL);
             if (p.getProdutoOferecido().getStatus() != StatusProduto.TROCADO){
                 oferecido.setStatus(StatusProduto.DISPONIVEL);
             }
         }
+        
+        // avisa o destinatário que a proposta foi retirada pelo remetente
         notificacaoService.criarNotificacao(
                 p.getDestinatario().getId(),
                 "A proposta para o produto \"" + p.getProdutoDesejado().getNome() + "\" foi cancelada",

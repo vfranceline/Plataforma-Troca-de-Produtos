@@ -56,8 +56,8 @@ export class AuthService{
         return !!token; //true se tiver token, falso caso nn tenha
     }
 
-    login(email: string, senha: string): Observable<any> {
-      return this.http.post(`${this.apiUrl}/login`, { email, senha });
+    login(credenciais: any): Observable<any> {
+      return this.http.post(`${this.apiUrl}/auth/login`, credenciais);
     }
 
     /**
@@ -94,6 +94,13 @@ export class AuthService{
         error: (err) => observer.error(err)
       });
     });
+  }
+
+  /**
+   * Tenta restaurar uma conta inativa usando as mesmas credenciais de login.
+   */
+  restaurar(credenciais: any): Observable<any> {
+      return this.http.post(`${this.apiUrl}/auth/restaurar`, credenciais);
   }
 
 }

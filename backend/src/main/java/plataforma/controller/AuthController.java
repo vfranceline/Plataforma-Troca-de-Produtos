@@ -1,6 +1,7 @@
 package plataforma.controller;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -14,7 +15,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 import plataforma.dto.LoginDTO;
+import plataforma.model.Produto;
+import plataforma.model.StatusProduto;
 import plataforma.model.Usuario;
+import plataforma.repository.ProdutoRepository;
 import plataforma.repository.UsuarioRepository;
 import plataforma.service.TokenService;
 
@@ -35,6 +39,9 @@ public class AuthController {
 
     @Autowired
     private TokenService tokenService; // Serviço que gera o JWT
+
+    @Autowired
+    private ProdutoRepository produtoRepository;
 
     /**
      * Endpoint de Login.
@@ -97,4 +104,47 @@ public class AuthController {
 
         return ResponseEntity.ok(novo);
     }
+
+    /**
+     * Endpoint POST /restaurar
+     * Reativa uma conta excluída e seus produtos, mediante validação de credenciais.
+     */
+    @PostMapping("/restaurar")
+    public ResponseEntity<?> restaurarConta(@RequestBody LoginDTO dadosLogin) {
+        //1. busca o usuario pelo email (inativo ou nn)
+        Optional<Usuario> usuarioOpt = repository.findByEmail(dadosLogin.email());
+
+        if (usuarioOpt.isEmpty()){
+            return ResponseEntity.badRequest().body(java.util.Collections.singletonMap("message", "Usuário não encontrado."));
+        }
+
+        Usuario usuario = usuarioOpt.get();
+
+        //2. verifica se a senha tá correta
+        if (!passwordEncoder.matches(dadosLogin.senha(), usuario.getSenha())){
+            return ResponseEntity.status(401).body(java.util.Collections.singletonMap("message", "Credenciais inválidas"));
+        }
+
+        //3. avisa se já tiver ativa
+        if (usuario.getAtivo()) {
+            return ResponseEntity.badRequest().body(java.util.Collections.singletonMap("message", "Conta já está ativa"));
+        }
+
+        //4 ativa o usuario
+        usuario.setAtivo(true);
+        repository.save(usuario);
+
+        // 5 reativa os produtos do usuario
+        List<Produto> produtos = produtoRepository.findByDono(usuario);
+
+        for(Produto p : produtos){
+            if (p.getStatus() != StatusProduto.EXCLUIDO){
+                p.setAtivo(true);
+                produtoRepository.save(p);
+            }
+        }
+
+        return ResponseEntity.ok(java.util.Collections.singletonMap("message", "Conta restaurada com sucesso! Faça login novamente."));
+    }
+    
 }

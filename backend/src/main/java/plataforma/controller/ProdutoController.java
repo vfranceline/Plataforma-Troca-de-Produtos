@@ -27,7 +27,6 @@ import plataforma.model.StatusProduto;
 import plataforma.model.Usuario;
 import plataforma.repository.ProdutoRepository;
 import plataforma.service.NotificacaoService;
-import plataforma.service.ProdutoService;
 
 @RestController
 @RequestMapping("/produtos")
@@ -39,8 +38,8 @@ public class ProdutoController {
     @Autowired
     private ProdutoRepository produtoRepository;
 
-    @Autowired
-    private ProdutoService produtoService;
+    // @Autowired
+    // private ProdutoService produtoService;
 
     ProdutoController(NotificacaoService notificacaoService) {
         this.notificacaoService = notificacaoService;

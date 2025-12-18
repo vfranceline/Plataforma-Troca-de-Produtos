@@ -14,11 +14,13 @@ public class Proposta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    //relacionamento "um para muitos"
+
    @ManyToOne(fetch = FetchType.EAGER)
-    private Produto produtoOferecido;
+    private Produto produtoOferecido; //produto oferecido
 
     @ManyToOne(fetch = FetchType.EAGER)
-    private Produto produtoDesejado;
+    private Produto produtoDesejado; //produto desejado
 
 
     @ManyToOne
@@ -27,7 +29,7 @@ public class Proposta {
     @ManyToOne
     private Usuario destinatario; // dono do produto desejado
 
-    private StatusProposta status;
+    private StatusProposta status; //status da proposta: aceita, recusada, etc... 
 
     // Getters e Setters
     public Long getId() { return id; }
