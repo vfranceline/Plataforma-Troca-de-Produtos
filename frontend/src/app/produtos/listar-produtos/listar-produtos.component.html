@@ -29,31 +29,38 @@
   </header>
 
   <form class="card p-3 mb-4 bg-light shadow-sm">
-    <div class="row g-3 align-items-end">
-      <div class="col-md-5 col-lg-6">
+    <div class="row g-3 align-items-end justify-content-center">
+      <div class="col-md-5">
         <label for="inputBusca" class="form-label visually-hidden">Buscar por nome</label>
         <input type="text" id="inputBusca" class="form-control" placeholder="Buscar por nome..."
-          [(ngModel)]="filtroNome" (keyup.enter)="aplicarFiltros()" name="filtroNome">
+          [(ngModel)]="filtroNome" (keyup)="aplicarFiltros()" name="filtroNome">
       </div>
-      <div class="col-md-5 col-lg-4">
+      <div class="col-md-4">
         <label for="selectCategoria" class="form-label visually-hidden">Categoria</label>
         <select id="selectCategoria" class="form-select" [(ngModel)]="filtroCategoria" (change)="aplicarFiltros()"
           name="filtroCategoria">
           <option value="">Todas as Categorias</option>
-          <option value="ELETRONICOS">Eletrônicos</option>
           <option value="ELETRODOMESTICOS">Eletrodomésticos</option>
+          <option value="ELETRONICOS">Eletrônicos</option>
           <option value="MOVEIS">Móveis</option>
           <option value="MODA">Moda</option>
           <option value="ACESSORIOS">Acessórios</option>
+          <option value="INFANTIL">Infantil</option>
           <option value="LIVROS">Livros</option>
           <option value="JOGOS">Jogos</option>
           <option value="ESPORTE_E_LAZER">Esporte e Lazer</option>
+          <option value="AUTOMOTIVO">Automotivo</option>
+          <option value="PETS">Pets</option>
+          <option value="ARTESANATO">Artesanato</option>
+          <option value="MATERIAL_ESCOLAR">Material Escolar</option>
+          <option value="ESCRITORIO">Escritório</option>
+          <option value="FERRAMENTAS">Ferramentas</option>
+          <option value="BELEZA_E_SAUDE">Beleza e Saúde</option>
+          <option value="COLECIONAVEIS">Colecionáveis</option>
+          <option value="INSTRUMENTOS_MUSICAIS">Instrumentos Musicais</option>
+          <option value="ALIMENTOS_E_BEBIDAS">Alimentos e Bebidas</option>
+          <option value="OUTROS">Outros</option>
         </select>
-      </div>
-      <div class="col-md-2 d-grid">
-        <button type="button" class="btn btn-primary fw-bold" (click)="aplicarFiltros()">
-          <i class="bi bi-funnel-fill me-1"></i> Filtrar
-        </button>
       </div>
     </div>
   </form>

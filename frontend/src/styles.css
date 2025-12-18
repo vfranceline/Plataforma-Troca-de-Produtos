@@ -151,7 +151,7 @@ h2 {
 }
 
 .bg-primary {
-    background: var(--gradiente-principal) !important;
+    background: var(--roxo) !important;
 }
 
 .badge.text-bg-primary,

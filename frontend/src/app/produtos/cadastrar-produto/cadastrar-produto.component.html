@@ -94,11 +94,25 @@
                           formControlName="categoria"
                           [ngClass]="{'is-invalid': produtoForm.get('categoria')?.invalid && produtoForm.get('categoria')?.touched}">
                     <option value="" disabled selected>Selecione...</option>
+                    <option value="ELETRODOMESTICOS">Eletrodomésticos</option>
                     <option value="ELETRONICOS">Eletrônicos</option>
                     <option value="MODA">Moda</option>
                     <option value="MOVEIS">Móveis</option>
+                    <option value="ACESSORIOS">Acessórios</option>
+                    <option value="INFANTIL">Infantil</option>
                     <option value="LIVROS">Livros</option>
+                    <option value="JOGOS">Jogos</option>
                     <option value="ESPORTE_E_LAZER">Esporte e Lazer</option>
+                    <option value="AUTOMOTIVO">Automotivo</option>
+                    <option value="PETS">Pets</option>
+                    <option value="ARTESANATO">Artesanato</option>
+                    <option value="MATERIAL_ESCOLAR">Material Escolar</option>
+                    <option value="ESCRITORIO">Escritório</option>
+                    <option value="FERRAMENTAS">Ferramentas</option>
+                    <option value="BELEZA_E_SAUDE">Beleza e Saúde</option>
+                    <option value="COLECIONAVEIS">Colecionáveis</option>
+                    <option value="INSTRUMENTOS_MUSICAIS">Instrumentos musicais</option>
+                    <option value="ALIMENTOS_E_BEBIDAS">Alimentos e Bebidas</option>
                     <option value="OUTROS">Outros</option>
                   </select>
                 </div>

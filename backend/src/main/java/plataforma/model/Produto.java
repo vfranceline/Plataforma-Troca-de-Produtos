@@ -29,14 +29,17 @@ public class Produto {
     @Column(nullable = false)
     private String nome;
 
+    // armazena o texto detalhado sobre as condições do item para troca
     @NotBlank(message = "A descrição é obrigatória")
     @Column(columnDefinition = "TEXT")
     private String descricao;
 
+    // define a categoria do item usando o tipo enumerado para manter a organização
     @NotNull(message = "A categoria é obrigatória")
     @Enumerated(EnumType.STRING)
     private Categoria categoria;
 
+    // indica o estado de conservação do produto como novo ou usado
     @Enumerated(EnumType.STRING)
     private Condicao condicao = Condicao.SEMINOVO;
 
@@ -45,6 +48,7 @@ public class Produto {
 
     private String foto;
 
+    // faz o relacionamento no banco para saber qual usuário cadastrou este item
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario dono;

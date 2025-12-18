@@ -1,67 +1,64 @@
 <link rel="stylesheet" href="historico-trocas.component.css">
 
-<div class="p-3 bg-danger text-white border-0 shadow-sm">
-  HISTÓRICO DE TROCAS
+<div class="p-3 rounded-top-4 shadow-sm border-0"
+  style="background: linear-gradient(135deg, var(--roxo), #6a11cb); color: white;">
+  <h5 class="fw-bolder mb-0">
+    <i class="bi bi-clock-history me-2"></i> Histórico de Trocas
+  </h5>
 </div>
 
-<div *ngIf="carregando">Carregando histórico...</div>
+<div *ngFor="let h of historico" class="card border-0 rounded-0 border-bottom overflow-hidden bg-transparent"
+  style="border-color: var(--bs-border-color) !important;">
+  <div class="card-body py-4 px-4">
 
-<div *ngIf="!carregando && historico.length === 0" class="text-muted" style="padding: 8px;">
-  Você ainda não realizou nenhuma troca.
-</div>
+    <div class="row align-items-center g-4">
 
-<div *ngFor="let h of historico" class="py-4 px-3 border-bottom border-light-subtle">
-  <ng-container *ngIf="usuarioLogadoId === h.usuarioProponente.id; else souReceptor">
-    
-    <div class="text-center mb-4">
-      <div class="d-inline-flex align-items-center justify-content-center rounded-pill px-3 py-1 mb-2" 
-           style="background-color: rgba(138, 79, 255, 0.15);">
-        <i class="bi bi-arrow-left-right text-primary me-2"></i>
-        <span class="text-primary fw-bold" style="font-size: 0.75rem;">TROCA CONCLUÍDA</span>
+      <div class="col-md-2">
+        <small class="fw-bold d-block mb-1 text-uppercase"
+          style="font-size: 0.65rem; color: var(--roxo); letter-spacing: 1px;">Negociado com</small>
+        <span class="fw-bold" style="color: var(--text-main); font-size: 1.05rem;">
+          {{ usuarioLogadoId === h.usuarioProponente.id ? h.usuarioReceptor.nome : h.usuarioProponente.nome }}
+        </span>
       </div>
-      <h5 class="fw-bolder mb-0">Com {{ h.usuarioReceptor.nome }}</h5>
-    </div>
 
-    <div class="row g-3 text-center">
-      <div class="col-6">
-        <span class="d-block text-muted fw-bold mb-1" style="font-size: 0.8rem; letter-spacing: 0.5px;">VOCÊ DEU</span>
-        <div class="p-2 rounded-3 border" style="background-color: var(--bg-body);">
-          <span class="fw-bold text-primary" style="font-size: 1rem;">{{ h.produtoOfertado.nome }}</span>
+      <div class="col-md-7">
+        <div class="d-flex align-items-center p-3 rounded-4"
+          style="background-color: var(--bs-tertiary-bg); border: 1px solid var(--roxo); border-opacity: 0.2;">
+
+          <div class="flex-grow-1">
+            <small class="fw-bold d-block mb-1 text-body-secondary text-uppercase"
+              style="font-size: 0.65rem; letter-spacing: 0.5px;">Item entregue</small>
+            <div class="fw-semibold" style="color: var(--text-main); line-height: 1.3;">
+              {{ usuarioLogadoId === h.usuarioProponente.id ? h.produtoOfertado.nome : h.produtoRecebido.nome }}
+            </div>
+          </div>
+
+          <div class="px-4 text-primary">
+            <i class="bi bi-arrow-left-right fs-5"></i>
+          </div>
+
+          <div class="flex-grow-1 text-end">
+            <small class="fw-bold d-block mb-1 text-uppercase"
+              style="font-size: 0.65rem; color: var(--roxo); letter-spacing: 0.5px;">Item recebido</small>
+            <div class="fw-semibold" style="color: var(--text-main); line-height: 1.3;">
+              {{ usuarioLogadoId === h.usuarioProponente.id ? h.produtoRecebido.nome : h.produtoOfertado.nome }}
+            </div>
+          </div>
+
         </div>
       </div>
-      <div class="col-6">
-        <span class="d-block text-muted fw-bold mb-1" style="font-size: 0.8rem; letter-spacing: 0.5px;">VOCÊ RECEBEU</span>
-        <div class="p-2 rounded-3 border" style="background-color: var(--bg-body);">
-          <span class="fw-bold text-primary" style="font-size: 1rem;">{{ h.produtoRecebido.nome }}</span>
+
+      <div class="col-md-3 text-md-end">
+        <div class="d-flex flex-column align-items-md-end">
+          <small class="fw-bold mb-1 text-body-secondary text-uppercase"
+            style="font-size: 0.65rem; letter-spacing: 0.5px;">Data da troca</small>
+          <div class="d-flex align-items-center fw-bold" style="color: var(--text-main); font-size: 1rem;">
+            <i class="bi bi-calendar3 me-2 text-primary"></i>
+            {{ h.dataTroca | date:'dd/MM/yyyy' }}
+          </div>
         </div>
       </div>
-    </div>
 
-  </ng-container>
-
-  <ng-template #souReceptor>
-    <div class="text-center mb-4">
-      <div class="d-inline-flex align-items-center justify-content-center rounded-pill px-3 py-1 mb-2" 
-           style="background-color: rgba(138, 79, 255, 0.15);">
-        <i class="bi bi-arrow-left-right text-primary me-2"></i>
-        <span class="text-primary fw-bold" style="font-size: 0.75rem;">TROCA CONCLUÍDA</span>
-      </div>
-      <h5 class="fw-bolder mb-0">Com {{ h.usuarioProponente.nome }}</h5>
     </div>
-
-    <div class="row g-3 text-center">
-      <div class="col-6">
-        <span class="d-block text-muted fw-bold mb-1" style="font-size: 0.8rem; letter-spacing: 0.5px;">VOCÊ DEU</span>
-        <div class="p-2 rounded-3 border" style="background-color: var(--bg-body);">
-          <span class="fw-bold text-primary" style="font-size: 1rem;">{{ h.produtoRecebido.nome }}</span>
-        </div>
-      </div>
-      <div class="col-6">
-        <span class="d-block text-muted fw-bold mb-1" style="font-size: 0.8rem; letter-spacing: 0.5px;">VOCÊ RECEBEU</span>
-        <div class="p-2 rounded-3 border" style="background-color: var(--bg-body);">
-          <span class="fw-bold text-primary" style="font-size: 1rem;">{{ h.produtoOfertado.nome }}</span>
-        </div>
-      </div>
-    </div>
-  </ng-template>
+  </div>
 </div>
