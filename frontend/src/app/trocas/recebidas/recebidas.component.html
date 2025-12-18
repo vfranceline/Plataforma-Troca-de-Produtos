@@ -1,16 +1,66 @@
-<div *ngFor="let p of propostas" class="card">
+<div class="container mt-4">
 
-  <h3>Proposta recebida</h3>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Propostas Recebidas</h2>
 
-  <p><strong>Produto desejado:</strong> {{ p.produtoDesejado.nome }}</p>
-  <p><strong>Produto oferecido:</strong> {{ p.produtoOferecido.nome }}</p>
-  <p><strong>Status:</strong> {{ p.status }}</p>
+    <button class="btn btn-primary" [routerLink]="['/trocas/enviadas']">
+              Propostas Enviadas
+    </button>
+  </div>
 
-  <button (click)="aceitar(p.id)" *ngIf="p.status === 'PENDENTE'">Aceitar</button>
-  <button (click)="recusar(p.id)" *ngIf="p.status === 'PENDENTE'">Recusar</button>
-  <span *ngIf="p.status === 'CANCELADA'">
-    ❌ Proposta cancelada pelo remetente
-  </span>
+  <div *ngFor="let p of propostas" class="card mb-3 shadow-sm">
 
+    <div class="card-body">
+
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="card-title mb-0">Proposta de Troca</h5>
+
+        <span
+          class="badge"
+          [ngClass]="{
+            'bg-warning text-dark': p.status === 'PENDENTE',
+            'bg-success': p.status === 'ACEITA',
+            'bg-secondary': p.status === 'RECUSADA',
+            'bg-danger': p.status === 'CANCELADA'
+          }"
+        >
+          {{ p.status }}
+        </span>
+      </div>
+
+      <p class="mb-1">
+        <strong>Produto desejado:</strong>
+        {{ p.produtoDesejado.nome }}
+      </p>
+
+      <p class="mb-3">
+        <strong>Produto oferecido:</strong>
+        {{ p.produtoOferecido.nome }}
+      </p>
+
+      <div *ngIf="p.status === 'PENDENTE'" class="d-flex gap-2">
+        <button
+          class="btn btn-success flex-grow-1 btn-sm"
+          (click)="aceitar(p.id)">
+          Aceitar
+        </button>
+
+        <button
+          class="btn btn-danger flex-grow-1 btn-sm"
+          (click)="recusar(p.id)">
+          Recusar
+        </button>
+      </div>
+
+      <div *ngIf="p.status === 'CANCELADA'" class="text-muted small">
+        ❌ Proposta cancelada pelo remetente
+      </div>
+
+    </div>
+  </div>
+
+  <div *ngIf="propostas.length === 0" class="text-center text-muted mt-5">
+    Nenhuma proposta recebida até o momento.
+  </div>
 
 </div>

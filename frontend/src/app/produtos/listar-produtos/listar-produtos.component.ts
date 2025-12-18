@@ -15,17 +15,24 @@ import { Usuario } from '../../usuario.model';
   templateUrl: './listar-produtos.component.html'
 })
 export class ListarProdutosComponent implements OnInit {
+
   private service = inject(ProdutoService);
   private authService = inject(AuthService);
 
   produtos: Produto[] = [];
+  produtosPaginados: Produto[] = [];
+
   idsFavoritos: Set<number> = new Set();
 
-  meuId: number | undefined;
+  meuId?: number;
   estaLogado: boolean = false;
 
   filtroNome: string = '';
   filtroCategoria: string = '';
+
+  paginaAtual: number = 1;
+  itensPorPagina: number = 16;
+  totalPaginas: number = 0;
 
   ngOnInit() {
     this.estaLogado = this.authService.isAuthenticated();
@@ -44,49 +51,88 @@ export class ListarProdutosComponent implements OnInit {
         this.meuId = usuario.id;
         this.carregarProdutos();
       },
-      error: (err: any) => console.error('Erro ao carregar perfil', err)
+      error: err => console.error('Erro ao carregar perfil', err)
     });
   }
-
 
   isDono(produto: Produto): boolean {
     if (!this.estaLogado || !this.meuId) {
       return false;
     }
-    if (!produto.dono || !produto.dono.id) {
+
+    if (!produto.dono?.id) {
       return false;
     }
+
     return produto.dono.id === this.meuId;
   }
 
-  carregarProdutos() {
+ carregarProdutos() {
     this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
       next: (dados: Produto[]) => {
+
+        // Filtros de negócio + filtros simultâneos de nome e categoria
         this.produtos = dados.filter((p: Produto) => {
+
           // remove produtos já trocados
-          if (p.status === 'TROCADO') {
+          if (p.status === 'TROCADO') return false;
+
+          // se estiver logado, remove os próprios produtos
+          if (this.estaLogado && this.meuId && p.dono?.id === this.meuId) return false;
+
+          // filtro pelo nome (ignora maiúsculas/minúsculas)
+          if (this.filtroNome && !p.nome.toLowerCase().includes(this.filtroNome.toLowerCase())) {
             return false;
           }
 
-          // se estiver logado, remove os próprios produtos
-          if (this.estaLogado && this.meuId && p.dono?.id === this.meuId) {
+          // filtro pela categoria (assumindo que p.categoria seja uma string)
+          if (this.filtroCategoria && p.categoria !== this.filtroCategoria) {
             return false;
           }
 
           return true;
         });
 
+        // Reset da paginação
+        this.paginaAtual = 1;
+        this.atualizarPagina();
       },
-      error: (e: any) => console.error(e)
+      error: err => console.error(err)
     });
+  }
+
+  aplicarFiltros() {
+    this.carregarProdutos();
+  }
+
+  atualizarPagina() {
+    const inicio = (this.paginaAtual - 1) * this.itensPorPagina;
+    const fim = inicio + this.itensPorPagina;
+
+    this.produtosPaginados = this.produtos.slice(inicio, fim);
+    this.totalPaginas = Math.ceil(this.produtos.length / this.itensPorPagina);
+  }
+
+  proximaPagina() {
+    if (this.paginaAtual < this.totalPaginas) {
+      this.paginaAtual++;
+      this.atualizarPagina();
+    }
+  }
+
+  paginaAnterior() {
+    if (this.paginaAtual > 1) {
+      this.paginaAtual--;
+      this.atualizarPagina();
+    }
   }
 
   carregarFavoritosDoBackend() {
     this.service.listarFavoritos().subscribe({
       next: (favoritos: Produto[]) => {
-        this.idsFavoritos = new Set(favoritos.map((p: Produto) => p.id));
+        this.idsFavoritos = new Set(favoritos.map(p => p.id));
       },
-      error: (err: any) => console.error('Erro ao carregar favoritos', err)
+      error: err => console.error('Erro ao carregar favoritos', err)
     });
   }
 
@@ -111,7 +157,14 @@ export class ListarProdutosComponent implements OnInit {
     return this.idsFavoritos.has(id);
   }
 
-  aplicarFiltros() {
-    this.carregarProdutos();
+  scrollParaProdutos() {
+    const el = document.getElementById('produtosSection');
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
   }
+
+
+
 }

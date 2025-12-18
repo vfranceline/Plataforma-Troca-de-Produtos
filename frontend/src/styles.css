@@ -77,6 +77,11 @@ a {
     transition: var(--transicao-padrao);
 }
 
+.badge.bg-secondary {
+  background-color: red !important;
+}
+
+
 .btn,
 .card,
 .form-control,

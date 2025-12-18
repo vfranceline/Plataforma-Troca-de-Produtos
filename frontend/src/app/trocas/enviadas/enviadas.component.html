@@ -1,20 +1,63 @@
-<div *ngFor="let p of propostas" class="card">
+<div class="container mt-4">
 
-  <p><strong>Produto oferecido:</strong> {{ p.produtoOferecido.nome }}</p>
-  <p><strong>Produto desejado:</strong> {{ p.produtoDesejado.nome }}</p>
-  <p><strong>Status:</strong> {{ p.status }}</p>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Propostas Enviadas</h2>
 
-  <button
-    *ngIf="
-      p.status === 'PENDENTE'
-    "
-    (click)="cancelar(p.id)"
-  >
-    Cancelar
-  </button>
+    <button class="btn btn-primary" [routerLink]="['/trocas/recebidas']">
+        Propostas Recebidas
+    </button>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let p of propostas">
+
+      <div class="card h-100 shadow-sm">
+
+        <div class="card-body">
+          <h5 class="card-title mb-3">Proposta de Troca</h5>
+
+          <p class="mb-1">
+            <strong>Produto oferecido:</strong><br>
+            {{ p.produtoOferecido.nome }}
+          </p>
+
+          <p class="mb-1">
+            <strong>Produto desejado:</strong><br>
+            {{ p.produtoDesejado.nome }}
+          </p>
+
+          <p class="mb-0">
+            <strong>Status: </strong>
+            <span
+              class="badge"
+              [ngClass]="{
+                'badge-pendente': p.status === 'PENDENTE',
+                'badge-cancelada': p.status === 'CANCELADA',
+                'badge-aceita': p.status === 'ACEITA',
+                'bg-secondary': p.status === 'RECUSADA'
+              }"
+            >
+              {{ p.status }}
+            </span>
+          </p>
+        </div>
+
+        <div class="card-footer bg-white" *ngIf="p.status === 'PENDENTE'">
+          <button
+            class="btn btn-outline-danger w-100 btn-sm"
+            (click)="cancelar(p.id)"
+          >
+            Cancelar Proposta
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div *ngIf="propostas.length === 0" class="col-12 text-center mt-5">
+      <p class="text-muted">Você ainda não enviou nenhuma proposta.</p>
+    </div>
+  </div>
 
 </div>
-
-
-
-
