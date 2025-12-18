@@ -44,7 +44,7 @@ export class LoginComponent {
               this.tipoMensagem = 'sucesso';
 
               setTimeout(() => {
-                  this.router.navigate(['/perfil']);
+                  this.router.navigate(['/produtos']);
               }, 1000);
             }
           },
