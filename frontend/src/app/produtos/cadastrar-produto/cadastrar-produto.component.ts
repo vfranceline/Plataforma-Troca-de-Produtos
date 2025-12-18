@@ -126,7 +126,7 @@ export class CadastrarProdutoComponent implements OnInit {
         this.service.criar(produto, this.imagemSelecionada!, email).subscribe({
           next: () => {
             alert('Cadastrado com sucesso!');
-            this.router.navigate(['/produtos']);
+            this.router.navigate(['/meus-produtos']);
           },
           error: (err) => tratarErro(err)
         });
