@@ -47,9 +47,23 @@
             </div>
 
             <div class="text-center text-md-end">
-              <span class="fw-bold d-block fs-5" style="color: var(--text-main);">
-                {{ p.produtoDesejado.nome }}
-              </span>
+              <div class="mb-1">
+                <span class="fw-bold d-block fs-5" style="color: var(--text-main);">
+                  {{ p.produtoDesejado.nome }}
+                </span>
+                
+                <small class="text-muted" style="font-size: 0.75rem;">(Produto que você quer)</small>
+              </div>
+              <small class="text-primary fw-bolder text-uppercase ls-1" style="font-size: 0.8rem;">
+                Proposta para:
+              </small>
+              <a *ngIf="p.produtoDesejado.dono" [routerLink]="['/usuarios', p.produtoDesejado.dono.id]"
+                  class="text-decoration-none fw-bold text-primary" 
+                  style="cursor: pointer;">
+                  {{ p.produtoDesejado.dono.nome }}
+                  <i class="bi bi-box-arrow-up-right ms-1" style="font-size: 0.75rem;"></i>
+              </a>
+              <span *ngIf="!p.produtoDesejado.dono" class="text-muted small">Usuário Desconhecido</span>
             </div>
           </div>
 

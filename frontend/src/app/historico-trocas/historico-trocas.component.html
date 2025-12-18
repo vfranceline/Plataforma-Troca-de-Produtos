@@ -21,9 +21,13 @@
         <div class="col-md-2 text-center text-md-start">
           <small class="fw-bold d-block mb-1 text-uppercase"
             style="font-size: 0.65rem; color: var(--roxo); letter-spacing: 1px;">Negociado com</small>
-          <span class="fw-bold" style="color: var(--text-main); font-size: 1.05rem;">
+          
+          <a [routerLink]="['/usuarios', (usuarioLogadoId === h.usuarioProponente.id ? h.usuarioReceptor.id : h.usuarioProponente.id)]"
+             class="fw-bold text-decoration-none"
+             style="color: var(--text-main); font-size: 1.05rem; cursor: pointer;">
             {{ usuarioLogadoId === h.usuarioProponente.id ? h.usuarioReceptor.nome : h.usuarioProponente.nome }}
-          </span>
+            <i class="bi bi-box-arrow-up-right ms-1 text-primary" style="font-size: 0.75rem;"></i>
+          </a>
         </div>
 
         <div class="col-md-7">
