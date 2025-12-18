@@ -38,8 +38,18 @@
 
           <div class="mb-3">
             <span class="badge bg-primary me-2">{{ produto.categoria }}</span>
-            <span class="badge bg-secondary">{{ produto.condicao }}</span>
-            <span class="badge bg-info text-dark ms-1">{{ produto.status }}</span>
+            <span class="badge bg-warning">{{ produto.condicao }}</span>
+            <span
+              class="badge ms-1"
+              [ngClass]="{
+                'bg-secondary': produto.status === 'DISPONIVEL',
+                'bg-danger': produto.status === 'EM_NEGOCIACAO',
+                'bg-trocado': produto.status === 'TROCADO',
+              }"
+
+            >
+              {{ produto.status }}
+            </span>
           </div>
 
           <h2 class="card-title fw-bold mb-3">{{ produto.nome }}</h2>
