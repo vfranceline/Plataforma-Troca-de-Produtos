@@ -15,10 +15,11 @@ import plataforma.service.HistoricoTrocaService;
 @RestController
 @RequestMapping("/api/historico-trocas")
 public class HistoricoTrocaController {
-
+    //Injeta o service de historico de trocas 
     @Autowired
     private HistoricoTrocaService historicoTrocaService;
-
+    
+    //retorna uma lista de historico de trocas de acordo com o usuario
     @GetMapping("/meu")
     public List<HistoricoTroca> meuHistorico(
         @AuthenticationPrincipal Usuario usuario

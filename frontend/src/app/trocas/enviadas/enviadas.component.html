@@ -27,13 +27,14 @@
           </p>
 
           <p class="mb-0">
-            <strong>Status:</strong>
+            <strong>Status: </strong>
             <span
               class="badge"
               [ngClass]="{
                 'badge-pendente': p.status === 'PENDENTE',
                 'badge-cancelada': p.status === 'CANCELADA',
-                'badge-aceita': p.status === 'ACEITA'
+                'badge-aceita': p.status === 'ACEITA',
+                'bg-secondary': p.status === 'RECUSADA'
               }"
             >
               {{ p.status }}
