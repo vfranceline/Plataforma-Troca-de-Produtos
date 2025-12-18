@@ -12,7 +12,7 @@ export class ProdutoService {
   private apiUrl = 'http://localhost:8080/produtos';
   private apiUsuariosUrl = 'http://localhost:8080/usuarios';
 
-  // 1. Recupera o token do localStorage para enviar ao backend
+  // anexa o token guardado no navegador para autenticar as chamadas no backend
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('token');
     let headers = new HttpHeaders();
@@ -22,6 +22,7 @@ export class ProdutoService {
     return headers;
   }
 
+  // solicita a lista de produtos enviando parâmetros de busca e filtros de categoria
   listar(nome?: string, categoria?: string, donoId?: number, exceptDonoId?: number): Observable<Produto[]> {
     let params = new HttpParams();
     if (nome) params = params.set('nome', nome);
@@ -43,6 +44,7 @@ export class ProdutoService {
     delete (produtoDTO as any).id;
     delete (produtoDTO as any).dono;
 
+    // converte o objeto produto para um blob json para enviar junto com a imagem
     formData.append('produto', new Blob([JSON.stringify(produtoDTO)], { type: 'application/json' }));
     if (arquivo) {
       formData.append('imagem', arquivo);
