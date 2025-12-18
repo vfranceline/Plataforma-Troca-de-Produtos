@@ -14,19 +14,24 @@ import { Usuario } from '../../usuario.model';
   imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './listar-produtos.component.html'
 })
+// inicializa as dependências do serviço de produtos e de autenticação para gerenciar a tela
 export class ListarProdutosComponent implements OnInit {
   private service = inject(ProdutoService);
   private authService = inject(AuthService);
 
+  // cria as variáveis para armazenar a lista de produtos da tela e o conjunto de ids favoritos
   produtos: Produto[] = [];
   idsFavoritos: Set<number> = new Set();
 
+  // define variáveis para controlar o estado de login e o identificador do usuário atual
   meuId: number | undefined;
   estaLogado: boolean = false;
 
+  // armazena os valores digitados nos campos de busca para aplicar os filtros na api
   filtroNome: string = '';
   filtroCategoria: string = '';
 
+  // executa as funções iniciais de verificar login e carregar os dados ao abrir o componente
   ngOnInit() {
     this.estaLogado = this.authService.isAuthenticated();
 
@@ -38,6 +43,7 @@ export class ListarProdutosComponent implements OnInit {
     }
   }
 
+  // busca os dados do usuário logado para conseguir filtrar e esconder os próprios produtos
   carregarMeuPerfil() {
     this.authService.getPerfil().subscribe({
       next: (usuario: Usuario) => {
@@ -63,12 +69,12 @@ export class ListarProdutosComponent implements OnInit {
     this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
       next: (dados: Produto[]) => {
         this.produtos = dados.filter((p: Produto) => {
-          // remove produtos já trocados
+          // remove da visualização itens que já tiveram a troca finalizada
           if (p.status === 'TROCADO') {
             return false;
           }
 
-          // se estiver logado, remove os próprios produtos
+          // garante que o usuário não veja seus próprios itens na lista de trocas geral
           if (this.estaLogado && this.meuId && p.dono?.id === this.meuId) {
             return false;
           }
@@ -81,6 +87,7 @@ export class ListarProdutosComponent implements OnInit {
     });
   }
 
+  // busca no servidor a lista de itens favoritados para marcar o ícone de coração na interface
   carregarFavoritosDoBackend() {
     this.service.listarFavoritos().subscribe({
       next: (favoritos: Produto[]) => {
@@ -90,6 +97,7 @@ export class ListarProdutosComponent implements OnInit {
     });
   }
 
+  // decide se deve adicionar ou remover um favorito dependendo se o id já existe no conjunto
   toggleFavorito(id: number) {
     if (!this.estaLogado) {
       alert('Faça login para favoritar produtos!');

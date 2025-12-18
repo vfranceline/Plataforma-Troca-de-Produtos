@@ -10,14 +10,17 @@ import { Produto } from '../produto.model';
   imports: [CommonModule, RouterModule],
   templateUrl: './favoritos.component.html'
 })
+// injeta o serviço de produtos para buscar a lista de favoritos vinculada ao token
 export class FavoritosComponent implements OnInit {
   private service = inject(ProdutoService);
   produtos: Produto[] = [];
 
+  // aciona a busca de favoritos assim que o usuário entra na página
   ngOnInit() {
     this.carregarFavoritos();
   }
 
+  // faz a requisição ao backend para obter apenas os itens que o usuário marcou como favoritos
   carregarFavoritos() {
     this.service.listarFavoritos().subscribe({
       next: (dados) => this.produtos = dados,
@@ -25,6 +28,7 @@ export class FavoritosComponent implements OnInit {
     });
   }
 
+  // remove o vínculo de favorito entre o usuário e o produto através do identificador
   removerFavorito(id: number) {
     if(!confirm('Remover dos favoritos?')) return;
 
