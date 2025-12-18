@@ -38,6 +38,10 @@
         {{ p.produtoOferecido.nome }}
       </p>
 
+      <p class="mb-4">
+        <strong>Data da Proposta:</strong>
+        {{p.dataProposta}}
+      </p>
       <div *ngIf="p.status === 'PENDENTE'" class="d-flex gap-2">
         <button
           class="btn btn-success flex-grow-1 btn-sm"
