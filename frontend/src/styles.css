@@ -562,3 +562,37 @@ header h2::after {
 .btn-primary {
     color: var(--branco) !important;
 }
+
+/* ==============================
+   SNACKBAR (POPUP MENSAGENS)
+================================ */
+
+/* Fundo da SnackBar (Angular Material Moderno - MDC) */
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+    background-color: var(--roxo) !important; /* Cor de fundo Roxo */
+    border-radius: 8px !important;            /* Cantos arredondados */
+    box-shadow: var(--sombra-padrao) !important;
+}
+
+/* Cor do Texto da Mensagem */
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+    color: var(--branco) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* Cor do Botão de Ação (ex: "OK", "FECHAR") */
+.mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action {
+    color: var(--amarelo) !important; /* Amarelo para destaque */
+    font-weight: 800;
+}
+
+/* --- Fallback para versões antigas do Angular Material (caso esteja usando Legacy) --- */
+.mat-snack-bar-container {
+    background-color: var(--roxo) !important;
+    color: var(--branco) !important;
+}
+
+.mat-simple-snackbar-action {
+    color: var(--amarelo) !important;
+}
