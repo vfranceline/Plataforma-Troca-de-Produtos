@@ -60,8 +60,16 @@
             <app-sininho></app-sininho>
           </li>
 
+          <li class="nav-item ms-lg-2">
+            <button (click)="toggleTheme()" class="btn btn-link nav-link px-2 transition-fast"
+              style="border: none; box-shadow: none;" title="Alternar tema">
+              <i *ngIf="theme === 'light'" class="bi bi-moon-stars-fill text-warning fs-5"></i>
+              <i *ngIf="theme === 'dark'" class="bi bi-sun-fill text-warning fs-5"></i>
+            </button>
+          </li>
+
           <li class="nav-item ms-lg-2" *ngIf="!isLoggedIn()">
-            <a class="nav-link" routerLink="/login" aria-label="Acessar conta ou se registrar">
+            <a class="nav-link" routerLink="/login">
               <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
             </a>
           </li>
@@ -332,22 +340,25 @@
           <hr>
 
           <p class="fw-bold text-primary">Usuários & Autenticação</p>
-          <p class="small">Responsável pelo Backend e Frontend de <span class="fw-bold">Login, Cadastro e Perfil</span>.</p>
-          
+          <p class="small">Responsável pelo Backend e Frontend de <span class="fw-bold">Login, Cadastro e Perfil</span>.
+          </p>
+
           <h6 class="fw-bold text-primary mt-3">Pesquisa & Extensão</h6>
           <p class="small mb-0 text-start mx-auto" style="max-width: 90%;">
             <li><i class="bi bi-robot me-2"></i> IC - Robocup &#64;Home League (Robôs de Serviço) no Centro
               de
               Pesquisa em Arquitetura de Computadores, Sistemas Inteligentes e Robótica (ACSO).</li>
-               <li><i class="bi bi-lightbulb-fill me-2"></i> Atua no desenvolvimento de navegação autônoma utilizando ROS2 e Nav2, algoritmos SLAM, simulações em Gazebo e implementação de firmware com Arduino/ESP32. </li>
+            <li><i class="bi bi-lightbulb-fill me-2"></i> Atua no desenvolvimento de navegação autônoma utilizando ROS2
+              e Nav2, algoritmos SLAM, simulações em Gazebo e implementação de firmware com Arduino/ESP32. </li>
           </p>
-          
+
           <hr>
-          
+
           <a href="mailto:Vitorianascimentomatos@gmail.com" class="btn btn-sm me-2 mb-2">
             <i class="bi bi-envelope-fill me-1"></i> Email
           </a>
-          <a href="https://www.linkedin.com/in/vit%C3%B3ria-franceline-matos/" target="_blank" class="btn btn-sm me-2 mb-2">
+          <a href="https://www.linkedin.com/in/vit%C3%B3ria-franceline-matos/" target="_blank"
+            class="btn btn-sm me-2 mb-2">
             <i class="bi bi-linkedin me-1"></i> LinkedIn
           </a>
           <a href="https://github.com/vfranceline" target="_blank" class="btn btn-sm mb-2">
@@ -374,7 +385,8 @@
           <div class="text-start small mx-auto" style="max-width: 80%;">
             <p class="mb-1 fw-bold">Graduação</p>
             <p class="mb-1 ps-2">Sistemas de Informação (Formatura: <span class="fw-bold">2028</span>)</p>
-            <p class="mb-3 ps-2 opacity-75"><i class="bi bi-pin-map-fill me-1"></i> Universidade do Estado da Bahia (UNEB)</p>
+            <p class="mb-3 ps-2 opacity-75"><i class="bi bi-pin-map-fill me-1"></i> Universidade do Estado da Bahia
+              (UNEB)</p>
 
             <p class="mb-1 fw-bold">Curso Técnico</p>
             <p class="mb-1 ps-2">Técnica em Biotecnologia</p>
@@ -442,22 +454,25 @@
           <hr>
 
           <p class="fw-bold text-primary">Interface Geral & Responsividade</p>
-          <p class="small">Responsável pela <span class="fw-bold">integração, layout, rotas e responsividade</span> total do sistema.</p>
-          
+          <p class="small">Responsável pela <span class="fw-bold">integração, layout, rotas e responsividade</span>
+            total do sistema.</p>
+
           <h6 class="fw-bold text-primary mt-3">Pesquisa & Extensão</h6>
           <p class="small mb-0 text-start mx-auto" style="max-width: 90%;">
             <li><i class="bi bi-robot me-2"></i> IC - Robocup &#64;Home League (Robôs de Serviço) no Centro
               de
               Pesquisa em Arquitetura de Computadores, Sistemas Inteligentes e Robótica (ACSO).</li>
-               <li><i class="bi bi-lightbulb-fill me-2"></i> Atua no desenvolvimento da navegação utilizando ROS2 e NAV2, algoritimos SLAM, Simulação com Gazebo e implementação de firmware com Arduino/ESP32. </li>
+            <li><i class="bi bi-lightbulb-fill me-2"></i> Atua no desenvolvimento da navegação utilizando ROS2 e NAV2,
+              algoritimos SLAM, Simulação com Gazebo e implementação de firmware com Arduino/ESP32. </li>
           </p>
-          
+
           <hr>
-          
+
           <a href="mailto:britokauan078@gmail.com" class="btn btn-sm me-2 mb-2">
             <i class="bi bi-envelope-fill me-1"></i> Email
           </a>
-          <a href="https://www.linkedin.com/in/kauan-boaventura-3a0a91240/" target="_blank" class="btn btn-sm me-2 mb-2">
+          <a href="https://www.linkedin.com/in/kauan-boaventura-3a0a91240/" target="_blank"
+            class="btn btn-sm me-2 mb-2">
             <i class="bi bi-linkedin me-1"></i> LinkedIn
           </a>
           <a href="https://github.com/BoaventuraK" target="_blank" class="btn btn-sm mb-2">
@@ -469,4 +484,5 @@
   </div>
 
 </body>
+
 </html>
