@@ -2,6 +2,13 @@
    VARIÁVEIS DE CORES E VALORES
 ================================ */
 :root {
+    --bg-body: #f5f5f7;
+    --bg-card: #ffffff;
+    --text-main: #121212;
+    --text-muted: #6c757d;
+    --border-color: #e0e0e0;
+    --bg-input: #ffffff;
+
     --roxo: #6f2dbd;
     --roxo-escuro: #4b1c82;
     --amarelo: #ffc107;
@@ -19,13 +26,45 @@
     --sombra-card-hover: 0 18px 35px rgba(0, 0, 0, 0.18);
 }
 
+/* Definições para o MODO ESCURO */
+/* O seletor abaixo detecta quando o atributo do Bootstrap muda */
+[data-bs-theme="dark"] {
+    /* Um cinza bem escuro, mas não preto total */
+    --bg-body: #1a1a1c;
+
+    /* O card precisa ser levemente mais claro que o fundo para dar relevo */
+    --bg-card: #242426;
+
+    /* Texto branco "quebrado" para não brilhar tanto */
+    --text-main: #e1e1e3;
+    --text-muted: #9da0a5;
+
+    --border-color: #38383a;
+    --bg-input: #2d2d30;
+
+    /* ROXO SUAVIZADO PARA MODO ESCURO */
+    /* Um roxo mais lavanda/claro para os elementos principais */
+    --roxo: #8a4fff;
+    --roxo-escuro: #703cdb;
+    --amarelo: #ffc107;
+    --amarelo-hover: #ffca2c;
+
+    /* Suaviza o gradiente roxo para ele não "gritar" no escuro */
+    --gradiente-principal: linear-gradient(135deg, #5a249a, #3a1666);
+}
+
+[data-bs-theme="dark"] .navbar {
+    background: #121212 !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
 /* ==============================
    BASE, TIPOGRAFIA E TRANSIÇÕES
 ================================ */
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: var(--cinza-claro);
-    color: var(--preto);
+    background-color: var(--bg-body);
+    color: var(--text-main);
     font-size: 16px;
 }
 
@@ -45,6 +84,23 @@ a {
 .product-card-hover,
 .btn-favorite {
     transition: var(--transicao-padrao);
+}
+
+.card {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--bg-input) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-color);
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
 }
 
 .transition-fast {
@@ -114,6 +170,22 @@ h2 {
 .btn-primary:hover,
 .btn-primary-custom:hover {
     background-color: var(--roxo-escuro) !important;
+}
+
+/* No seu bloco de utilidades secondary */
+.badge.bg-secondary-custom {
+    background-color: var(--cinza-secondary) !important;
+    /* Isso garante que o texto seja legível */
+    color: var(--branco) !important;
+}
+
+/* Caso queira um visual mais "clean" no modo claro */
+[data-bs-theme="light"] .badge.bg-secondary-custom {
+    background-color: #e9ecef !important;
+    /* Cinza bem clarinho */
+    color: #2d2d30 !important;
+    /* Texto grafite */
+    border: 1px solid #dee2e6;
 }
 
 /* Botão Warning/Anunciar (Geral) */
@@ -423,4 +495,14 @@ header h2::after {
 
 .card-actions .bg-light {
     background: linear-gradient(135deg, rgba(25, 135, 84, 0.1), rgba(25, 135, 84, 0.05)) !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: #2d2d2d !important;
+    /* Cinza escuro em vez de branco */
+}
+
+[data-bs-theme="dark"] img {
+    filter: brightness(0.8) contrast(1.1);
+    /* Suaviza fotos muito brancas */
 }
