@@ -60,14 +60,30 @@
           </div>
 
           <div class="mb-4">
-             <small class="text-muted">Anunciado por:</small>
-             <div *ngIf="produto.dono; else semDono">
-               <h6 class="fw-bold">{{ produto.dono.nome }}</h6>
-               <small class="text-muted">{{ produto.dono.email }}</small>
-             </div>
-             <ng-template #semDono>
-               <h6 class="fw-bold text-muted">Vendedor Desconhecido</h6>
-             </ng-template>
+            <small class="text-muted">Anunciado por:</small>
+            <div *ngIf="produto.dono; else semDono">
+              <h6 class="fw-bold mb-0">{{ produto.dono.nome }}</h6>
+
+              <div class="mt-1">
+                <div *ngIf="(produto.dono?.avaliacaoMedia ?? 0) > 0; else semAvaliacao">
+                  <span class="text-warning me-1">★</span>
+                  <span class="fw-bold">{{ produto.dono.avaliacaoMedia | number:'1.1-1' }}</span>
+                  <small class="text-muted"> / 5.0</small>
+                </div>
+
+                <ng-template #semAvaliacao>
+                  <small class="text-muted flex-row d-flex align-items-center">
+                    <i class="bi bi-star me-1"></i>Sem avaliações
+                  </small>
+                </ng-template>
+              </div>
+
+              <small class="text-muted">{{ produto.dono.email }}</small>
+            </div>
+
+            <ng-template #semDono>
+              <h6 class="fw-bold text-muted">Vendedor Desconhecido</h6>
+            </ng-template>
           </div>
 
           <div class="d-grid gap-2">
