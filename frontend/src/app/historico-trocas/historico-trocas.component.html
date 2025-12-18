@@ -67,10 +67,10 @@
           </div>
         </div>
 
-      <div *ngIf="h.produtoRecebido.id">>
+      <div *ngIf="h.id">>
           <button
             class="btn btn-warning flex-grow-1 btn-sm"
-            [routerLink]="['/avaliar', h.produtoRecebido.id]"
+            [routerLink]="['/avaliar', h.id]"
             style="margin: 8px;">
             Avaliar troca
           </button>
