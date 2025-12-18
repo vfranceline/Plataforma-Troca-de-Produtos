@@ -22,6 +22,9 @@ export class PerfilComponent implements OnInit {
     private router = inject(Router);
     private fb = inject(FormBuilder);
 
+    media = 0; // média vinda do backend
+    stars = [1, 2, 3, 4, 5];
+
     usuario?: Usuario; // Armazena os dados atuais para exibição na tela
 
     // Definição do Formulário Reativo (usado no Modal de Edição)
@@ -36,6 +39,10 @@ export class PerfilComponent implements OnInit {
         this.carregarPerfil();
     }
 
+    get mediaArredondada(): number {
+        return Math.round(this.media); // ou Math.floor
+    }
+
     /**
      * Busca os dados do usuário no backend e preenche a tela e o formulário.
      */
@@ -43,6 +50,8 @@ export class PerfilComponent implements OnInit {
         this.authService.getPerfil().subscribe({
             next: (dados) => {
                 this.usuario = dados; // Atualiza a variável usada no HTML
+
+                this.media = Number(dados.avaliacaoMedia ?? 0);
 
                 // Preenche os campos do formulário com os dados vindos do banco
                 this.perfilForm.patchValue({
@@ -56,6 +65,18 @@ export class PerfilComponent implements OnInit {
                 this.router.navigate(['/login']);
             }
         });
+    }
+
+    getStarIcon(index: number): string {
+        if (this.media >= index + 1) {
+            return 'star'; // cheia
+        }
+
+        if (this.media >= index + 0.5) {
+            return 'star_half'; // meia
+        }
+
+        return 'star_border'; // vazia
     }
 
     /**

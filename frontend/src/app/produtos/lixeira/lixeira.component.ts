@@ -13,6 +13,11 @@ import { RouterModule } from '@angular/router';
 export class LixeiraComponent implements OnInit {
   private service = inject(ProdutoService);
   produtos: Produto[] = [];
+  produtosPaginados: Produto[] = [];
+
+  paginaAtual: number = 1;
+  itensPorPagina: number = 4;
+  totalPaginas: number = 0;
 
   ngOnInit() {
     this.carregarLixeira();
@@ -20,9 +25,36 @@ export class LixeiraComponent implements OnInit {
 
   carregarLixeira() {
     this.service.listarLixeira().subscribe({
-      next: (dados) => this.produtos = dados,
+      next: (dados) => {
+        this.produtos = dados;
+
+        this.paginaAtual = 1;
+        this.atualizarPagina();
+      },
       error: (e) => console.error('Erro ao carregar lixeira', e)
     });
+  }
+
+  atualizarPagina() {
+    const inicio = (this.paginaAtual - 1) * this.itensPorPagina;
+    const fim = inicio + this.itensPorPagina;
+
+    this.produtosPaginados = this.produtos.slice(inicio, fim);
+    this.totalPaginas = Math.ceil(this.produtos.length / this.itensPorPagina);
+  }
+
+  proximaPagina() {
+    if (this.paginaAtual < this.totalPaginas) {
+      this.paginaAtual++;
+      this.atualizarPagina();
+    }
+  }
+
+  paginaAnterior() {
+    if (this.paginaAtual > 1) {
+      this.paginaAtual--;
+      this.atualizarPagina();
+    }
   }
 
   restaurarProduto(id: number) {

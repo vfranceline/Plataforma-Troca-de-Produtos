@@ -16,22 +16,27 @@ import { Usuario } from '../../usuario.model';
 })
 // inicializa as dependências do serviço de produtos e de autenticação para gerenciar a tela
 export class ListarProdutosComponent implements OnInit {
+
   private service = inject(ProdutoService);
   private authService = inject(AuthService);
 
   // cria as variáveis para armazenar a lista de produtos da tela e o conjunto de ids favoritos
   produtos: Produto[] = [];
+  produtosPaginados: Produto[] = [];
+
   idsFavoritos: Set<number> = new Set();
 
-  // define variáveis para controlar o estado de login e o identificador do usuário atual
-  meuId: number | undefined;
+  meuId?: number;
   estaLogado: boolean = false;
 
   // armazena os valores digitados nos campos de busca para aplicar os filtros na api
   filtroNome: string = '';
   filtroCategoria: string = '';
 
-  // executa as funções iniciais de verificar login e carregar os dados ao abrir o componente
+  paginaAtual: number = 1;
+  itensPorPagina: number = 16;
+  totalPaginas: number = 0;
+
   ngOnInit() {
     this.estaLogado = this.authService.isAuthenticated();
 
@@ -50,24 +55,27 @@ export class ListarProdutosComponent implements OnInit {
         this.meuId = usuario.id;
         this.carregarProdutos();
       },
-      error: (err: any) => console.error('Erro ao carregar perfil', err)
+      error: err => console.error('Erro ao carregar perfil', err)
     });
   }
-
 
   isDono(produto: Produto): boolean {
     if (!this.estaLogado || !this.meuId) {
       return false;
     }
-    if (!produto.dono || !produto.dono.id) {
+
+    if (!produto.dono?.id) {
       return false;
     }
+
     return produto.dono.id === this.meuId;
   }
 
-  carregarProdutos() {
+ carregarProdutos() {
     this.service.listar(this.filtroNome, this.filtroCategoria).subscribe({
       next: (dados: Produto[]) => {
+
+        // Filtros de negócio + filtros simultâneos de nome e categoria
         this.produtos = dados.filter((p: Produto) => {
           // remove da visualização itens que já tiveram a troca finalizada
           if (p.status === 'TROCADO') {
@@ -82,18 +90,47 @@ export class ListarProdutosComponent implements OnInit {
           return true;
         });
 
+        // Reset da paginação
+        this.paginaAtual = 1;
+        this.atualizarPagina();
       },
-      error: (e: any) => console.error(e)
+      error: err => console.error(err)
     });
   }
 
   // busca no servidor a lista de itens favoritados para marcar o ícone de coração na interface
+  aplicarFiltros() {
+    this.carregarProdutos();
+  }
+
+  atualizarPagina() {
+    const inicio = (this.paginaAtual - 1) * this.itensPorPagina;
+    const fim = inicio + this.itensPorPagina;
+
+    this.produtosPaginados = this.produtos.slice(inicio, fim);
+    this.totalPaginas = Math.ceil(this.produtos.length / this.itensPorPagina);
+  }
+
+  proximaPagina() {
+    if (this.paginaAtual < this.totalPaginas) {
+      this.paginaAtual++;
+      this.atualizarPagina();
+    }
+  }
+
+  paginaAnterior() {
+    if (this.paginaAtual > 1) {
+      this.paginaAtual--;
+      this.atualizarPagina();
+    }
+  }
+
   carregarFavoritosDoBackend() {
     this.service.listarFavoritos().subscribe({
       next: (favoritos: Produto[]) => {
-        this.idsFavoritos = new Set(favoritos.map((p: Produto) => p.id));
+        this.idsFavoritos = new Set(favoritos.map(p => p.id));
       },
-      error: (err: any) => console.error('Erro ao carregar favoritos', err)
+      error: err => console.error('Erro ao carregar favoritos', err)
     });
   }
 
@@ -119,7 +156,14 @@ export class ListarProdutosComponent implements OnInit {
     return this.idsFavoritos.has(id);
   }
 
-  aplicarFiltros() {
-    this.carregarProdutos();
+  scrollParaProdutos() {
+    const el = document.getElementById('produtosSection');
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
   }
+
+
+
 }

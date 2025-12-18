@@ -13,9 +13,9 @@
         <a routerLink="/produtos/cadastrar" class="btn btn-warning btn-lg px-4 me-sm-3 fw-bold shadow-sm">
           <i class="bi bi-plus-circle-fill me-2"></i> Anunciar Agora!
         </a>
-        <a routerLink="/produtos" class="btn btn-outline-primary btn-lg px-4 shadow-sm">
-          <i class="bi bi-search me-2"></i> Explorar Produtos
-        </a>
+        <a class="btn btn-outline-primary btn-lg px-4 shadow-sm" (click)="scrollParaProdutos()">
+            <i class="bi bi-search me-2"></i> Explorar Produtos
+          </a>
       </div>
     </div>
     <div class="col-lg-4 order-lg-2 order-1 text-center">
@@ -24,9 +24,8 @@
     </div>
   </div>
 
-
-  <header class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
-    <h2 class="h3 fw-bold text-primary"> Produtos em Destaque</h2>
+  <header id="produtosSection" class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+    <h2 class="h3 fw-bold text-primary">Produtos em Destaque</h2>
   </header>
 
   <form class="card p-3 mb-4 bg-light shadow-sm">
@@ -67,7 +66,7 @@
   </form>
 
   <div class="row mt-4">
-    <div class="col-sm-6 col-md-4 col-lg-3 mb-4" *ngFor="let p of produtos">
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4" *ngFor="let p of produtosPaginados">
       <div class="card product-card h-100 shadow-sm position-relative">
 
         <button class="btn-favorite position-absolute top-0 end-0 m-2 z-1" (click)="toggleFavorito(p.id)"
@@ -141,6 +140,31 @@
       <p class="text-muted">Tente mudar os filtros ou <a routerLink="/produtos/cadastrar"
           class="text-decoration-none fw-bold">anuncie um produto</a>.</p>
     </div>
+  </div>
+
+  <div
+    *ngIf="totalPaginas > 1"
+    class="d-flex justify-content-center align-items-center gap-3 mt-4"
+  >
+    <button
+      class="btn btn-outline-primary"
+      (click)="paginaAnterior()"
+      [disabled]="paginaAtual === 1"
+    >
+      ← Anterior
+    </button>
+
+    <span class="fw-bold">
+      Página {{ paginaAtual }} de {{ totalPaginas }}
+    </span>
+
+    <button
+      class="btn btn-outline-primary"
+      (click)="proximaPagina()"
+      [disabled]="paginaAtual === totalPaginas"
+    >
+      Próxima →
+    </button>
   </div>
 
   <div class="row g-4 py-5 border-top mt-5">
