@@ -1,64 +1,100 @@
-# Plataforma de Troca de Produtos  
-*(sistema de cadastro e troca de itens entre usuários)*
+# Plataforma de Troca de Produtos
 
-## Requisitos Funcionais
-- Cadastro de produtos com foto, descrição, categoria e condição (Novo, Seminovo, Usado)  
-- Cadastro e autenticação de usuários  
-- Listagem de produtos disponíveis para troca  
-- Sistema de busca por categoria e palavra-chave  
-- Criação de proposta de troca (produto A por produto B)  
-- Visualização de propostas recebidas  
-- Aceitar ou recusar propostas  
-- Atualização automática do status dos produtos (Disponível, Em negociação, Trocado)  
-- Histórico de trocas realizadas  
-- Avaliação dos usuários após troca concluída  
-- Visualização de perfil com histórico de trocas  
-- Sistema de favoritos para produtos de interesse  
+> Uma solução FullStack para promover a economia circular através da troca inteligente de itens entre usuários.
 
-## Requisitos Não Funcionais
-- Propostas devem ser processadas com confirmação de ambas as partes  
-- Validação de produtos (não permitir troca de produtos já trocados)  
-- Interface visual clara mostrando status das negociações  
-- Sistema de notificação de novas propostas  
-- Fotos devem ter tamanho máximo de 2MB  
-- Avaliações devem ser de 1 a 5 estrelas  
-- Responsividade em todos os dispositivos  
-- Transações devem ser atômicas (ou ambos os produtos mudam de status, ou nenhum)  
+A plataforma permite que usuários cadastrem produtos com fotos e descrições para realizar propostas de troca direta ("Item A por Item B"). O sistema gere todo o ciclo de vida da negociação, garantindo que as transações sejam atómicas — ou ambos os produtos mudam de status, ou nenhum.
 
 ---
 
-# Requisitos Técnicos
+## Tecnologias e Requisitos
 
-## 1. Arquitetura MVC
-- Estrutura MVC obrigatória, com as três camadas (Model, View e Controller) claramente separadas e organizadas em pacotes/diretórios distintos.
+### Stack Técnica
 
-## 2. Persistência de Dados
-- Utilização de no mínimo um banco de dados em memória (H2, HSQLDB ou similar) com JPA/Hibernate para mapeamento objeto-relacional ou qualquer outro banco relacional como exemplo MariaDB, MySQL, SQL Server, Oracle.  
-- Implementação de relacionamentos entre entidades quando aplicável (@OneToMany, @ManyToOne, @ManyToMany).  
-- Carga de dados iniciais para testes (mínimo de 5 registros por entidade principal).  
+* **Backend:** Java 21 com Spring Boot 3.5.
+* **Segurança:** Spring Security com autenticação via JWT (JSON Web Token).
+* **Base de Dados:** MySQL (Produção/Docker) e H2 (Desenvolvimento/Memória).
+* **Frontend:** Angular 19 com Angular Material e formulários reativos.
+* **Infraestrutura:** Docker e Docker Compose.
 
-## 3. Operações CRUD
-- Implementação completa de CRUD (Create, Read, Update, Delete) para no mínimo duas entidades principais do sistema.  
-- Criação de endpoints REST no backend seguindo o padrão RESTful.  
-- Integração completa entre frontend e backend para todas as operações.  
+### Pré-requisitos
 
-## 4. Camada de Controle
-- Implementação de Controllers REST no backend responsáveis por receber requisições HTTP e delegar para a camada de Service.  
-- Criação de Services contendo toda a lógica de negócio da aplicação.  
-- Utilização de Repositories apenas para acesso aos dados.  
-- No frontend, implementação de Services Angular ou qualquer outro framework de sua preferência para comunicação com o backend via HTTP.  
+* Java 21 ou superior.
+* Node.js 24 e npm.
+* Docker (opcional para execução via contentores).
 
-## 5. Interface Visual Web
-- Desenvolvimento de interface web utilizando Angular ou qualquer outro framework de sua preferência com navegação entre páginas através de rotas.  
-- Criação de formulários reativos (Reactive Forms) para cadastro e edição de dados.  
-- Interface responsiva que se adapte a diferentes tamanhos de tela (mobile, tablet e desktop).  
-- Utilização de framework CSS (Bootstrap, Angular Material ou Tailwind CSS) ou do framework de sua escolha.  
-- Feedback visual para todas as ações do usuário (loading, mensagens de sucesso e erro).  
+---
 
-## 6. Validação e Tratamento de Erros
-- Validação de campos obrigatórios e formato de dados tanto no frontend (experiência do usuário) quanto no backend (segurança).  
-- Utilização de Bean Validation no backend (@NotNull, @Size, @Min, @Email, etc.).  
-- Implementação de Exception Handler global no backend para tratamento centralizado de erros.  
-- Mensagens de erro claras e em português exibidas ao usuário.  
-- Tratamento adequado de erros HTTP com códigos de status apropriados (200, 201, 400, 404, 500).  
-- Prevenção de submissão de formulários inválidos no frontend com indicadores visuais nos campos com erro.  
+## Como Executar o Projeto
+
+### 1. Instalação de Dependências
+
+Utilize o script de automatização para configurar o ambiente (Java, Node e dependências dos projetos):
+
+```bash
+chmod +x install_dependencies.sh
+./install_dependencies.sh
+
+```
+
+### 2. Iniciar a Aplicação
+
+Existem duas formas principais de rodar o projeto:
+
+**Via Docker (Ambiente Completo)**:
+Este comando sobe o MySQL, o Backend e o Frontend simultaneamente.
+
+```bash
+chmod +x app.sh
+./app.sh
+
+```
+
+Acesse em: `http://localhost:4200`.
+
+**Via Terminais Separados (Modo Dev)**:
+
+```bash
+chmod +x run.sh
+./run.sh
+
+```
+
+---
+
+## Arquitetura
+
+O projeto segue o padrão **MVC (Model-View-Controller)** de forma obrigatória:
+
+* **Model:** Camada de persistência com JPA/Hibernate e relacionamentos complexos.
+* **View:** Interface Web SPA (Single Page Application) responsiva.
+* **Controller:** Endpoints RESTful que delegam a lógica para a camada de Service.
+* **Service:** Concentra toda a lógica de negócio e validações da aplicação.
+
+---
+
+## Roadmap de Evolução Individual
+
+Este repositório é um fork do projeto original e será expandido individualmente com as seguintes funcionalidades planejadas:
+
+* **Dashboards Administrativos:** Painel de controle com métricas de trocas e crescimento de utilizadores.
+* **Troca com "Volta" (Saldo):** Lógica para propostas que incluam compensação financeira entre itens de valores diferentes.
+* **Chat em Tempo Real:** Comunicação direta para combinar detalhes da troca.
+* **Reputação Detalhada:** Sistema de selos e histórico avançado de avaliações de utilizadores.
+
+---
+
+## Créditos e Contribuições
+
+### Projeto Base (Desenvolvimento em Grupo)
+
+A estrutura inicial e os requisitos base foram desenvolvidos coletivamente por:
+
+* **Cibele Vale** ([https://github.com/cibelevs])
+* **Isabel Costa** ([https://github.com/zabeldsc])
+* **Gabrielle Carvalho** ([https://github.com/gabrielle-carvalho])
+* **Kauan Boaventura** ([https://github.com/BoaventuraK])
+* **Vitoria Matos** ([https://github.com/vfranceline])
+
+### Evolução Individual
+
+As novas implementações listadas no **Roadmap** e as refatorações de infraestrutura (como os scripts de deploy e configurações Docker) são de minha autoria exclusiva neste fork.
