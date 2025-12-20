@@ -20,7 +20,7 @@ A plataforma permite que usuários cadastrem produtos com fotos e descrições p
 
 * Java 21 ou superior.
 * Node.js 24 e npm.
-* Docker (opcional para execução via contentores).
+* Docker (opcional para execução via contêiner).
 
 ---
 
@@ -42,6 +42,12 @@ Existem duas formas principais de rodar o projeto:
 
 **Via Docker (Ambiente Completo)**:
 Este comando sobe o MySQL, o Backend e o Frontend simultaneamente.
+
+```bash
+chmod +x build_images.sh
+./build_images.sh
+
+```
 
 ```bash
 chmod +x app.sh
